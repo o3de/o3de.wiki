@@ -1,5 +1,25 @@
 ## Lua Scripting in O3DE
+_By Pinfel#3943 (Discord)_
 
-By Pinfel#3943 (Discord)
-
+**Beginner**
 * [Hello World](https://github.com/o3de/o3de/wiki/%5BLua%5D-Hello-World)
+* Tick Bus
+* Transform Bus
+* EBus Overview
+* Script Events
+* Input Notification Bus
+* Trigger Events
+* User Interface Events
+
+Intermediate
+* Gameplay Bus
+* Raycasting
+* Serialization
+* Async
+
+Advanced
+* Networking
+
+Lua Known Issues
+* Connecting to Classes Reference in LuaIDE
+* Uninitialized Data in Properties Table
