@@ -11,15 +11,15 @@ _By Pinfel#3943 (Discord)_
 * Trigger Events
 * User Interface Events
 
-Intermediate
+**Intermediate**
 * Gameplay Bus
 * Raycasting
 * Serialization
 * Async
 
-Advanced
+**Advanced**
 * Networking
 
-Lua Known Issues
+**Lua Known Issues**
 * Connecting to Classes Reference in LuaIDE
 * Uninitialized Data in Properties Table
