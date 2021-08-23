@@ -3,7 +3,7 @@ _By Pinfel#3943 (Discord)_
 
 **Beginner**
 * [Hello World](https://github.com/o3de/o3de/wiki/%5BLua%5D-Hello-World)
-* Tick Bus
+* [Using Tick Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Tick-Bus)
 * Transform Bus
 * EBus Overview
 * Script Events
