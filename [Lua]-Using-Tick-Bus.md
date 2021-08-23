@@ -58,3 +58,9 @@ function Ticking:OnDeactivate()
   self.tickHandler = nil
 end
 ```
+
+***
+
+### Useful resources
+
+* [TickBus.h source code](https://sourcegraph.com/github.com/o3de/o3de/-/blob/Code/Framework/AzCore/AzCore/Component/TickBus.h)
