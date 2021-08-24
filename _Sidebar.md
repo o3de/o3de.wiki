@@ -12,7 +12,7 @@ _By Pinfel#3943 (Discord)_
 * [Using Tick Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Tick-Bus)
 * [Using Transform Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Transform-Bus)
 * [Reflecting Properties to the Editor](https://github.com/o3de/o3de/wiki/%5BLua%5D-Reflecting-Properties-to-the-Editor)
-* EBus Overview
+* [EBus Overview](https://github.com/o3de/o3de/wiki/%5BLua%5D-EBus-Overview)
 * Script Events
 * Finding Entities using Tags
 * Input Handling
