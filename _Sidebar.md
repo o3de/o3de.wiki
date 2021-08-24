@@ -27,7 +27,10 @@ _By Pinfel#3943 (Discord)_
 
 **Advanced**
 * Networking
+* AWS Integration
+* Testing
+* C++ Script Bindings
 
 **Lua Known Issues**
-* Connecting to Classes Reference in LuaIDE
+* Connecting to Classes Reference
 * Uninitialized Data in Properties Table
