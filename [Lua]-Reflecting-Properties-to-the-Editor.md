@@ -161,6 +161,8 @@ local ConstantRotate =
 }
 ```
 
+![constant rotate reflected](https://i.ibb.co/QCBzLb3/constantrotate.png)
+
 Next we need our Lua script to use those values when rotating the entity. Some maths is done to convert to rotations in degrees.
 
 ```lua
