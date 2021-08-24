@@ -2,10 +2,10 @@
 _By Pinfel#3943 (Discord)_
 
 **Project Files**
-* `LearnLua` contains examples used by tutorials
-* `Unnamed` example project demonstrating beginner topics
-* `Unnamed` example project demonstrating intermediate topics
-* `Unnamed` example Lua networking project
+* `LearnLua` tutorial examples
+* `Unnamed` beginner topic demo
+* `Unnamed` intermediate topic demo
+* `Unnamed` Lua networking example
 
 **Beginner**
 * [Hello World](https://github.com/o3de/o3de/wiki/%5BLua%5D-Hello-World)
