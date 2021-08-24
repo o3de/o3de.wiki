@@ -1,7 +1,7 @@
 ## Lua Scripting in O3DE
 _By Pinfel#3943 (Discord)_
 
-**`LearnLua` O3DE Project Files**
+**`LearnLua` Project Files**
 * Download Instructions
 
 **Beginner**
