@@ -14,7 +14,7 @@ _By Pinfel#3943 (Discord)_
 * [Reflecting Properties to the Editor](https://github.com/o3de/o3de/wiki/%5BLua%5D-Reflecting-Properties-to-the-Editor)
 * EBus Overview
 * Script Events
-* Finding Entities with Tags
+* Finding Entities using Tags
 * Input Handling
 * PhysX Triggers
 * UI Events
