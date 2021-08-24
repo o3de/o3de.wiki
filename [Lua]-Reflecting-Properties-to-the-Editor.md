@@ -70,4 +70,31 @@ We can now simply change the value in the Editor, and the Lua script will update
 
 ***
 
+### Using the Properties Table
+
+All you need to do to start reflecting data to the editor is to include a `Properties` table when declaring your (pseudo) Lua component like this:
+
+```lua
+local MyLuaComponent =
+{
+  Properties =
+  {
+
+  }
+}
+```
+
+Afterwards, you can reflect any of the basic Lua types or reflected classes in O3DE. I will talk more about reflected classes in the intermediate topic called _C++ Script Bindings_. You are also free to nest the data however you like. The reflected data can use the following keywords:
+
+* `default`
+* `description`
+* `suffix` for numbers
+* `prefix` for numbers
+* `min` for numbers
+* `max` for numbers
+
+Lists of data are converted to arrays. It is also possible to omit any keywords and the enclosing braces if they are not required. Here are some examples showing different ways of reflecting data to the editor:
+
+***
+
 ### Updating `RotateConstant` Lua Script
