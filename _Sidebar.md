@@ -1,6 +1,9 @@
 ## Lua Scripting in O3DE
 _By Pinfel#3943 (Discord)_
 
+**`LearnLua` O3DE Project Files**
+* Download Instructions
+
 **Beginner**
 * [Hello World](https://github.com/o3de/o3de/wiki/%5BLua%5D-Hello-World)
 * [Using Tick Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Tick-Bus)
