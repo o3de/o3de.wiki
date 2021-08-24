@@ -84,7 +84,7 @@ local MyLuaComponent =
 }
 ```
 
-Afterwards, you can reflect any of the basic Lua types or reflected classes in O3DE. I will talk more about reflected classes in the intermediate topic called _C++ Script Bindings_. You are also free to nest the data however you like. The reflected data can use the following keywords:
+Afterwards, you can reflect any of the basic Lua types or reflected classes in O3DE. I will talk more about reflected classes in the advanced topic called _C++ Script Bindings_. You are also free to nest the data however you like. The reflected data can use the following keywords:
 
 * `default`
 * `description`
