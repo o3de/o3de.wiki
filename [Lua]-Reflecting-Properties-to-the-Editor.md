@@ -95,6 +95,111 @@ Afterwards, you can reflect any of the basic Lua types or reflected classes in O
 
 Lists of data are converted to arrays. It is also possible to omit any keywords and the enclosing braces if they are not required. Here are some examples showing different ways of reflecting data to the editor:
 
+#### String, Number, Boolean, Array
+
+```lua
+local SimpleReflect = 
+{
+  Properties =
+  {
+    MyString = "Hello",
+    MyNumber = 19.0,
+    MyBool = true,
+    MyArrayString = {"One", "Two", "Three"},
+    MyArrayNumber = {1, 2, 3},
+    MyArrayBool = {true, false, true},
+    --[[
+    Cannot mix types in arrays!
+    MyArrayInvalid = {"One", 2.0, false}
+    --]]
+  }
+}
+```
+
+![SimpleReflectExample](https://i.ibb.co/0QJW0Nk/simple.png)
+
+#### Using Keywords and Grouping Properties
+
+Your exposed properties will be automatically organized by name. If you would like to group your properties then you can do so by nesting them.
+
+```lua
+local SimpleReflect = 
+{
+  Properties =
+  {
+    Character =
+    {
+      CharacterSpeed = {default = 5.0, min = 0.0, max = 20.0, description = "The movement speed in meters per second", suffix = " m/s"},
+      CharacterPosition = {default = Vector3(0, 0, 0), description = "The starting position of the character"},
+    },
+    Camera =
+    {
+      CameraSpeed ={default = 2.0, min = 0.0, max = 5.0, description = "The scale modifier on camera speed"},
+      CameraOffset ={default = Vector3(0, -10, 5), description = "The camera offset from the character"},
+    }
+  }
+}
+```
+
+![keywords and grouping properties](https://i.ibb.co/MhCJ7th/simple2.png)
+
 ***
 
-### Updating `RotateConstant` Lua Script
+### Updating `ConstantRotate` Lua Script
+
+Here is an overview of what we are going to do to update the `RotateConstant` Lua script: We want to end up with a general purpose `ConstantRotate` Lua component. This means that we should be able to specify a rotation speed for rotating around the X, Y, or Z axis, or even a combination of them. All we need to do in the properties table is allow the user to specify a rotation speed for each axis:
+
+```lua
+local ConstantRotate = 
+{
+  Properties =
+  {
+    X = {default = 0, description = "The X axis rotation speed in degrees per second", suffix = " deg/s"},
+    Y = {default = 0, description = "The Y axis rotation speed in degrees per second", suffix = " deg/s"},
+    Z = {default = 0, description = "The Z axis rotation speed in degrees per second", suffix = " deg/s"},
+  }
+}
+```
+
+Next we need our Lua script to use those values when rotating the entity. Some maths is done to convert to rotations in degrees.
+
+```lua
+function ConstantRotate:OnTick(deltaTime, timePoint)
+  TransformBus.Event.RotateAroundLocalX(self.entityId, deltaTime * self.Properties.X * math.pi / 180)
+  TransformBus.Event.RotateAroundLocalY(self.entityId, deltaTime * self.Properties.Y * math.pi / 180)
+  TransformBus.Event.RotateAroundLocalZ(self.entityId, deltaTime * self.Properties.Z * math.pi / 180)
+end
+```
+
+***
+
+### Complete `ConstantRotate` Lua Script
+
+```lua
+local ConstantRotate = 
+{
+  Properties =
+  {
+    X = {default = 0, description = "The X axis rotation speed in degrees per second", suffix = " deg/s"},
+    Y = {default = 0, description = "The Y axis rotation speed in degrees per second", suffix = " deg/s"},
+    Z = {default = 0, description = "The Z axis rotation speed in degrees per second", suffix = " deg/s"},
+  }
+}
+
+function ConstantRotate:OnActivate()
+  self.tickHandler = TickBus.Connect(self)
+end
+
+function ConstantRotate:OnDeactivate()
+  self.tickHandler:Disconnect()
+  self.tickHandler = nil
+end
+
+function ConstantRotate:OnTick(deltaTime, timePoint)
+  TransformBus.Event.RotateAroundLocalX(self.entityId,  deltaTime * self.Properties.X * math.pi / 180)
+  TransformBus.Event.RotateAroundLocalY(self.entityId,  deltaTime * self.Properties.Y * math.pi / 180)
+  TransformBus.Event.RotateAroundLocalZ(self.entityId,  deltaTime * self.Properties.Z * math.pi / 180)
+end
+
+return ConstantRotate
+```
