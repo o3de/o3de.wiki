@@ -92,6 +92,7 @@ Afterwards, you can reflect any of the basic Lua types or reflected classes in O
 * `prefix` for numbers
 * `min` for numbers
 * `max` for numbers
+* `step` for numbers
 
 Lists of data are converted to arrays. It is also possible to omit any keywords and the enclosing braces if they are not required. Here are some examples showing different ways of reflecting data to the editor:
 
