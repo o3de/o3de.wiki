@@ -13,5 +13,5 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 2. Download the [WinPixEventRuntime](https://www.nuget.org/packages/WinPixEventRuntime/1.0.210209001) nuget package (note that this link directs you to version 1.0.210209001 which is the currently supported version).
 3. Unzip the nuget package (optionally by changing the file extension to `.zip`) either to `$LY_3RDPARTY_PATH/WinPixEventRuntime` or to a custom path
 4. Set the CMake flag `LY_PIX_ENABLED` (pass `LY_PIX_ENABLED=ON` to your cmake configure command or set the variable in your `CMakeCache.txt` file and regenerate).
-5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly
+5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly (note, this should point to where you extracted the WinPixEventRuntime package, *not* where the Pix executable is installed)
 6. After regenerating and recompiling, you should be able attach Pix to a running instance or launch the app from Pix directly. If you intend to perform GPU captures, you must launch the app from Pix at this time.
