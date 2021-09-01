@@ -1,3 +1,7 @@
+## Engine Programming Info
+
+* [CPU & GPU Debugging and Profiling Tools](https://github.com/o3de/o3de/wiki/CPU-&-GPU-Debugging-and-Profiling-Tools)
+
 ## Lua Scripting in O3DE
 _By Pinfel#3943 (Discord)_
 
