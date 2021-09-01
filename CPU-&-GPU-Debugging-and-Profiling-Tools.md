@@ -1,0 +1,17 @@
+## RenderDoc (GPU debugging)
+
+1. Install RenderDoc
+2. Set the CMake flag `LY_RENDERDOC_ENABLED` (pass `LY_RENDERDOC_ENABLED=ON` to your cmake configure command or set the variable in your `CMakeCache.txt` file and regenerate).
+3. Run the executable with `--enableRenderDoc`
+4. Attach RenderDoc to the running instance (note: do *not* launch the app within RenderDoc as we load the RenderDoc DLL ourselves manually just prior to device creation).
+
+Note that on DX12, Pix must also be enabled for GPU event markers (see instructions below).
+
+## Pix (CPU & GPU profiling)
+
+1. Install Pix ([installer link](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RWFWkd)). Version 2107.01 is supported at this time.
+2. Download the [WinPixEventRuntime](https://www.nuget.org/packages/WinPixEventRuntime/1.0.210209001) nuget package (note that this link directs you to version 1.0.210209001 which is the currently supported version).
+3. Unzip the nuget package (optionally by changing the file extension to `.zip`) either to `$LY_3RDPARTY_PATH/WinPixEventRuntime` or to a custom path
+4. Set the CMake flag `LY_PIX_ENABLED` (pass `LY_PIX_ENABLED=ON` to your cmake configure command or set the variable in your `CMakeCache.txt` file and regenerate).
+5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly
+6. After regenerating and recompiling, you should be able attach Pix to a running instance or launch the app from Pix directly. If you intend to perform GPU captures, you must launch the app from Pix at this time.
