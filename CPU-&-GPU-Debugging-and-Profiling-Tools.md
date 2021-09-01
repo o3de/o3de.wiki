@@ -18,4 +18,4 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 
 ## GPU hardware counters
 
-If you want to see GPU hardware counters in Pix, remember to enable developer features in the Nvidia control panel (for developers using Nvidia cards).
+If you want to see GPU hardware counters in Pix, remember to enable performance counter access in the "Developer" options group of the Nvidia control panel (for developers using Nvidia cards).
