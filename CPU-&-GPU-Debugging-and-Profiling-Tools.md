@@ -11,6 +11,8 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 
 ## Pix (CPU & GPU profiling)
 
+**Note:** Only available in Windows
+
 1. Install Pix ([installer link](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RWFWkd)). Version 2107.01 is supported at this time.
 2. Download the [WinPixEventRuntime](https://www.nuget.org/packages/WinPixEventRuntime/1.0.210209001) nuget package (note that this link directs you to version 1.0.210209001 which is the currently supported version).
 3. Unzip the nuget package (optionally by changing the file extension to `.zip`) either to `$LY_3RDPARTY_PATH/winpixeventruntime` or to a custom path
