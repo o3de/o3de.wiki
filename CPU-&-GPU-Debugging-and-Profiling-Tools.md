@@ -23,3 +23,5 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 ## GPU hardware counters
 
 If you want to see GPU hardware counters in Pix, remember to enable performance counter access in the "Developer" options group of the Nvidia control panel (for developers using Nvidia cards).
+
+To force the selection of a particular GPU adapter, use the `--forceAdapter="Your Adapter Name"` command line option. Note that the list of available devices is printed on startup.
