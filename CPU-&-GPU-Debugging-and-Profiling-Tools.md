@@ -19,8 +19,8 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 4. Set the CMake flag `LY_PIX_ENABLED` (pass `LY_PIX_ENABLED=ON` to your cmake configure command). 
 5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly (note, this should point to where you extracted the WinPixEventRuntime package, *not* where the Pix executable is installed)
 6. After regenerating and recompiling, you have two options to do GPU captures
-* Option 1 - Launch your app from Pix with 'Launch For GPU Capture' button enabled
-* Option 2 - Run the executable with `--enablePixGPU'. Open pix and attach to your app with 'For GPU Capture' button enabled.
+    * Option 1 - Launch your app from Pix with 'Launch For GPU Capture' button enabled
+    * Option 2 - Run the executable with `--enablePixGPU'. Open pix and attach to your app with 'For GPU Capture' button enabled.
 
 ## GPU hardware counters
 
