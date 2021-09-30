@@ -11,5 +11,5 @@ Steps to create a modular Physical Sky.
 
 Now you will have a modular Physical Sky, see image:
 
-:https://drive-render.corp.amazon.com/view/shawstar@/EnvUsingPhySky.PNG[Image]
+https://drive-render.corp.amazon.com/view/shawstar@/EnvUsingPhySky.PNG[Image]
 
