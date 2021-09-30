@@ -10,5 +10,6 @@ Steps to create a modular Physical Sky.
 * Zero out the Sun Transforms
 
 Now you will have a modular Physical Sky, see image:
-image::https://drive-render.corp.amazon.com/view/shawstar@/EnvUsingPhySky.PNG[Image]
+
+:https://drive-render.corp.amazon.com/view/shawstar@/EnvUsingPhySky.PNG[Image]
 
