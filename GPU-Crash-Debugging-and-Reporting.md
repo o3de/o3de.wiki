@@ -1,5 +1,6 @@
-So you've encountered a crash in the GPU 🐞, what are your options?
 _NOTE: a "device removal" in the logs constitutes a crash as far as GPU crashes go_
+
+So you've encountered a crash in the GPU 🐞, what are your options?
 
 The most helpful thing you can do is file an issue, and provide as much information as possible. Standard reporting practices apply (minimal reproducible steps are awesome), but its also recommended that you try an alternative RHI (instructions below) and enable validation to see if additional information is produced that you could include in the bug report. For users with multiple GPUs (e.g. multiple discrete GPUs, or an integrated GPU), instructions on switching the GPU selected are described below as well.
 
