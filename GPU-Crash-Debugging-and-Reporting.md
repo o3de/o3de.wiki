@@ -22,8 +22,6 @@ Pass one of the following values to the CLI option `--rhi-device-validation=` to
 - `--rhi-device-validation="verbose"`
 - `--rhi-device-validation="gpu"`
 
-For Vulkan is you'll need to install the latest validation layers. Validation layers are included as part of the Lunar SDK. You can download and install the SDK from https://www.lunarg.com/vulkan-sdk/
-
 ## DRED/Aftermath
 
 _TODO: Some changes to the integration are planned, this will be documented when complete_
