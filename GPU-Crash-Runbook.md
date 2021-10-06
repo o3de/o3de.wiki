@@ -1,3 +1,5 @@
+So you've encountered a crash in the GPU 🐞, what are your options? The most helpful thing you can do is file an issue, and provide as much information as possible. Standard reporting practices apply (minimal reproducible steps are awesome), but its also recommended that you try an alternative RHI (instructions below) and enable validation to see if additional information is produced that you could include in the bug report. For users with multiple GPUs (e.g. multiple discrete GPUs, or an integrated GPU), instructions on switching the GPU selected are described below as well.
+
 ## Issue Reporting
 
 When reporting a crash encountered, please indicate your GPU vendor (e.g. Nvidia, AMD, Intel, Apple, etc.), device name (e.g. RTX2080), and driver version. Next, indicate what RHI you were using (e.g. Vulkan, D3D12, Metal).
@@ -16,6 +18,6 @@ Pass one of the following values to the CLI option `--rhi-device-validation=` to
 - `--rhi-device-validation="verbose"`
 - `--rhi-device-validation="gpu"`
 
-## Aftermath
+## DRED/Aftermath
 
-_TODO: Document_
+_TODO: Some changes to the integration are planned, this will be documented when complete_
