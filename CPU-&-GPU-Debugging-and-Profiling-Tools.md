@@ -35,7 +35,15 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 3. Unzip the nuget package (optionally by changing the file extension to `.zip`) either to `$LY_3RDPARTY_PATH/winpixeventruntime` or to a custom path
 4. Set the CMake flag `LY_PIX_ENABLED` (pass `LY_PIX_ENABLED=ON` to your cmake configure command). 
 5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly (note, this should point to where you extracted the WinPixEventRuntime package, *not* where the Pix executable is installed)
-6. After regenerating and recompiling, you have two options to do GPU captures
+6. After regenerating and recompiling, you'll be able to do captures for CPU timings, or GPU analysis.
+
+### CPU Profiling
+
+Ensure that GPU capture is unchecked when launching or attaching to the executable you wish to profile. After Pix is attached to the runtime, collect a timing capture (not the "legacy capture") by hitting the big play button. You'll generally want to collect samples (at 4k to 8k rate), along with kernel and IO data. Callstacks on context switches can also be helpful when diagnosing multithreaded workload issues and performance bottlenecks.
+
+### GPU profiling
+
+You have two options to do GPU captures
     * Option 1 - Launch your app from Pix with 'Launch For GPU Capture' button enabled
     * Option 2 - Run the executable with `--enablePixGPU`. Open pix and attach to your app with 'For GPU Capture' button enabled.
 
