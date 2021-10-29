@@ -54,3 +54,18 @@ NOTE: When attempting to profile applications launched as child-processes, use t
 If you want to see GPU hardware counters in Pix, remember to enable performance counter access in the "Developer" options group of the Nvidia control panel (for developers using Nvidia cards).
 
 To force the selection of a particular GPU adapter, use the `--forceAdapter="Your Adapter Name"` command line option. Note that the list of available devices is printed on startup.
+
+## Profiler Gem (in-game CPU profiling)
+
+**Note:** Currently only confirmed for Windows, other platforms testing is underway
+
+1. Enable the "Profiler" Gem via the Project Manager tool (bin/o3de) or the O3DE CLI (scripts/o3de)<br/>
+CLI Example:
+```
+cd <engine_root>
+./scripts/o3de enable-gem -pp <project_path> -gn Profiler
+```
+2. Build as you would normally
+3. While running either the GameLauncher or Editor, press the "Home" key to bring up the ImGui menu
+4. Select "Profiler" from the menu bar, then the "CPU" entry in the dropdown
+5. This will bring up a window giving both a statistical and visual breakdown of the CPU usage
