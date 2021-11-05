@@ -39,7 +39,7 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 
 ### CPU Profiling
 
-Ensure that GPU capture is unchecked when launching or attaching to the executable you wish to profile. After Pix is attached to the runtime, collect a timing capture (not the "legacy capture") by hitting the big play button. You'll generally want to collect samples (at 4k to 8k rate), along with kernel and IO data. Callstacks on context switches can also be helpful when diagnosing multithreaded workload issues and performance bottlenecks.
+Ensure that GPU capture is unchecked when launching or attaching to the executable you wish to profile. After Pix is attached to the runtime, collect a timing capture (not the "legacy capture") by hitting the big play button. You'll generally want to collect samples (at 4k to 8k rate) (along with kernel and IO data as needed). Callstacks on context switches can also be helpful when diagnosing multithreaded workload issues and performance bottlenecks.
 
 ### GPU profiling
 
