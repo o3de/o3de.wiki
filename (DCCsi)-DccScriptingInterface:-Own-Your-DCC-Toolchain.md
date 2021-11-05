@@ -68,4 +68,5 @@ The following guide the direction of developing the DCCsi Cross-DCC Python Scrip
 
 (More to come)
 
+![DCCsi_Diagram](https://github.com/HogJonny-AMZN/O3DE/blob/main/Images/DCCsi/dcc_scripting_interface_diagram.png)
 
