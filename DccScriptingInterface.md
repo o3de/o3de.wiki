@@ -1,7 +1,7 @@
 This page outlines basic information about a DCC-Agnostic Python Framework (as a Gem) known as the DccScriptingInterface (aka DCCsi)
 
 The DCCsi is located in a location similar to the following:
-    C:\Depot\o3de-engine\Gems\AtomLyIntegration\TechnicalArt\DccScriptingInterface
+* C:\Depot\o3de-engine\Gems\AtomLyIntegration\TechnicalArt\DccScriptingInterface
 
 The DCCsi is related to multiple light-weight integrations for DCC applications and their Python APIs/SDKs.
 
