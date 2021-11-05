@@ -17,8 +17,7 @@ Why the name 'DCC Scripting Interface'?  Atom calls a lot of their APIs an 'Inte
 ### Goals
 We intend to develop the DCCsi with goals similar to the following:
 
-* An out-of-box, shared development environment for technical artists, oriented to working with Python across a number of DCC tools.
-Leverage the existing python ecosystem for technical art.
+* An out-of-box, shared development environment for technical artists, oriented to working with Python across a number of DCC tools, and leverage the existing python ecosystem for technical art.
 * Use DCC apps like Blender, Maya or Substance in the Python driven VFX and Games ecosystem, to 'extend O3DE', and unlock its potential for content creators, and the Technical Artists that service them.
 * Show how to deepen 'DCC Tool Integrations' by building custom solutions and workflows utilizing extensibility like the 'Substance Automation Toolkit' (A python based ASK and APIs for working with substance files.)
 * Full material and workflow validation for 'PBR Rendering', and 'End-to-End Substance Workflow', and WYSIWYG 'Synced Look Development' across the tool chain.
