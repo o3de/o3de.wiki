@@ -25,16 +25,19 @@ Each O3DE project can override or modify both the ImageBuilder.settings file or 
 
 For modifying ImageBuilder.settings, user may create a json merge patch in the said folder using the same name ImageBuilder.settings. The image builder will merge this file and \Gems\Atom\Asset\ImageProcessingAtom\Assets\Config\ImageBuilder.settings to get the final settings. 
 For example, the ImageBuilder.settings may look like this:
-`{`
-    `"ClassData": {`
-        `"PresetsByFileMask": {`
-            `// remote _diff file mask`
-            `"_diff": null,`
-			`// add new mapping for _alpha`
-            `"_alpha": [ "Alpha"]`
-		`}`
-	`}`
-`}`
+
+```json
+{
+    "ClassData": {
+        "PresetsByFileMask": {
+            // remote _diff file mask
+            "_diff": null,
+            // add new mapping for _alpha
+            "_alpha": [ "Alpha"]
+        }
+    }
+}
+```
 
 For preset files, currently the same preset in project folder is overriding the preset in default folder. (We may consider to switch it to use merge in the future). User may also adding new preset files in project folder to add new customized presets. It's preferred to add file mask mapping for the new presets in ImageBuilder.settings for easy apply new presets to files. The fileMasks in each preset is still supported but it might be deprecated in the future.
 
