@@ -17,8 +17,11 @@ Here are a list of supported image file types
 
 # Image Builder Settings
 The default settings used by the image builder is located in O3DE's \Gems\Atom\Asset\ImageProcessingAtom\Assets\Config\ folder which we call it default folder. 
+
 There are two types of settings files: one ImageBuilder.settings file and .preset files. Both of these setting files are in json format. 
+
 The ImageBuilder.settings defines global settings for the builder. You can find the list of available settings in BuilderSettingManager::Reflect(AZ::ReflectContext* context) function. 
+
 A preset file defines all the conversion which could happen in an image conversion process. The available settings are listed in void PresetSettings::Reflect(AZ::ReflectContext* context) function. 
 
 Each O3DE project can override or modify both the ImageBuilder.settings file or any preset files. It can also add new presets. These files should be placed in %project%\Config\AtomImageBuilder\ folder which we call it project folder. 
@@ -39,11 +42,13 @@ For example, the ImageBuilder.settings may look like this:
 }
 ```
 
-For preset files, currently the same preset in project folder is overriding the preset in default folder. (We may consider to switch it to use merge in the future). User may also adding new preset files in project folder to add new customized presets. It's preferred to add file mask mapping for the new presets in ImageBuilder.settings for easy apply new presets to files. The fileMasks in each preset is still supported but it might be deprecated in the future.
+For preset files, currently the same preset in project folder is overriding the preset in default folder. (We may consider to switch it to use merge in the future). Users may also adding new preset files in project folder to add new customized presets. It's preferred to add file mask mapping for the new presets in ImageBuilder.settings for easy apply new presets to files. The fileMasks in each preset is still supported but it might be deprecated in the future.
 
 # File Mask Mapping
 We are using file masks (suffix) as the primary way to determinate how to choose the right preset for an image file when processing it. This is to avoid user has to create settings for each texture.
-If user don't want to use the system suggested preset for specific image file, they could use Texture Settings Editor to select the preset they want for the texture. The per image setting is saved in an .assetinfo file in the same folder as the image.
+
+If users don't want to use the system suggested preset for specific image file, they could use Texture Settings Editor to select the preset they want for the texture. The per image setting is saved in an .assetinfo file in the same folder as the image.
+
 The Texture Settings Editor can be accessed via Editor->Asset Browser->(right click an image file) Texture Settings Editor. 
 
 # Other Information 
