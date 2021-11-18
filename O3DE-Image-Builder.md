@@ -47,5 +47,5 @@ If user don't want to use the system suggested preset for specific image file, t
 The Texture Settings Editor can be accessed via Editor->Asset Browser->(right click an image file) Texture Settings Editor. 
 
 # Other Information 
-The asset job log for image assets in AssetProcessor window may show some useful information for the image. It includes the preset used for processing the image, the image's output resolution, pixel format, file size, compressor, compression time and etc. 
-User can also use right click menu in Asset Browser to save the processed image file (.streamingimage) to a DDS file which can be viewed by some dds viewers. 
+* The asset job log for image assets in AssetProcessor window may show some useful information for the image. It includes the preset used for processing the image, the image's output resolution, pixel format, file size, compressor, compression time and etc. 
+* User can also use right click menu in Asset Browser to save the processed image file (.streamingimage) to a DDS file which can be viewed by some dds viewers. 
