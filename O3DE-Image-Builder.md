@@ -26,7 +26,7 @@ Each O3DE project can override or modify both the ImageBuilder.settings file or 
 For modifying ImageBuilder.settings, user may create a json merge patch in the said folder using the same name ImageBuilder.settings. The image builder will merge this file and \Gems\Atom\Asset\ImageProcessingAtom\Assets\Config\ImageBuilder.settings to get the final settings. 
 For example, the ImageBuilder.settings may look like this:
 
-```json
+```
 {
     "ClassData": {
         "PresetsByFileMask": {
