@@ -30,9 +30,9 @@ For example, the ImageBuilder.settings may look like this:
 {
     "ClassData": {
         "PresetsByFileMask": {
-            // remote _diff file mask
+            // remove _diff file mask
             "_diff": null,
-            // add new mapping for _alpha
+            // add new mapping to map _alpha to Alpha preset
             "_alpha": [ "Alpha"]
         }
     }
