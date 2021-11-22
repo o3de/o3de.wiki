@@ -57,7 +57,7 @@ To force the selection of a particular GPU adapter, use the `--forceAdapter="You
 
 ## Profiler Gem (in-game CPU profiling)
 
-**Note:** Currently only confirmed for Windows, other platforms testing is underway
+**Note:** Supported on Android, Linux, macOS (Intel only currently), and Windows. iOS and Apple Silicon macOS testing is still underway.
 
 1. Enable the "Profiler" Gem via the Project Manager tool (bin/o3de) or the O3DE CLI (scripts/o3de)<br/>
 CLI Example:
@@ -65,7 +65,9 @@ CLI Example:
 cd <engine_root>
 ./scripts/o3de enable-gem -pp <project_path> -gn Profiler
 ```
-2. Build as you would normally
-3. While running either the GameLauncher or Editor, press the "Home" key to bring up the ImGui menu
+2.  Build as you would normally
+3. Enable the ImGui menu
+    - **Host Platforms:** While running either the GameLauncher or Editor, press the "Home" key to bring up the ImGui menu
+    - **Mobile Platforms:** Edit the respective platform's system config (e.g. Android = system_android_android.cfg) to include `imgui_EnableImGui=1` before deploying to device
 4. Select "Profiler" from the menu bar, then the "CPU" entry in the dropdown
 5. This will bring up a window giving both a statistical and visual breakdown of the CPU usage
