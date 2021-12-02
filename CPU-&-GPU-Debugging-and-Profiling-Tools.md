@@ -55,6 +55,10 @@ If you want to see GPU hardware counters in Pix, remember to enable performance 
 
 To force the selection of a particular GPU adapter, use the `--forceAdapter="Your Adapter Name"` command line option. Note that the list of available devices is printed on startup.
 
+## Other GPU Profilers
+
+Other GPU profilers (e.g. Nvidia Nsight) also benefit from having Pix events to instrument the timeline. To enable GPU pix events without loading the Pix runtime DLL at application start, use the `--enablePixGpuMarkers` CLI flag.
+
 ## Profiler Gem (in-game CPU profiling)
 
 **Note:** Supported on Android, Linux, macOS (Intel only currently), and Windows. iOS and Apple Silicon macOS testing is still underway.
