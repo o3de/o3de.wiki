@@ -46,7 +46,7 @@ Ensure that GPU capture is unchecked when launching or attaching to the executab
 You have two options to do GPU captures:
 
 * Launch your app from Pix with the 'Launch For GPU Capture' checkbox checked
-* Run the executable with `--enablePixGPU`. Open pix and attach to your app with 'For GPU Capture' button enabled.
+* Run the executable with `--enablePixGPU`. Open pix and attach to your app with 'For GPU Capture' button enabled
 
 NOTE: When attempting to profile applications launched as child-processes, use the "Attach to Process" functionality in Pix instead of trying to launch the process directly.
 
