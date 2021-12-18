@@ -1,7 +1,7 @@
-Windows, profile
-CPU: AMD Ryzen Threadripper 3970X 32-Core Processor
-RAM: 64.0 GB Speed: 3600 MHz (8x8Gb Quad-channel)
-Drive: Viper M.2 VP4100
+* Windows, profile
+* CPU: AMD Ryzen Threadripper 3970X 32-Core Processor
+* RAM: 64.0 GB Speed: 3600 MHz (8x8Gb Quad-channel)
+* Drive: Viper M.2 VP4100
 
 | Target | Duration |
 | -- | -- |
