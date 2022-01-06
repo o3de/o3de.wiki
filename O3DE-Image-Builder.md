@@ -15,6 +15,54 @@ Here are a list of supported image file types
 * "*.dds"
 * "*.exr"
 
+# Supported Image Pixel Format
+Here are a list of supported image pixel formats:
+(origin: o3de/Gems/Atom/Asset/ImageProcessingAtom/Code/Source/Processing/PixelFormatInfo.cpp)
+
+Unsigned
+* "R8G8B8A8"
+* "R8G8B8X8"
+* "R8G8"
+* "R8"
+* "A8"
+* "R16G16B16A16"
+* "R16G16"
+* "R16"
+
+ASTC
+* "ASTC_4x4"
+* "ASTC_5x4"
+* "ASTC_5x5"
+* "ASTC_6x5"
+* "ASTC_6x6"
+* "ASTC_8x5"
+* "ASTC_8x6"
+* "ASTC_8x8"
+* "ASTC_10x5"
+* "ASTC_10x6"
+* "ASTC_10x8"
+* "ASTC_10x10"
+* "ASTC_12x10"
+* "ASTC_12x12"
+
+BCn
+* "BC1"
+* "BC3"
+* "BC4"
+* "BC5"
+* "BC6UH"
+* "BC7"
+
+Float formats
+* "R9G9B9E5"
+* "R32G32B32A32F"
+* "R32G32F"
+* "R32F"
+* "R16G16B16A16F"
+* "R16G16F"
+* "R16F"
+
+
 # Image Builder Settings
 The default settings used by the image builder is located in O3DE's \Gems\Atom\Asset\ImageProcessingAtom\Assets\Config\ folder which we call it default folder. 
 
