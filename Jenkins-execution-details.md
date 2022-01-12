@@ -4,6 +4,7 @@ O3DE has a Jenkins instance. AWS has another instance setup in their fork. Any c
 
 Within each Jenkins instance, things are divided into "pipelines". 
 > A Pipelines is a suite of plugins which supports implementing and integrating continuous delivery pipelines into Jenkins. (https://www.jenkins.io/doc/pipeline/tour/hello-world/)
+
 I apologize for that awful definition. Just wanted to quote it because the concept of a "pipeline" is really ambiguous under Jenkins. My definition of a pipeline is "a suite or suites of jobs". I am diverging a bit from what Jenkins provides and what doesnt. Jenkins allows to create pipelines that may not run on any branch, or run in multiple repositories on multiple branches. However, at the end of the day, you will see a list of suites and within each of those suites you will see a set of jobs with a certain "structure". 
 
 The O3DE instance is located in https://jenkins.build.o3de.org/job/O3DE/
