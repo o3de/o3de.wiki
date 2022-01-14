@@ -1,3 +1,5 @@
+*This page is pending to move to the [O3DE Documentation > Atom Renderer Guide](https://www.o3de.org/docs/atom-guide/). See [PR](https://github.com/o3de/o3de.org/pull/1357) here.*
+
 _NOTE: a "device removal" in the logs constitutes a crash as far as GPU crashes go_
 
 So you've encountered a crash in the GPU 🐞, what are your options?
