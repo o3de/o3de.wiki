@@ -9,3 +9,8 @@
 * [Using Tick Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Tick-Bus)
 * [Using Transform Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Transform-Bus)
 * [Reflecting Properties to the Editor](https://github.com/o3de/o3de/wiki/%5BLua%5D-Reflecting-Properties-to-the-Editor)
+
+## Render Pipeline Interface (RPI)
+* [Work With Passes In Gems](https://github.com/o3de/o3de/wiki/Work-With-Passes-In-Gems)
+* [Image Builder](https://github.com/o3de/o3de/wiki/O3DE-Image-Builder)
+
