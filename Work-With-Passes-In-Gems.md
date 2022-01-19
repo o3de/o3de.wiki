@@ -39,7 +39,8 @@ Another potential naming conflict gems should avoid is the pass template naming 
 There is no limitation on how many pass template mappings files can one gem have since the gem has full control on how to load those mappings.
 
 This means gem may create different pass template mappings for different platform and only load the mappings for current platform if there is some complicated use case.
-Gems Require Render Pipeline Change
+
+# Gems Require Render Pipeline Change
 
 Some gems may need to add and modify the main(default) render pipeline which is defined in Atom common feature gem. But it would be difficult to merge changes from two (or more) different gems into the final render pipeline used by the game project. It usually requires people know those changes from all the gems.
 
