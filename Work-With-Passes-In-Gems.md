@@ -9,7 +9,7 @@ For gems which have their own pass template assets, they could create their own 
 The pass template mappings files should be loaded before the RenderPipelines which may use their pass templates are created. To load the pass template mappings at earliest time when it's possible, a RPI::PassSystemInterface::OnReadyLoadTemplatesEvent::Handler can be added to the gem's system component.
 
 For example, the Atom Feature Common gem adds a  m_loadTemplatesHandler in its CommonSystemComponent.
-
+```
 // Gems\Atom\Feature\Common\Code\Source\CommonSystemComponent.h
 RPI::PassSystemInterface::OnReadyLoadTemplatesEvent::Handler m_loadTemplatesHandler;
 
@@ -27,7 +27,7 @@ void CommonSystemComponent::LoadPassTemplateMappings()
 
 // In your gem system component ::Deactivate method add the disconnect call
 m_loadTemplatesHandler.Disconnect()
-
+```
 
 # Naming
 
@@ -50,7 +50,7 @@ This script should be located in the gem and written by gem owner who knows the 
 Atom RPI would provide a helper library which provide functions to make modifications to pass assets.
 
 For example, the PopcornFx gem's enable python script may look like this which insert a distortion pass after transparent pass and update all the passes which use transparent pass' output attachment to use the distortion pass' output attachment. 
-'''
+```
 import os
 
 from atom_rpi_tools.pass_data import PassTemplate
@@ -103,10 +103,10 @@ renderPipeline.replace_references_after(refPass, 'TransparentPass', 'InputOutput
 
 # Save the updated render pipeline
 renderPipeline.save()
-'''
+```
 
 The python script for TressFx gem:
-'''
+```
 import Atom.Pass //helper library
 
 // Run this script for the project when this gem is enabled
@@ -126,6 +126,6 @@ startPos = renderPipeline.FindPass(newPassName);
 renderPipeline.ReplaceAttachmentRef(startPos, "DepthPrePass", "Depth ", "HairParentPass", "Depth ");
 // Replace all TransparentPass.InputOutput with HairParentPass.RenderTargetInputOutput from the ref location
 renderPipeline.ReplaceAttachmentRef(startPos, "TransparentPass", "InputOutput", "HairParentPass", "RenderTargetInputOutput");
-'''
+```
 
 Using python script of modify main render pipeline is a short term solution. For long term, we want to use Pass/Render Pipeline editor tool to build render pipeline, or we may want to have a framework to modify the render pipeline when a gem module is loaded. 
