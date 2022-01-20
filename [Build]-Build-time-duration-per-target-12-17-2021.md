@@ -3,7 +3,7 @@
 * RAM: 64.0 GB Speed: 3600 MHz (8x8Gb Quad-channel)
 * Drive: Viper M.2 VP4100
 
-| Target | Duration |
+| Target | Duration (minutes:seconds) |
 | -- | -- |
 | ScriptCanvas.Static | 07:59.1 | 
 | AzToolsFramework | 02:30.1 | 
