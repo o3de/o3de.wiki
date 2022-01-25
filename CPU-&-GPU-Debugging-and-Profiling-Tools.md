@@ -30,8 +30,8 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 
 **Note:** Only available in Windows
 
-1. Install Pix ([installer link](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RWFWkd)). Version 2107.01 is supported at this time.
-2. Download the [WinPixEventRuntime](https://www.nuget.org/api/v2/package/WinPixEventRuntime/1.0.210209001) nuget package (note that this link directs you to version 1.0.210209001 which is the currently supported version).
+1. Install Pix ([installer link](https://devblogs.microsoft.com/pix/download/). Version 2107.01 and later is supported at this time.
+2. Download the [WinPixEventRuntime](https://www.nuget.org/api/v2/package/WinPixEventRuntime/1.0.210818001) nuget package (note that this link directs you to version 1.0.210818001 which is the currently supported version).
 3. Unzip the nuget package (optionally by changing the file extension to `.zip`) either to `$LY_3RDPARTY_PATH/winpixeventruntime` or to a custom path
 4. Set the CMake flag `LY_PIX_ENABLED` (pass `LY_PIX_ENABLED=ON` to your cmake configure command). 
 5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly (note, this should point to where you extracted the WinPixEventRuntime package, *not* where the Pix executable is installed)
