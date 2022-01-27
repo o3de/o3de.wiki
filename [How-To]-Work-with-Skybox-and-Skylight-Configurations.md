@@ -1,8 +1,8 @@
 Understanding: there are two independent but related component operators here
 - HDRi Skybox Component, this component **only** renders the backdrop skybox pass (and does not contribute light.)
 - Global Skylight (IBL), this component only injects 'image based lighting' into the scene:
-- - indirect diffuse lighting
-- - specular reflections
+- - indirect diffuse lighting (global also, feeds into the lighting system)
+- - specular reflections (global fallback, blends with local reflection probes)
 
 These can be used independently, they can be used together:
 - combined is likely the most common configuration (both entities on one component)
