@@ -34,4 +34,4 @@ There are endless options and many configurations.  You can for instance, use th
 
 ![image](https://user-images.githubusercontent.com/23222931/151418477-b0cd5f49-eff1-4a4c-b561-9531f5470d43.png)
 
-There is not currently an easy way to alter the 'clear color' (no draw) but there are viable and not difficult workarounds.  It would be trivial for you or anyone else, to simply create a library of low-resolution colored .exr images of various colors that can easily be added to one or more skybox components, then toggle between them.
+There is not currently an easy way to alter the 'clear color' (no draw) but there are viable and not difficult workarounds.  It would be trivial for you or anyone else, to simply create a library of low-resolution .exr images (add the filemask _iblskyboxcm.exr) of various colors, These can easily be added to one or more skybox components, then toggle between them.
