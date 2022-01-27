@@ -1,5 +1,3 @@
-A couple notes @benblack75 
-
 Understanding: there are two independent but related component operators here
 - HDRi Skybox Component, this component **only** renders the backdrop skybox pass (and does not contribute light.)
 - Global Skylight (IBL), this component only injects 'image based lighting' into the scene:
