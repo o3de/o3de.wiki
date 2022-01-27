@@ -19,7 +19,7 @@ We intend to develop the DCCsi with goals similar to the following:
 
 * An out-of-box, shared development environment for technical artists, oriented to working with Python across a number of DCC tools, and leverage the existing python ecosystem for technical art.
 * Use DCC apps like Blender, Maya or Substance in the Python driven VFX and Games ecosystem, to 'extend O3DE', and unlock its potential for content creators, and the Technical Artists that service them.
-* Show how to deepen 'DCC Tool Integrations' by building custom solutions and workflows utilizing extensibility like the 'Substance Automation Toolkit' (A python based ASK and APIs for working with substance files.)
+* Show how to deepen 'DCC Tool Integrations' by building custom solutions and workflows utilizing extensibility like the 'Substance Automation Toolkit' (A python based SDK and APIs for working with substance files.)
 * Full material and workflow validation for 'PBR Rendering', and 'End-to-End Substance Workflow', and WYSIWYG 'Synced Look Development' across the tool chain.
 
 ### Tenets
@@ -37,7 +37,7 @@ The following guide the direction of developing the DCCsi Cross-DCC Python Scrip
 * Lumberyard had little focus on 'technical art' development and advancement, was not python driven, provided no easy-access to an IDE environment for writing tools and debugging during development
 * Lumberyard had no common or shared python based frameworks to lower the barrier of entry for custom workflow or pipeline scripting and automation
 * Legacy Lumberyard DCC content work required plugins (for .cgf export), what tools provided were pre-compiled and C++ based, they had no definitive owner, they were difficult to maintain, they were not kept up to date. Later versions of Lumberyard no longer needed them (moved to FBX pipeline), but the ability to develop studio tools and extensions for the O3DE pipelines and Editor is still of value for many customers.
-* Before O3DE, Lumberyard Technical Artists could not maintain, customize, or extend their own domain easily (they were bottlenecked by C++ and Engineering support), the DCCsi empower the TeachArt and python community to join the development efforts and customize or extend O3DE.
+* Before O3DE, Lumberyard Technical Artists could not maintain, customize, or extend their own domain easily (they were bottlenecked by C++ and Engineering support), the DCCsi empower the TechArt and python community to join the development efforts and customize or extend O3DE.
 * Many Technical Artists we have interviewed over the years have wanted the same, we have evidence of many game teams building their own studio tools utilizing the python ecosystem, and we would like to make it easier to do this work by providing a starting point and useful frameworks.
 
 ## In Scope (Short Term)
