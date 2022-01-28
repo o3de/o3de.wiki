@@ -26,7 +26,7 @@ How to install Blender O3DE Scene Exporter Blender add-ons:
 
 To Do: add Linux and MacOS cross-platform support:
 - Linux: https://github.com/o3de/o3de/issues/7244
-- MacOS:
+- MacOS: https://github.com/o3de/o3de/issues/7245
 
 Possible future features:
 - convert/export lights and/or cameras as o3de prefab
