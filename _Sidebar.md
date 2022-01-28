@@ -14,3 +14,5 @@
 * [Work With Passes In Gems](https://github.com/o3de/o3de/wiki/Work-With-Passes-In-Gems)
 * [Image Builder](https://github.com/o3de/o3de/wiki/O3DE-Image-Builder)
 
+## Impactful Changes
+* [GHI-7125 : Flipped Bitangents](https://github.com/o3de/o3de/wiki/Impactful-Change:-Flipped-Bitangents)
