@@ -23,3 +23,7 @@ How to install Blender O3DE Scene Exporter Blender add-ons:
     You can now see the add on in Import-Export or search for O3DE*.
     Make sure its Checked to Active.
     This will add the new O3DE Tab and the new File Export to O3DE option to the Menu.
+
+Possible future features:
+- convert/export lights and/or cameras as o3de prefab
+- convert/export PrincipledBRDF materials to atom source .materials
