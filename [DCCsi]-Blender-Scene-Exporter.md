@@ -24,6 +24,10 @@ How to install Blender O3DE Scene Exporter Blender add-ons:
     Make sure its Checked to Active.
     This will add the new O3DE Tab and the new File Export to O3DE option to the Menu.
 
+To Do: add Linux and MacOS cross-platform support:
+- Linux: https://github.com/o3de/o3de/issues/7244
+- MacOS:
+
 Possible future features:
 - convert/export lights and/or cameras as o3de prefab
 - convert/export PrincipledBRDF materials to atom source .materials
