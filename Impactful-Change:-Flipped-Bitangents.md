@@ -35,7 +35,7 @@ This setting lets you choose which vertex data you want to visualize. The visual
 Normals, Tangents, and Bitangents:
 * These are normalized, then scaled to a 0-1 range. They are displayed in world-space. The corresponding colors, based on the direction along the primary axes, are as follows:
 * +x Light Coral
-* [[https://github.com/o3de/o3de/blob/25878f9487f8f562a8fa7e2ebb7a437cd44a3002/Gems/Atom/RPI/Assets/Textures/Defaults/Missing.png|alt=Light Coral]]
+* ![Light Coral](https://github.com/o3de/o3de/blob/25878f9487f8f562a8fa7e2ebb7a437cd44a3002/Gems/Atom/RPI/Assets/Textures/Defaults/Missing.png)
 * -x Teal
 * <image>
 * +y Bright Green
