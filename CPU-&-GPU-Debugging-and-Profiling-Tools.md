@@ -1,3 +1,5 @@
+_NOTE: The contents of this page pertain to the `development` branch, not the `main` branch or any particular release.
+
 ## Shader PDBs (D3D12 only)
 
 For shaders you wish to debug, you may add the following compiler options to the `.shader` file.
@@ -12,6 +14,17 @@ For shaders you wish to debug, you may add the following compiler options to the
 ```
 
 `GenerateDebugInfo` will emit PDB files in the same directory the shader bytecode is emitted. `DisableOptimizations` passes `-O0` to `dxc` and is optional but may be set if you wish for more direct debugging (in RenderDoc or Pix).
+
+Alternatively, you can enable PDB generation for all shaders globally by adding the following snippet in a `.setreg` file (place this in your user `.o3de/Registry` folder)
+
+```jsonc
+// Atom.setreg
+{
+    "Atom": {
+        "GraphicsDevMode": true
+    }
+}
+```
 
 After saving the shader file, the `AssetProcessor` will detect the changes, recompile the shader, and emit pdbs as needed. Note that in your graphics debugging tool, you'll need to add your project's shader paths to the PDB search paths. For the material type shaders for example, this would be found in `your_project_root/Cache/pc/materials/types`.
 
