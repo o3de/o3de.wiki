@@ -75,7 +75,7 @@ Other GPU profilers (e.g. Nvidia Nsight) also benefit from having Pix events to 
 
 ## Profiler Gem (in-game CPU profiling)
 
-**Note:** Supported on Android, Linux, macOS (Intel only currently), and Windows. iOS and Apple Silicon macOS testing is still underway.
+**Supported on all platforms**
 
 1. Enable the "Profiler" Gem via the Project Manager tool (bin/o3de) or the O3DE CLI (scripts/o3de)<br/>
 CLI Example:
