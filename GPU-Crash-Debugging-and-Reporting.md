@@ -24,7 +24,7 @@ Driver validation is enabled by default on debug builds. Pass one of the followi
 - `--rhi-device-validation="verbose"`
 - `--rhi-device-validation="gpu"`
 
-The CLI option takes precedence over any other behavior.
+The CLI option takes precedence over other behavior.
 ## DRED/Aftermath
 
 _TODO: Some changes to the integration are planned, this will be documented when complete_
