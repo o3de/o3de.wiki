@@ -18,12 +18,13 @@ You can select a non-default RHI using the `--rhi` command line option. For exam
 
 ## Enable Driver Validation
 
-Pass one of the following values to the CLI option `--rhi-device-validation=` to enable RHI-level validation. For Vulkan, be sure that you have the SDK installed before enabling device validation ([SDK link](https://vulkan.lunarg.com/sdk/home)).
+Driver validation is enabled by default on debug builds. Pass one of the following values to the CLI option `--rhi-device-validation=` to enable RHI-level validation. For Vulkan, be sure that you have the SDK installed before enabling device validation ([SDK link](https://vulkan.lunarg.com/sdk/home)).
 
 - `--rhi-device-validation="enable"`
 - `--rhi-device-validation="verbose"`
 - `--rhi-device-validation="gpu"`
 
+The CLI option takes precedence over any other behavior.
 ## DRED/Aftermath
 
 _TODO: Some changes to the integration are planned, this will be documented when complete_
