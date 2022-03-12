@@ -2,6 +2,7 @@
 
 * [GPU Crash Debugging and Reporting](https://github.com/o3de/o3de/wiki/GPU-Crash-Debugging-and-Reporting)
 * [CPU & GPU Debugging and Profiling Tools](https://github.com/o3de/o3de/wiki/CPU-&-GPU-Debugging-and-Profiling-Tools)
+* [GPU Memory Profiling](https://github.com/o3de/o3de/wiki/GPU-Memory-Profiling)
 
 ## Beginner Lua Scripting in O3DE
 
