@@ -1,4 +1,4 @@
-TL;DR gems can have their own pass templates mappings which contains their own pass templates but they also response to load them; gems could create a python script using Atom.Pass library to make modifications to main (default) render pipeline.
+TL;DR gems can have their own pass templates mappings which contains their own pass templates but they also response to load them; gems can use override FeatureProcessor::ApplyRenderPipelineChange() function to make modifications to main (default) render pipeline.
 
 # Load Pass Template Mappings
 
@@ -42,91 +42,88 @@ This means gem may create different pass template mappings for different platfor
 
 # Gems Require Render Pipeline Change
 
-Some gems may need to add and modify the main(default) render pipeline which is defined in Atom common feature gem. But it would be difficult to merge changes from two (or more) different gems into the final render pipeline used by the game project. It usually requires people know those changes from all the gems.
+Some gems may need to modify the main(default) render pipeline which is defined in Atom common feature gem. 
+Atom has a solution to address the most common use case, inject new passes to main render pipeline. 
 
-The solution Atom suggests is to have each gem creates a python script when will be run when the gem is enabled. When run the script, it would automatically apply the changes this gem need to the passes main render pipeline use.
+The FeatureProcessor provide a virtual function ApplyRenderPipelineChange() which is called when a RenderPipeline is added to a Scene. Developer can override this function in the gem and make modification there (usually inserts a new pass). 
 
-This script should be located in the gem and written by gem owner who knows the best on how to apply changes properly.
-
-Atom RPI would provide a helper library which provide functions to make modifications to pass assets.
-
-For example, the PopcornFx gem's enable python script may look like this which insert a distortion pass after transparent pass and update all the passes which use transparent pass' output attachment to use the distortion pass' output attachment. 
+In O3DE, this method is used by few gems such as LyShine(UI) Gem, AtomHair Gem and Terrain Gem which all need inject new passes to default render pipeline.
+For example, this is the code in LyShine gem which inserts a LyShineParent pass to main render pipeline. 
 ```
-import os
+    void LyShineFeatureProcessor::ApplyRenderPipelineChange(AZ::RPI::RenderPipeline* renderPipeline)
+    {
+        // Get the pass request to create LyShine parent pass from the asset
+        const char* passRequestAssetFilePath = "Passes/LyShinePassRequest.azasset";
+        auto passRequestAsset = AZ::RPI::AssetUtils::LoadAssetByProductPath<AZ::RPI::AnyAsset>(
+            passRequestAssetFilePath, AZ::RPI::AssetUtils::TraceLevel::Warning);
+        const AZ::RPI::PassRequest* passRequest = nullptr;
+        if (passRequestAsset->IsReady())
+        {
+            passRequest = passRequestAsset->GetDataAs<AZ::RPI::PassRequest>();
+        }
+        if (!passRequest)
+        {
+            AZ_Error("LyShine", false, "Failed to add LyShine parent pass. Can't load PassRequest from %s", passRequestAssetFilePath);
+            return;
+        }
 
-from atom_rpi_tools.pass_data import PassTemplate
-import atom_rpi_tools.utils as utils
+        // Return if the pass to be created already exists
+        AZ::RPI::PassFilter passFilter = AZ::RPI::PassFilter::CreateWithPassName(passRequest->m_passName, renderPipeline);
+        AZ::RPI::Pass* pass = AZ::RPI::PassSystemInterface::Get()->FindFirstPass(passFilter);
+        if (pass)
+        {
+            return;
+        }
 
-# Run this script from project's folder when enable this gem
-# Commond line: %engineFolder/python/python.cmd %engineFolder\Gems\Atom\Feature\Scripts\MergePipeline.py
+        // Create the pass
+        AZ::RPI::Ptr<AZ::RPI::Pass> lyShineParentPass  = AZ::RPI::PassSystemInterface::Get()->CreatePassFromRequest(passRequest);
+        if (!lyShineParentPass)
+        {
+            AZ_Error("LyShine", false, "Create LyShine parent pass from pass request failed");
+            return;
+        }
 
-# Folder of this py file
-dir_name = os.path.dirname(os.path.realpath(__file__))
-engine_path = os.getcwd()
-
-# project path
-project_path = os.path.join(engine_path,'AtomSampleViewer/')
-
-# Gem::Atom_Feature_Common gem's path since default render pipeline is comming from this gem
-source_gem = 'Gem::Atom_Feature_Common'
-gem_assets_path = os.path.join(engine_path,'Gems/Atom/feature/Common/Assets/')
-
-pipeline_relatvie_path = 'Passes/MainPipeline.pass'
-srcRenderPipeline = os.path.join(gem_assets_path, pipeline_relatvie_path)
-destRenderPipeline = os.path.join(project_path, pipeline_relatvie_path)
-# If the project doesn't have a customized main pipeline
-# copy the default render pipeline from Atom_Common_Feature gem to same path in project folder
-utils.find_or_copy_file(destRenderPipeline, srcRenderPipeline)
-
-# Load project render pipeline
-renderPipeline = PassTemplate(destRenderPipeline)
-
-# Skip if DistortionPass already exist
-newPassName = 'DistortionPass'
-if renderPipeline.find_pass(newPassName)>-1:
-    print('Skip merging. DistortionPass already exists')
-    exit()
- 
-# Insert DistortionPass after TransparentPass
-refPass = 'TransparentPass'
-# The data file for new pass request is in the same folder of the py file
-newPassRequestFilePath = os.path.join(dir_name, 'DistortionPass.data') 
-newPassRequestData = utils.load_json_file(newPassRequestFilePath)
-insertIndex = renderPipeline.find_pass(refPass)
-if insertIndex>-1:
-    renderPipeline.insert_pass_request_after_pass(insertIndex, newPassRequestData)
-else:
-    print('Failed to find ', refPass)
-    exit()
- 
-# Update connections for all the passes after TransparentPass
-renderPipeline.replace_references_after(refPass, 'TransparentPass', 'InputOutput', 'DistortionPass', 'OutputColor')
-
-# Save the updated render pipeline
-renderPipeline.save()
+        // Insert the LyShineParentPass before UIPass
+        bool success = renderPipeline->AddPassBefore(lyShineParentPass, AZ::Name("UIPass"));
+        // only create pass resources if it was success
+        if (!success)
+        {
+            AZ_Error("LyShine", false, "Add the LyShine parent pass to render pipeline [%s] failed",
+                renderPipeline->GetId().GetCStr());
+        }
+    }
 ```
-
-The python script for TressFx gem:
+The pass request which is used to create the LyShineParentPass is also save in a data file LyShinePassRequest.azasset. And this is how it looks
 ```
-import Atom.Pass //helper library
-
-// Run this script for the project when this gem is enabled
-// dest pipeline folder
-destRenderPipeline = "%project/Passes/MainPipeline.pass"
-srcRenderPipeline = "Gems/Atom/Feature/Common/Assets/Passes/MainPipeline.pass"// Check whether dest pipeline folder exist. if it doesn't exist, copy source render pipeline to dst render pipeline
-FindOrCopy(destRenderPipeline, srcRenderPipeline);renderPipeline = LoadJson(destRenderPIpeline);
-
-// Insert hair parent pass before transparentPass
-refPass = "TransparentPass"
-newPassDataFile = "HairParentPass.data"
-newPassName = "DistortionPass"
-renderPipeline.InsertPassBefore(newPassDataFile, refPassName);
-
-// Replace all DepthPrePass.Depth with HairParentPass.Depth from the ref location
-startPos = renderPipeline.FindPass(newPassName);
-renderPipeline.ReplaceAttachmentRef(startPos, "DepthPrePass", "Depth ", "HairParentPass", "Depth ");
-// Replace all TransparentPass.InputOutput with HairParentPass.RenderTargetInputOutput from the ref location
-renderPipeline.ReplaceAttachmentRef(startPos, "TransparentPass", "InputOutput", "HairParentPass", "RenderTargetInputOutput");
+{
+    "Type": "JsonSerialization",
+    "Version": 1,
+    "ClassName": "PassRequest",
+    "ClassData": {
+        "Name": "LyShinePass",
+        "TemplateName": "LyShineParentTemplate",
+        "Connections": [
+            {
+                "LocalSlot": "ColorInputOutput",
+                "AttachmentRef": {
+                    "Pass": "DebugOverlayPass",
+                    "Attachment": "InputOutput"
+                }
+            },
+            {
+                "LocalSlot": "DepthInputOutput",
+                "AttachmentRef": {
+                    "Pass": "DepthPrePass",
+                    "Attachment": "Depth"
+                }
+            }
+        ]
+    }
+}
 ```
 
-Using python script of modify main render pipeline is a short term solution. For long term, we want to use Pass/Render Pipeline editor tool to build render pipeline, or we may want to have a framework to modify the render pipeline when a gem module is loaded. 
+Notes
+There are few recommendation and limitations with this render pipeline modification solution. 
+It's recommended to only insert new passes to the render pipeline in the gem. The gem shouldn't change existing passes in current pipeline since it doesn't have ownership of them. 
+If there are more then one passes you need to insert to the render pipeline, try to group them under one ParentPass so you would need to insert one ParentPass to the render pipeline. Although, you can still insert multiple passes to different location in the render pipeline. And there is no restriction with that. 
+The new injected passes can output existing attachments in the current render pipeline but it can't output new attachments. This is because output new attachments requires update connections for passes after the injected passes which we don't have good support for. And also with majority use cases, there are no need to create new ones other than using existing ones. 
