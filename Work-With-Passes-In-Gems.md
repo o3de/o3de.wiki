@@ -122,7 +122,8 @@ The pass request which is used to create the LyShineParentPass is also save in a
 }
 ```
 
-Notes
+Notes:
+
 There are few recommendation and limitations with this render pipeline modification solution. 
 It's recommended to only insert new passes to the render pipeline in the gem. The gem shouldn't change existing passes in current pipeline since it doesn't have ownership of them. 
 If there are more then one passes you need to insert to the render pipeline, try to group them under one ParentPass so you would need to insert one ParentPass to the render pipeline. Although, you can still insert multiple passes to different location in the render pipeline. And there is no restriction with that. 
