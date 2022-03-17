@@ -4,7 +4,7 @@ GPU Memory Profiling is currently provided from the _Dear ImGui_ interface. To a
 
 ![image](https://user-images.githubusercontent.com/87345238/158007193-42cdba7c-728b-445e-ab2f-ec52dc1f1054.png)
 
-In the subsequently opened capture dialog, select the _Enable GpuMemoryView_ checkbox to bring up the _Gpu Memory Profiler_ window as seen below:
+In the subsequently opened capture dialog, select the _Enable GpuMemoryView_ checkbox to bring up the _Gpu Memory Profiler_ window as seen below (a more recent screenshot will also show buttons to save the memory capture to CSV or load an existing capture from CSV):
 
 ![image](https://user-images.githubusercontent.com/87345238/158007252-975fb809-e8ba-4496-90ab-5194f3c59d8b.png)
 
