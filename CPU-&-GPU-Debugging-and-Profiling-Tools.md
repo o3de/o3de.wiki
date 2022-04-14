@@ -20,8 +20,12 @@ Alternatively, you can enable PDB generation for all shaders globally by adding 
 ```jsonc
 // Atom.setreg
 {
-    "Atom": {
-        "GraphicsDevMode": true
+    "O3DE": { 
+        "Atom": {
+            "RHI": {
+                "GraphicsDevMode": true
+            }
+        }
     }
 }
 ```
