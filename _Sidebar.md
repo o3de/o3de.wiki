@@ -12,8 +12,10 @@
 * [Reflecting Properties to the Editor](https://github.com/o3de/o3de/wiki/%5BLua%5D-Reflecting-Properties-to-the-Editor)
 
 ## Render Pipeline Interface (RPI)
+* [Scene And Render Pipeline](https://github.com/o3de/o3de/wiki/Scene-and-Render-Pipeline)
 * [Work With Passes In Gems](https://github.com/o3de/o3de/wiki/Work-With-Passes-In-Gems)
 * [Image Builder](https://github.com/o3de/o3de/wiki/O3DE-Image-Builder)
+* [Atom RPI FAQ]()
 
 ## Impactful Changes
 * [GHI-7125 Flipped Bitangents](https://github.com/o3de/o3de/wiki/Impactful-Change---Flipped-Bitangents)
