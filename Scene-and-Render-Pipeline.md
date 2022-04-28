@@ -114,11 +114,10 @@ m_scene->AddRenderPipeline(m_pipeline2)
 ```
 A render pipeline is not necessary always render to a window (swapchain). It can also render to a texture.  There are several cases in Atom which uses render pipelines for other purpose.
 
-For example,
-
-    There is a render pipeline to which uses brdf function to render a brdf lookup texture which is generated in the beginning after the application started. This render pipeline only need to be rendered for one frame which you can set the RenderPipelineDescriptor::m_executeOnce to true.
-    Generating the material preview icon. We create a scene and a render pipeline to render the material preview to a texture then read it back to cpu and convert it to QImage.
-    Bake textures for environment probes. The render pipeline for one environment probe is added to current level scene when bake is triggered.  
+For example:
+* There is a render pipeline to which uses brdf function to render a brdf lookup texture which is generated in the beginning after the application started. This render pipeline only need to be rendered for one frame which you can set the RenderPipelineDescriptor::m_executeOnce to true.   
+* Generating the material preview icon. We create a scene and a render pipeline to render the material preview to a texture then read it back to cpu and convert it to QImage.
+* Bake textures for environment probes. The render pipeline for one environment probe is added to current level scene when bake is triggered.  
 
 Example: Switching Render Pipelines For A Viewport
 
