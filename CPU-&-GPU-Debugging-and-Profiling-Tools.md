@@ -13,7 +13,7 @@ For shaders you wish to debug, you may add the following compiler options to the
 }
 ```
 
-`GenerateDebugInfo` will emit PDB files in the same directory the shader bytecode is emitted. `DisableOptimizations` passes `-O0` to `dxc` and is optional but may be set if you wish for more direct debugging (in RenderDoc or Pix).
+`debug` will emit PDB files in the same directory the shader bytecode is emitted. 
 
 Alternatively, you can enable PDB generation for all shaders globally by adding the following snippet in a `.setreg` file (place this in your user `.o3de/Registry` folder)
 
