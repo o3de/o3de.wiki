@@ -6,9 +6,9 @@ For shaders you wish to debug, you may add the following compiler options to the
 
 ```json
 {
-    "CompilerHints": {
-        "DisableOptimizations": true,
-        "GenerateDebugInfo": true
+    "AddBuildArguments" :
+    {
+        "debug": true
     }
 }
 ```
