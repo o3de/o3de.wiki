@@ -49,5 +49,3 @@ You have a few options when trying to debug GPU TDRs or Device removed errors.
     * Recompile and run
     * When the gpu crashes the cpu will also crash/hang and allow you to inspect the main thread which should have called execute/commit on the work related to the pass that crashed the gpu. 
     
-
-_TODO: Some changes to the integration are planned, this will be documented when complete_
