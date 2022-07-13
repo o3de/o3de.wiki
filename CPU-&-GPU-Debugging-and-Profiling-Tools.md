@@ -3,7 +3,10 @@ _NOTE: The contents of this page pertain to the `development` branch, not the `m
 You have a few options when trying to debug GPU TDRs or Device removed errors.
 * DX12
     *  DRED - https://www.o3de.org/docs/atom-guide/dev-guide/troubleshoot/
-    *  Aftermath
+    *  Aftermath 
+        * Download Aftermath SDK
+        * You can either enable Aftermath code via a cmake variable LY_AFTERMATH_PATH or you can add an environment variable called ATOM_AFTERMATH_PATH and point it to the path where the SDK is downloaded and unzipped.
+        * Reconfigure and recompile and you should now have Aftermath support
 * Vulkan
     * Aftermath
 * Metal
