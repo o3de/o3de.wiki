@@ -13,4 +13,4 @@ The change above for example disables SPIR-V bytecode and null-platform shader g
 
 ## Disabling Shader Variant Compilation.
 If performance is not a concern, then it is possible to disable Shader Variant compilation:  
-Disable .azshadervariant compilation (via registry setting in: "\o3de\Gems\Atom\Asset\Shader\Registry\atom_shaders.setreg"
+Disable .azshadervariant compilation (via registry setting in: `\o3de\Gems\Atom\Asset\Shader\Registry\atom_shaders.setreg`
