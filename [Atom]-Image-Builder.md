@@ -92,6 +92,113 @@ For example, the ImageBuilder.settings may look like this:
 
 For preset files, currently the same preset in project folder is overriding the preset in default folder. (We may consider to switch it to use merge in the future). Users may also adding new preset files in project folder to add new customized presets. It's preferred to add file mask mapping for the new presets in ImageBuilder.settings for easy apply new presets to files. The fileMasks in each preset is still supported but it might be deprecated in the future.
 
+# Preset settings
+The settings in a preset file (*.preset) are defined in `PresetSettings `class which is located in `o3de\Gems\Atom\Asset\ImageProcessingAtom\Code\Source\BuilderSettings\PresetSettings.h` file. The names of the settings are mapped in `void PresetSettings::Reflect(AZ::ReflectContext* context)` function. Here some common used settings in a preset file. (There are few settings which are not often used are not listed here. You may find them in the header file)
+|Setting name |Description|
+|-------------|-------------------------|
+|Name         |Unique name of the preset|
+|Description  |A short description about what the preset is used for|
+|GenerateIBLOnly|Controls whether this preset only invokes IBL presets and does not generate its own output product|
+|SourceColor  |The color space of the source image. It can be sRGB or Linear|
+|DestColor    |The color space of the output image. It can be sRGB, Linear or Auto|
+|FileMasks    |A list of file suffixes which files with these suffixed are preferred to choose this preset|
+|PixelFormat  |The pixel format of output image. The format will be ignored if the OutputTypeHandling is set to UseInputFormat|
+|DiscardAlpha |Set to true to discard alpha channel data during converting|
+|MaxTextureSize|The maximum texture size for the output image |
+|MinTextureSize|The minimum texture size for the output image|
+|SizeReduceLevel|Reduce the texture size with specified levels (mip)|
+|GlossFromNormal|Set to true to generate glass data from the normal map and save it to alpha channel. The normal map will be normalized.|
+|MipRenormalize|Set to true to re-normalize mipmaps|
+|NumberResidentMips|Defines how many low level mipmaps are resident mipmaps when create the image. The system will decide how many if it's set to 0|
+|Swizzle      |Swizzle color channels|
+|CubemapSettings|Settings for cubemap|
+|MipMapSetting|Settings for generating mipmaps|
+|OutputTypeHandling|Decides if the output pixel format uses the PixelFormat or use the source image pixel format|
+
+Here is an example preset file for processing textures used for skybox
+```
+{
+    "Type": "JsonSerialization",
+    "Version": 1,
+    "ClassName": "MultiplatformPresetSettings",
+    "ClassData": {
+        "DefaultPreset": {
+            "UUID": "{F359CD3B-37E6-4627-B4F6-2DFC2C0E3C1C}",
+            "Name": "Skybox",
+            "SourceColor": "Linear",
+            "DestColor": "Linear",
+            "SuppressEngineReduce": true,
+            "PixelFormat": "R9G9B9E5",
+            "DiscardAlpha": true,
+            "MinTextureSize": 256,
+            "IsPowerOf2": true,
+            "CubemapSettings": {
+                "RequiresConvolve": false
+            }
+        },
+        "PlatformsPresets": {
+            "android": {
+                "UUID": "{F359CD3B-37E6-4627-B4F6-2DFC2C0E3C1C}",
+                "Name": "Skybox",
+                "SourceColor": "Linear",
+                "DestColor": "Linear",
+                "SuppressEngineReduce": true,
+                "PixelFormat": "R9G9B9E5",
+                "DiscardAlpha": true,
+                "MinTextureSize": 256,
+                "IsPowerOf2": true,
+                "CubemapSettings": {
+                    "RequiresConvolve": false
+                }
+            },
+            "ios": {
+                "UUID": "{F359CD3B-37E6-4627-B4F6-2DFC2C0E3C1C}",
+                "Name": "Skybox",
+                "SourceColor": "Linear",
+                "DestColor": "Linear",
+                "SuppressEngineReduce": true,
+                "PixelFormat": "R9G9B9E5",
+                "DiscardAlpha": true,
+                "MinTextureSize": 256,
+                "IsPowerOf2": true,
+                "CubemapSettings": {
+                    "RequiresConvolve": false
+                }
+            },
+            "mac": {
+                "UUID": "{F359CD3B-37E6-4627-B4F6-2DFC2C0E3C1C}",
+                "Name": "Skybox",
+                "SourceColor": "Linear",
+                "DestColor": "Linear",
+                "SuppressEngineReduce": true,
+                "PixelFormat": "R9G9B9E5",
+                "DiscardAlpha": true,
+                "MinTextureSize": 256,
+                "IsPowerOf2": true,
+                "CubemapSettings": {
+                    "RequiresConvolve": false
+                }
+            },
+            "provo": {
+                "UUID": "{F359CD3B-37E6-4627-B4F6-2DFC2C0E3C1C}",
+                "Name": "Skybox",
+                "SourceColor": "Linear",
+                "DestColor": "Linear",
+                "SuppressEngineReduce": true,
+                "PixelFormat": "R9G9B9E5",
+                "DiscardAlpha": true,
+                "MinTextureSize": 256,
+                "IsPowerOf2": true,
+                "CubemapSettings": {
+                    "RequiresConvolve": false
+                }
+            }
+        }
+    }
+}
+
+```
+
 # File Mask Mapping
 We are using file masks (suffix) as the primary way to determinate how to choose the right preset for an image file when processing it. This is to avoid user has to create settings for each texture.
 
