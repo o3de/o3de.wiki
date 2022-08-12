@@ -96,7 +96,7 @@ For preset files, currently the same preset in project folder is overriding the 
 The settings in a preset file (*.preset) are defined in `PresetSettings `class which is located in `o3de\Gems\Atom\Asset\ImageProcessingAtom\Code\Source\BuilderSettings\PresetSettings.h` file. The names of the settings are mapped in `void PresetSettings::Reflect(AZ::ReflectContext* context)` function. Here some common used settings in a preset file. (There are few settings which are not often used are not listed here. You may find them in the header file)
 |Setting name |Description|
 |-------------|-------------------------|
-|Name         |Unique name of the preset|
+|Name         |A unique name of the preset|
 |Description  |A short description about what the preset is used for|
 |GenerateIBLOnly|Controls whether this preset only invokes IBL presets and does not generate its own output product|
 |SourceColor  |The color space of the source image. It can be sRGB or Linear|
