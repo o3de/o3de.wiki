@@ -16,7 +16,7 @@
 * [Attachment Images and Buffers](https://github.com/o3de/o3de/wiki/Attachment-Images-and-Buffers)
 * [Image Builder](https://github.com/o3de/o3de/wiki/O3DE-Image-Builder)
 * [Scene And Render Pipeline](https://github.com/o3de/o3de/wiki/Scene-and-Render-Pipeline)
-* [Shader Management Console (SMC)](https://github.com/o3de/o3de/wiki/Shader-Management-Console-(SMC))
+* [Shader Management Console (SMC)](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Shader-Management-Console-(SMC))
 * [Work With Passes In Gems](https://github.com/o3de/o3de/wiki/Work-With-Passes-In-Gems)
 
 ## Impactful Changes
