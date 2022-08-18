@@ -1,7 +1,6 @@
 Open 3D Engine (O3DE) includes a tool called Shader Management Console (SMC) that aims to help the user configure and manage a game project's set of shader variants, to find an optimal balance between runtime performance and developer iteration time. This tool and its design is a work in progress. In this document, we'll try to capture the background for SMC, some history, design ideas, and plans for moving forward. It's a mechanism for the community learn what's been done so far and work together to steer toward a solution for the challenging problem of shader variant management.
 
-Overview
---------
+# Overview
 
 One challenge that every large-scale game (and game engine) must address is how to manage shader variants or shader permutations. In order for a renderer to run at peak performance, compiled shaders usually need to be reduced to a minimal set of instructions and resources that are required for each use case. This can result in thousands of unique compiled shader programs, taking hours to compile, adding significant friction to developer workflows. For a thorough discussion of this problem, see [The Shader Permutation Problem - Part 1](https://therealmjp.github.io/posts/shader-permutations-part1/) and [Part 2](https://therealmjp.github.io/posts/shader-permutations-part2/).
 
@@ -20,6 +19,8 @@ We took this approach for a few reasons:
 
 We envision several ways that users may want generate a list of shader variants for a shader. None of these approaches can satisfy every use case, and projects are likely to need more than one of these approaches used together. SMC will be the hub through which all of these processes are run. Although material shaders are the most prominent type of shaders that need to be managed, we need a way to manage variants for other kinds of shaders as well, such as full-screen shaders or compute shaders.
 
+## Shader Management Use Cases
+
 It's important to recognize that the shader management strategy may vary greatly depending on the design of the render pipeline, especially whether the pipeline takes a _deferred_ approach or _forward+_ approach. Permutation management in a forward+ pipeline is more of a challenge because the material code and lighting code coexist in the same shader, so each material's permutation space is much larger. In a deferred pipeline, where material shaders and lighting shaders are separate, all the permutation spaces are smaller and it may be possible to just fully enumerate all possible shader variants. One of the core tenets of the Atom renderer is to be customizable, data driven, and flexible enough to support any kind of render pipeline you design (also a work in progress, see [https://github.com/o3de/sig-graphics-audio/blob/main/rfcs/rfc-prs-20210913-1.md](https://github.com/o3de/sig-graphics-audio/blob/main/rfcs/rfc-prs-20210913-1.md)), so it's important to consider a wide range of possible shader management use cases.
 
 1.  For any given shader, manually define a list of each shader variant and its shader option values. (This is especially useful for small numbers of shader options, or for testing and debugging the variant system).
@@ -29,8 +30,7 @@ It's important to recognize that the shader management strategy may vary greatly
 5.  Collect metrics at runtime about what shader variants are requested and how often, and then SMC can use that data to tune the shader variant list, either adding missing variants or pruning less-used variants.
 6.  For any given shader, use a dependency graph to define the relationship between shader options, so the tools can skip impossible or unnecessary permutations.
 
-Shader Variant List File Details
---------------------------------
+# Shader Variant List File Details
 
 Here is an example .shadervariantlist file. After referencing the relevant .shader file, it simply lists the prescribed shader variants. Each variant has a list of shader option values that are defined at compile time, and baked into the compiled shader bytecode. Any shader options that are not assigned a value here, will be set dynamically at runtime through a constant buffer.
 
@@ -61,8 +61,7 @@ It should be noted that the .shadervariantlist file can only be stored in two sp
 ```
   
 
-Original Prototype
-------------------
+# Original Prototype
 
 The first version of SMC gave the bare minimum of functionality to quickly generate a best-effort .shadervariantlist file. The core functionality was centered around a python script that would scan all the materials in a project and automatically generated a .shadervariantlist based on the results. This covered use cases 3 and 4 above. It would also display the variants and options in a read-only table. This allowed users to quickly get a list that was pretty close to the runtime needs of the project, and since it was a script, the user could duplicate and customize that script if they needed something special.
 
@@ -76,8 +75,7 @@ The first version of SMC gave the bare minimum of functionality to quickly gener
 
 Note there is also a preliminary shader metrics collection system for gathering usage statistics at runtime. This project was put on hold due to time constraints, and it was disabled to avoid performance impact since it was not sufficiently optimized at the time. See [https://github.com/o3de/o3de/blob/development/Gems/Atom/RPI/Code/Include/Atom/RPI.Public/Shader/Metrics/ShaderMetricsSystem.h](https://github.com/o3de/o3de/blob/development/Gems/Atom/RPI/Code/Include/Atom/RPI.Public/Shader/Metrics/ShaderMetricsSystem.h)
 
-What's implemented now
-----------------------
+# What's implemented now
 
 Quite a bit of work has gone into the underlying UI systems to share a common robust framework between Shader Management Console, Material Editor, and the new Material Canvas. This ensures a consistent UI experience, integration with core O3DE systems, and a clear path forward for general tooling improvements.
 
@@ -87,8 +85,7 @@ Somewhere along the way, the original python script workflow was somewhat lost, 
 
 ![image](https://user-images.githubusercontent.com/55155825/180096040-78e86b0b-6421-42d0-a8a4-633eb9be37ec.png)
 
-Near-term goals
----------------
+# Near-term goals
 
 We need to get the Shader Management Console to a reasonable MVP (Minimum Viable Product) state. It's somewhat open for discussion what exactly MVP would look like, and we can certainly iterate on this plan as we gather experience, but for now let's consider MVP to mean the following...
 
@@ -121,8 +118,7 @@ We need to get the Shader Management Console to a reasonable MVP (Minimum Viable
     4.  (Note we already have something like this in AtomSampleViewer, but it is implemented in ImGui and we'll need it to use O3DE's QT system)  
         ![image](https://user-images.githubusercontent.com/55155825/180096076-7cbc1dd2-7757-42b6-a84e-a7c8fae25f82.png)
 
-Long-term goals and ideas
--------------------------
+# Long-term goals and ideas
 
 One aspect of the shader variant fallback mechanism is that the shader variants are logically organized into a tree. At runtime, if a requested shader variant doesn't exist, this tree is used to fall back to a close match that has as many high-priority shader options pre-baked as possible, rather than immediately going to the root variant. We could organize the shader variant list display into a tree that corresponds to this fallback tree. Since the tree is organized according to the relative priority of each shader option, this could give a helpful way of visualizing the data. We could then give users a way to prune entire subtrees of low-priority shader options. Imagine they right-click on a node, select Always-Prune, and now that subtree will never show up again in the list, even if some automated process tries to add it again.
 
@@ -140,7 +136,6 @@ It would be nice if Shader Management Console would expose statistics about each
 
 We need to think about what to do with large shader variant lists when a shader adds, removes, or renames a shader option. If a new shader option is added, SMC could prompt to either fill them in with the default value or unspecified value. If a shader option is removed, SMC should notify the user and remove any duplicates. Things like that. Or we could model it after the material type version update system with some update steps in the .shader file.
 
-Alternatives
-------------
+# Alternatives
 
 One major caveat here is that we're working on Material Canvas. On the one hand, this only amplifies the need for shader variant management as users will have new tools to easily add lots more material shaders. On the other hand, it's possible that Material Canvas designs will impact shader and material systems dramatically, so that the above SMC designs end up needing significant revision. For example, suppose that Material Canvas ends up removing the ability for material properties to set shader options, and the only shader options that exist are at the lighting/system level.
