@@ -110,7 +110,7 @@ We need to get the Shader Management Console to a reasonable MVP (Minimum Viable
 5.  Users can save the .shadervariantlist to either the original .shader location or to their game project folder (in the predetermined location described in Shader Variant List File Details above).
     1.  Change Save As to only give the user the two valid options.
     2.  Remove Save As Child, it doesn't make sense for variant lists.
-    3.  We need to improve the build pipeline to minimize rebuilds. Currently if you change the shader option value for one shader variant, the AP will recompile every shader variant in the list.
+5.  We need to improve the build pipeline to minimize rebuilds. Currently if you change the shader option value for one shader variant, the AP will recompile every shader variant in the list.
 6.  Users can inspect which shader variant is being used in the runtime. This isn't actually part of the Shader Management Console but is worth mentioning here. This is needed for debugging the shader variant system and the user's shader variant list configuration.
     1.  The tool can be used in O3DE Editor, Material Editor, and Material Canvas.
     2.  Show the list of all shaders in the material, and indicate which ones are active.
