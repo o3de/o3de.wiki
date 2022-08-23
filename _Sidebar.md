@@ -13,11 +13,11 @@
 * [Reflecting Properties to the Editor](https://github.com/o3de/o3de/wiki/%5BLua%5D-Reflecting-Properties-to-the-Editor)
 
 ## Atom Renderer
-* [Attachment Images and Buffers](https://github.com/o3de/o3de/wiki/Attachment-Images-and-Buffers)
-* [Image Builder](https://github.com/o3de/o3de/wiki/O3DE-Image-Builder)
-* [Scene And Render Pipeline](https://github.com/o3de/o3de/wiki/Scene-and-Render-Pipeline)
+* [Attachment Images and Buffers](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Attachment-Images-and-Buffers)
+* [Image Builder](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Image-Builder)
+* [Scene And Render Pipeline](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Scene-and-Render-Pipeline)
 * [Shader Management Console (SMC)](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Shader-Management-Console-(SMC))
-* [Work With Passes In Gems](https://github.com/o3de/o3de/wiki/Work-With-Passes-In-Gems)
+* [Work With Passes In Gems](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Work-With-Passes-In-Gems)
 
 ## Impactful Changes
 * [GHI-7125 Flipped Bitangents](https://github.com/o3de/o3de/wiki/Impactful-Change---Flipped-Bitangents)
