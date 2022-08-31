@@ -14,7 +14,25 @@ When reporting a crash encountered, please indicate your GPU vendor (e.g. Nvidia
 
 For machines that have multiple GPUs, you can inform the runtime to prioritize one device over another with a CLI option. At the command line, pass `--forceAdapter="your_device"`. Here, `your_device` can be any case-insensitive partial match for the device you wish to select.
 
-You can select a non-default RHI using the `--rhi` command line option. For example, `--rhi=vulkan` may be used to select the Vulkan RHI. Currently this only applies on Windows, where `D3D12` is the default selected backend.
+You can select a non-default RHI using the `--rhi` command line option. For example, `--rhi=vulkan` may be used to select the Vulkan RHI. Currently this only applies on Windows where `D3D12` is the default selected backend. In order to use settings registry to make Vulkan your default RHI add this to make vulkan top priority.
+
+```json
+{
+    "O3DE":
+    {
+        "Atom":
+        {
+            "RHI":
+            {
+                "FactoryManager":
+                {
+                    "factoriesPriority": [ "vulkan" ]
+                }
+            }
+        }
+    }
+}
+```
 
 ## Enable Driver Validation
 
