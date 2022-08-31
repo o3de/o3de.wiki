@@ -17,7 +17,7 @@
   * [Step 5: Creating test launcher script](#step-5--creating-test-launcher-script)
 
 ## Overview
-* Code location: [https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools](https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools)
+* Code location: https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/o3de/multi_test_framework.py
 * This document has been written to describe the functionality of the Multitest Framework and how it is possible to execute one or multiple tests within one or multiple executable applications. For instance, running 10 Editor tests within 1 Editor executable.
 * The main use for Multitest Framework is to save time running tests by reducing the time it takes to setup and teardown executable applications (such as Editor). That's why we run multiple tests in one Editor, otherwise we'd add extra minutes onto our test run creating and tearing down Editors. Removing those setup/teardown minutes is essential to an efficient test run.
 ## Known Issues
