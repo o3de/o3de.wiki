@@ -8,7 +8,9 @@ in the commit body. If you forget to do this, you can remedy things by amending 
 
 ```
 Rebase the branch
-If you have a local git environment and meet the criteria below, one option is to rebase the branch and add your Signed-off-by lines in the new commits. Please note that if others have already begun work based upon the commits in this branch, this solution will rewrite history and may cause serious issues for collaborators ([described in the git documentation](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) under "The Perils of Rebasing").
+If you have a local git environment and meet the criteria below, one option is to rebase the branch and add your Signed-off-by lines in the new commits.
+Please note that if others have already begun work based upon the commits in this branch, this solution will rewrite history and may cause serious issues
+for collaborators ([described in the git documentation](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) under "The Perils of Rebasing").
 
 You should only do this if:
 
