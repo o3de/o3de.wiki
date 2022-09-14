@@ -1,6 +1,8 @@
 # [WARNING]
 Changing factory settings for shader build arguments should be done sparingly and only for debugging/experimental purposes. Keep reading at your own risk ;-).  
-  
+
+***
+ 
 The shader build arguments are data driven and customizable at the global, Platform, RHI, .shader and .shader.Supervariants levels.
 
 The user can customize build arguments under the following .json property keys:
