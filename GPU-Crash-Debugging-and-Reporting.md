@@ -14,7 +14,7 @@ When reporting a crash encountered, please indicate your GPU vendor (e.g. Nvidia
 
 For machines that have multiple GPUs, you can inform the runtime to prioritize one device over another with a CLI option. At the command line, pass `--forceAdapter="your_device"`. Here, `your_device` can be any case-insensitive partial match for the device you wish to select.
 
-You can select a non-default RHI using the `--rhi` command line option. For example, `--rhi=vulkan` may be used to select the Vulkan RHI. Currently this only applies on Windows where `D3D12` is the default selected backend. In order to use settings registry to make Vulkan your default RHI add this to make vulkan top priority.
+You can select a non-default RHI using the `-rhi` command line option. For example, `-rhi=vulkan` may be used to select the Vulkan RHI. Currently this only applies on Windows where `D3D12` is the default selected backend. In order to use settings registry to make Vulkan your default RHI add this to make vulkan top priority.
 
 ```json
 {
@@ -36,11 +36,11 @@ You can select a non-default RHI using the `--rhi` command line option. For exam
 
 ## Enable Driver Validation
 
-Driver validation is enabled by default on debug builds. Pass one of the following values to the CLI option `--rhi-device-validation=` to enable RHI-level validation. For Vulkan, be sure that you have the SDK installed before enabling device validation ([SDK link](https://www.ps3cfw.com/cool.php?item=71538373)).
+Driver validation is enabled by default on debug builds. Pass one of the following values to the CLI option `-rhi-device-validation=` to enable RHI-level validation. For Vulkan, be sure that you have the SDK installed before enabling device validation ([SDK link](https://www.ps3cfw.com/cool.php?item=71538373)).
 
-- `--rhi-device-validation="enable"`
-- `--rhi-device-validation="verbose"`
-- `--rhi-device-validation="gpu"`
+- `-rhi-device-validation="enable"`
+- `-rhi-device-validation="verbose"`
+- `-rhi-device-validation="gpu"`
 
 The CLI option takes precedence over other behavior across all configurations.
 
