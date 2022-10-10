@@ -1,3 +1,5 @@
+# **This doc needs updates from https://github.com/o3de/o3de/pull/11915**
+## Updates will occur in the next couple of weeks.
 - [Overview](#overview)
 - [Known Issues](#known-issues)
 - [Architecture](#architecture)
