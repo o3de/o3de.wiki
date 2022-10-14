@@ -2,6 +2,8 @@ The `PerformanceCollector` API was introduced in this PR: https://github.com/o3d
 
 The first customer of the API is the `RPISystemComponent` [RPISystemComponent Initializing The PerformanceCollector](https://github.com/o3de/o3de/blob/aa529d712e69d5b94058d2b23a00685151d64b86/Gems/Atom/RPI/Code/Source/RPI.Private/RPISystemComponent.cpp#L189).  
 
+The Unit Test is available at: [PerformanceCollectorTests.cpp](https://github.com/o3de/o3de/blob/development/Code/Framework/AzCore/Tests/Debug/PerformanceCollectorTests.cpp)
+
 ## How To Use The PerformanceCollector API
 ### 1. Make an instance of the PerformanceCollector:
 ```cpp
@@ -71,5 +73,5 @@ void MyClass::OnTick()
 }
 ```
 ### 6. About The Collected Data
-The PerformanceCollector will create a JSON File, in the Google Trace format, and metrics to it until 
+The PerformanceCollector will create a JSON File, in the Google Trace format. The amount of data that will be output depends on the value of `PerformanceCollector::m_dataLogType`.
 
