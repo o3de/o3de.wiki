@@ -5,6 +5,7 @@
 * [GPU Memory Profiling](https://github.com/o3de/o3de/wiki/GPU-Memory-Profiling)
 * [Faster Shader Iteration](https://github.com/o3de/o3de/wiki/Faster-Shader-Iteration)
 * [Commit sign off](https://github.com/o3de/o3de/wiki/Commit-Sign-Offs)
+* [PerformanceCollector API](https://github.com/o3de/o3de/wiki/How-To-Use-The-PerformanceCollector-API-To-Instrument-Key-Performance-Metrics)
 
 ## Beginner Lua Scripting in O3DE
 
