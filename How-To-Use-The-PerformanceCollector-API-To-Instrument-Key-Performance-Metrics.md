@@ -13,7 +13,7 @@ class MyClass {
 ```
 2. Define in advance the Key Performance Metrics.
 In this hypothetical example we'll collect two metrics:
-> 2.1. `RunAI Time`: Measures the duration of a function named `MyClass::RunAI()`.
+> 2.1. `RunAI Time`: Measures the duration of a function named `MyClass::RunAI()`.  
 > 2.2. `EnemySearchUpdate Time`: Measures the time spent between calls of a function called `MyClass::OnEnemySearchUpdated()`.
 ```cpp
 #include <AzCore/Debug/PerformanceCollector.h>
