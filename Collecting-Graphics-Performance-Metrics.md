@@ -33,11 +33,11 @@ When completed you should see the following file with the results:
 
 ### Example 2:
 Let's collect performance data on the Loft project using the level named `Interior_03.prefab`:
-In this example we'll wait 30 seconds, capture statistical data for only 1 batch of 2500 frames.
+In this example we'll wait 30 seconds, capture statistical data for only 1 batch of 2500 frames, and quit when done.
 ```
 > D:
 > cd GIT\LoftSample\build\bin\profile
-> .\LoftSample.GameLauncher.exe --r_metricsWaitTimePerCaptureBatch=30 --r_metricsFrameCountPerCaptureBatch=2500 --r_metricsNumberOfCaptureBatches=1 +LoadLevel=D:\GIT\LoftSample\Prpject\Levels\ArchVis\Loft\Interior_03.prefab
+> .\LoftSample.GameLauncher.exe --r_metricsWaitTimePerCaptureBatch=30 --r_metricsFrameCountPerCaptureBatch=2500 --r_metricsNumberOfCaptureBatches=1 --r_metricsQuitUponCompletion=true +LoadLevel=D:\GIT\LoftSample\Prpject\Levels\ArchVis\Loft\Interior_03.prefab
 ```
 When completed you should see the following file with the results:
 `D:\GIT\LoftSample\user\Performance_Graphics_<date>.json`  
