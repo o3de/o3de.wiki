@@ -9,6 +9,8 @@ The type of data, how much data and when to collect the data is user controllabl
 2. **r_metricsFrameCountPerCaptureBatch**= Default value `1200` frames. Number of frames per batch. Data is captured in batches. In this CVAR the user defines how many frames will be measured per batch. In "statistical" mode each batch will be represented as single line of statistical summary per parameter.
 3. **r_metricsWaitTimePerCaptureBatch**: Default value `0` seconds. How many seconds to wait before capturing data on each batch.
 4. **r_metricsNumberOfCaptureBatches**: Default value `0` batches (OFF, no data is collected). When this CVAR is greater than 0, the performance data collection will start for this amount of batches. Once this counter reaches back to 0 then the performance collection stops and a file named `<project>/user/Performance_Graphics_<Date>.json` will be available with the performance data.  
+5. **r_metricsQuitUponCompletion**: Default value `false`. If set to `true`, the application will quit when Number Of Capture Batches reaches 0.  
+
 Here is an example of the content of the output JSON file:  
 ```json
 [
