@@ -1,4 +1,4 @@
-TL;DR gems can have their own pass templates mappings which contains their own pass templates but they also response to load them; gems can use override FeatureProcessor::ApplyRenderPipelineChange() function to make modifications to main (default) render pipeline.
+TL;DR gems can have their own pass templates mappings which contains their own pass templates but they also response to load them; gems can use override FeatureProcessor::AddRenderPasses() (~~FeatureProcessor::ApplyRenderPipelineChange()~~) function to make modifications to main (default) render pipeline.
 
 # Load Pass Template Mappings
 
@@ -45,12 +45,12 @@ This means gem may create different pass template mappings for different platfor
 Some gems may need to modify the main(default) render pipeline which is defined in Atom common feature gem. 
 Atom has a solution to address the most common use case, inject new passes to main render pipeline. 
 
-The FeatureProcessor provide a virtual function ApplyRenderPipelineChange() which is called when a RenderPipeline is added to a Scene. Developer can override this function in the gem and make modification there (usually inserts a new pass). 
+The FeatureProcessor provide a virtual function AddRenderPasses() which is called when a RenderPipeline is added to a Scene. Developer can override this function in the gem and make modification there (usually inserts a new pass). 
 
 In O3DE, this method is used by few gems such as LyShine(UI) Gem, AtomHair Gem and Terrain Gem which all need inject new passes to default render pipeline.
 For example, this is the code in LyShine gem which inserts a LyShineParent pass to main render pipeline. 
 ```
-    void LyShineFeatureProcessor::ApplyRenderPipelineChange(AZ::RPI::RenderPipeline* renderPipeline)
+    void LyShineFeatureProcessor::AddRenderPasses(AZ::RPI::RenderPipeline* renderPipeline)
     {
         // Get the pass request to create LyShine parent pass from the asset
         const char* passRequestAssetFilePath = "Passes/LyShinePassRequest.azasset";
