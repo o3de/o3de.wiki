@@ -83,7 +83,7 @@ The factory files, mentioned above, are always loaded first. Subsequently the sh
     "Definitions": [], // array of strings
     "AddBuildArguments": {
         "debug": false,
-        "cpp": [], // array of strings
+        "preprocessor": [], // array of strings
         "azslc": [], // array of strings
         "dxc": [], // array of strings
         "spirv-cross": [], // array of strings
@@ -92,7 +92,7 @@ The factory files, mentioned above, are always loaded first. Subsequently the sh
     },
     "RemoveBuildArguments": {
         "debug": false,
-        "cpp": [], // array of strings
+        "preprocessor": [], // array of strings
         "azslc": [], // array of strings
         "dxc": [], // array of strings
         "spirv-cross": [], // array of strings
