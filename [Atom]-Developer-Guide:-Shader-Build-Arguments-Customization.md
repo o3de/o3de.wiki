@@ -9,13 +9,13 @@ The user can customize build arguments under the following .json property keys:
 
 > `"Definitions"`: Available for **convenience**. Used to pass macro definitions to the C-Preprocessor. Accepts an array of string where each string is of the form: "MACRO", or `"MACRO=VALUE"`. Either way these macro definitions will be passed to the `"AddBuildArguments"."preprocessor"` list as "-DMACRO" or "-DMACRO=VALUE".  
 `"AddBuildArguments"` / `"RemoveBuildArguments"`:  
-> `"debug"`: A Boolean, used for convenience as some tools require a combination of arguments to enable debug symbols, etc.  
-> `"preprocessor"`: Arguments for the C-Preprocessor (mcpp.exe).  
-> `"azslc"`: Arguments for AZSLc.  
-> `"dxc"`: Arguments for DirectXShaderCompiler.  
-> `"spirv-cross"`: Arguments for SpirvCross (Metal RHI only).  
-> `"metalair"`: Arguments used for the command `xcrun -sdk <ios/macosx> metal` (Metal RHI only). REMARK: The arguments ["-sdk", "<ios/macosx>", "metal"] must be explicitly specified by the user.  
-> `"metallib"`: Arguments used for the command `xcrun -sdk <ios/macosx> metallib` (Metal RHI only). REMARK: The arguments ["-sdk", "<ios/macosx>", "metallib"] must be explicitly specified by the user.  
+> > `"debug"`: A Boolean, used for convenience as some tools require a combination of arguments to enable debug symbols, etc.  
+> > `"preprocessor"`: Arguments for the C-Preprocessor (mcpp.exe).  
+> > `"azslc"`: Arguments for AZSLc.  
+> > `"dxc"`: Arguments for DirectXShaderCompiler.  
+> > `"spirv-cross"`: Arguments for SpirvCross (Metal RHI only).  
+> > `"metalair"`: Arguments used for the command `xcrun -sdk <ios/macosx> metal` (Metal RHI only). REMARK: The arguments ["-sdk", "<ios/macosx>", "metal"] must be explicitly specified by the user.  
+> > `"metallib"`: Arguments used for the command `xcrun -sdk <ios/macosx> metallib` (Metal RHI only). REMARK: The arguments ["-sdk", "<ios/macosx>", "metallib"] must be explicitly specified by the user.  
   
 Atom provides the default, aka factory, arguments in the following directory structure:  
 > @gemroot:AtomShader@/Config/ (Which usually resolves to /o3de/Gems/Atom/Asset/Shader/Config/)  
