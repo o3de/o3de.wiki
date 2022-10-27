@@ -1,5 +1,3 @@
-# **This doc needs updates from https://github.com/o3de/o3de/pull/11915**
-## Updates will occur in the next couple of weeks.
 - [Overview](#overview)
 - [Known Issues](#known-issues)
 - [Architecture](#architecture)
@@ -19,27 +17,30 @@
   * [Step 5: Creating test launcher script](#step-5--creating-test-launcher-script)
 
 ## Overview
-* Code location: https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/o3de/multi_test_framework.py
+* Code locations:
+  * MultiTestSuite: https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/o3de/multi_test_framework.py
+  * AtomToolsTestSuite: https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/o3de/atom_tools_test.py
+  * EditorTestSuite: https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/o3de/editor_test.py
 * This document has been written to describe the functionality of the Multitest Framework and how it is possible to execute one or multiple tests within one or multiple executable applications. For instance, running 10 Editor tests within 1 Editor executable.
-* The main use for Multitest Framework is to save time running tests by reducing the time it takes to setup and teardown executable applications (such as Editor). That's why we run multiple tests in one Editor, otherwise we'd add extra minutes onto our test run creating and tearing down Editors. Removing those setup/teardown minutes is essential to an efficient test run.
+* The main use for the Multitest Framework is to save time running tests by reducing the time it takes to setup and teardown executable applications (such as Editor). That's why we run multiple tests in one Editor, otherwise we'd add extra minutes onto our test run creating and tearing down Editors. Removing those setup/teardown minutes is essential to an efficient test run.
 ## Known Issues
 * **Use batched tests:** As time has gone on, users have mostly opted to use the batched tests instead of parallel tests of any kind. This is because introducing parallelization creates an unsatisfactory level of risk where tests will fail more intermittently due to a race condition or something unrelated to the test itself since we're running in parallel (memory leaks, random crashes, etc.). We can explore making parallelization more stable or remove it in the future, but for now we are choosing to leave it as is. If you want to have more stability, we recommend using the batched test option.
-* **pytest fixtures:** We have a custom collection process for our batched test run that circumvents parts of the pytest test collection system that utilizes fixtures. For this reason, you may see some strange object inheritance on objects such as how the EditorTestSuite class inherits from the MultiTestSuite class or you might see a lack of __init__() usage on some objects. These oddities are for this reason: we are circumventing / customizing our pytest collection to avoid any fixture scoping or other mechanisms that prevent us from running batched tests efficiently in our framework. When making updates, be careful for these pitfalls and try to use existing pattern examples in the framework. Hopefully in the future we can clean this framework up even more to be more user friendly, as the current level of complication is not ideal.
+* **pytest fixtures:** We have a custom collection process for our batched test run that circumvents parts of the pytest test collection system that utilizes fixtures. For this reason, you may see some strange object inheritance on objects such as how the EditorTestSuite and AtomToolsTestSuite classes inherit from the MultiTestSuite class or you might see a lack of __init__() usage on some objects. These oddities are for this reason: we are circumventing / customizing our pytest collection to avoid any fixture scoping or other mechanisms that prevent us from running batched tests efficiently in our framework. When making updates, be careful for these pitfalls and try to use existing pattern examples in the framework. Hopefully in the future we can clean this framework up even more to be more user friendly, as the current level of complication is not ideal.
 ## Architecture
 ### Diagram
-![MultiTest Framework](https://i.imgur.com/DyhdXxQ.png)
-* **NOTE:** The _SingleTest_, _SharedTest_, _BatchedTest_, and _ParallelTest_ classes are not included above nor are the Editor and MaterialEditor variants for these classes (which inherit from the base classes in multi_test_framework.py).
-* Above is a rough diagram of how the test suite objects are used to run tests. Most of the work is done inside the test suite class itself (_MultiTestSuite_) and new test suite classes (_MaterialEditorTestSuite_, _EditorTestSuite_) just inherit off the base MultiTestSuite.
+![MultiTest Framework](https://i.imgur.com/J8eSomk.png)
+* **NOTE:** The _SingleTest_, _SharedTest_, _BatchedTest_, and _ParallelTest_ classes are not included above nor are the EditorTestSuite and AtomToolsTestSuite variants for these classes (which inherit from the base classes in multi_test_framework.py).
+* Above is a rough diagram of how the test suite objects are used to run tests. Most of the work is done inside the test suite class itself (_MultiTestSuite_) and new test suite classes (i.e. _AtomToolsTestSuite_) just inherit off the base MultiTestSuite.
 * The classes that are NOT part of the MultiTestSuite class (but are still used by the MultiTestSuite class function calls) are: _Result_, _ResultType_, _AbstractTestBase_, _SingleTest_, _SharedTest_, _BatchedTest_, _ParallelTest_, and _TestResultException_.
-* Base attribute variables of the base test suite classes drive everything. All of the functions inside MultiTestSuite are utilized by MaterialEditorTestSuite and EditorTestSuite since they inherit from the MultiTestSuite class. Examples include _global_extra_cmdline_args_, _use_null_renderer_, _timeout_shared_test_, etc.
+* Base attribute variables of the base test suite classes drive everything. All of the functions inside `MultiTestSuite` are utilized by `AtomToolsTestSuite` since it inherits from the `MultiTestSuite` class. Examples include `global_extra_cmdline_args`, `use_null_renderer`, `timeout_shared_test`, etc.
 ### Test Collection
 * The `__test__ = False` declaration is used to avoid pytest collection. This is because we have a custom pytest collection setup that works like this:
-  * Assume we have a new module named `material_editor_test.py` that has the `__test__ = False` declaration at the top of its file. We know pytest won't collect this file or anything in it.
-  * We create our classes and test code, making sure to create a new `MaterialEditorTestSuite(MultiTestSuite)` class object. Inside this `MaterialEditorTestSuite` class object we need to create the following function to get our code collected by pytest:
+  * Assume we have a new module named `atom_tools_test.py` that has the `__test__ = False` declaration at the top of its file. We know pytest won't collect this file or anything in it.
+  * We create our classes and test code, making sure to create a new `AtomToolsTestSuite(MultiTestSuite)` class object. Inside this `AtomToolsTestSuite` class object we need to create the following function to get our code collected by pytest:
 ```py
 @pytest.mark.parametrize("crash_log_watchdog", [("raise_on_crash", False)])
 def pytest_multitest_makeitem(
-        collector: _pytest.python.Module, name: str, obj: object) -> MaterialEditorTestSuite.MultiTestCollector:
+        collector: _pytest.python.Module, name: str, obj: object) -> AtomToolsTestSuite.MultiTestCollector:
     """
     Enables ly_test_tools._internal.pytest_plugin.multi_testing.pytest_pycollect_makeitem to collect the tests
     defined by this suite.
@@ -48,12 +49,12 @@ def pytest_multitest_makeitem(
     :param collector: Module that serves as the pytest test class collector
     :param name: Name of the parent test class
     :param obj: Module of the test to be run
-    :return: MaterialEditorTestSuite.MultiTestCollector
+    :return: AtomToolsTestSuite.MultiTestCollector
     """
-    return MaterialEditorTestSuite.MultiTestCollector.from_parent(parent=collector, name=name)
+    return AtomToolsTestSuite.MultiTestCollector.from_parent(parent=collector, name=name)
 ```
-* This `pytest_multitest_makeitem` function inside `MaterialEditorTestSuite` is what enables pytest collection. The hook for this setup is located at `ly_test_tools._internal.pytest_plugin.multi_testing.pytest_pycollect_makeitem` where it searches for the `pytest_multitest_makeitem` function on a given object (in this case `MultiEditorTestSuite`) then knows to use whatever the `pytest_multitest_makeitem` function returns as our test collector.
-* This makes our test collector `MaterialEditorTestSuite.MultiTestCollector` and now tests can be collected and run by the `MultiTestCollector` class inside of `multi_test_framework.py`. The difference is that attributes from `MaterialEditorTestSuite` will be used inside of attributes from the base class `MultiTestSuite`.
+* This `pytest_multitest_makeitem` function inside `MultiTestSuite` is what enables pytest collection. The hook for this setup is located at `ly_test_tools._internal.pytest_plugin.multi_testing.pytest_pycollect_makeitem` where it searches for the `pytest_multitest_makeitem` function on a given object (in this case `AtomToolsTestSuite`) then knows to use whatever the `pytest_multitest_makeitem` function returns as our test collector.
+* This makes our test collector `AtomToolsTestSuite.MultiTestCollector` and now tests can be collected and run by the `MultiTestCollector` class inside of `multi_test_framework.py`. Any attribute defined in `AtomToolsTestSuite` will overwrite any attribute defined by `MultiTestSuite`. Any attribute not defined in `AtomToolsTestSuite` simply inherits from the default `MultiTestSuite` attribute values.
 * The `pytest_pycollect_makeitem` code is included here as well, so you can see how it parses for collection of these test suite classes:
 ```py
 def pytest_pycollect_makeitem(collector: _pytest.python.Module, name: str, obj: object) -> _pytest.python.Module:
@@ -89,6 +90,10 @@ class MultiTestSuite(object):
     use_null_renderer = True
     # Maximum time in seconds for a single executable to stay open across the set of shared tests
     timeout_shared_test = 300
+    # Name of the executable's log file.
+    log_name = ""
+    # Executable name to look for if the test is an Atom Tools test, leave blank if not an Atom Tools test.
+    atom_tools_executable_name = ""
     # Maximum time (seconds) for waiting for a crash file to finish being dumped to disk
     _timeout_crash_log = 20
     # Return code for test failure
@@ -97,10 +102,6 @@ class MultiTestSuite(object):
     _single_test_class = SingleTest
     # Test class to use for shared test collection
     _shared_test_class = SharedTest
-    # Name of the executable's log file.
-    _log_name = ""
-    # Executable function to call when launching executable.
-    _executable_function = launcher_helper.create_game_launcher
 ```
 * And here is an example of the inheriting `EditorTestSuite` class updating the base attribute variables so that the `multi_test_framework.py` code can be used with the `EditorTestSuite` base attribute variables instead of the `MultiTestSuite` base attribute variables:
 ```py
@@ -118,6 +119,10 @@ class EditorTestSuite(MultiTestSuite):
     use_null_renderer = True
     # Maximum time in seconds for a single Editor to stay open across the set of shared tests.
     timeout_shared_test = 300
+    # Name of the executable's log file.
+    log_name = "editor_test.log"
+    # Executable name to look for if the test is an Atom Tools test, leave blank if not an Atom Tools test.
+    atom_tools_executable_name = ""
     # Maximum time (seconds) for waiting for a crash file to finish being dumped to disk.
     _timeout_crash_log = 20
     # Return code for test failure.
@@ -126,13 +131,9 @@ class EditorTestSuite(MultiTestSuite):
     _single_test_class = EditorSingleTest
     # Test class to use for shared test collection.
     _shared_test_class = EditorSharedTest
-    # Name of the executable's log file.
-    _log_name = "editor_test.log"
-    # Executable function to call when launching Editor.
-    _executable_function = launcher_helper.create_editor
 ```
 ### No LyTestTools launcher fixtures
-* We no longer use fixtures for things like `editor`, `material_editor`, or `generic_launcher`. Instead, the `_executable_function` base attribute on a given test suite class is used to set what our launcher will be. In the examples above you can see that `MultiTestSuite` uses `launcher_helper.create_game_launcher` which creates a generic game launcher for a project. However, `EditorTestSuite` uses `launcher_helper.create_editor` which creates an Editor launcher for a project (formerly the `editor` fixture).
+* We no longer use fixtures for things like `editor`, `material_editor`, or `generic_launcher`. Instead, `MultiTestSuite` will default to calling `launcher_helper.create_editor` but if a new inheriting class defines the `atom_tools_executable_name` attribute then `MultiTestSuite` will call `self.executable = launcher_helper.create_atom_tools_launcher(workspace, self.atom_tools_executable_name)` instead where the `atom_tools_executable_name` attribute is a string defining the executable to launch (i.e. `MaterialEditor` or `MaterialCanvas`).
   * The `editor`/`material_editor`/etc. fixtures still exist in LyTestTools but they aren't utilized in the `multi_test_framework.py` module any more.
   * The reason for this change has to do with our custom pytest collection that utilizes the `__test__ = False` declaration mechanism on the objects. The fixtures that launch executables such as the ones mentioned do not play nice with this new system of test collection with pytest and so they had to be removed in favor of using the `_executable_function` base attribute variable.
 * The final thing to mention is that in our executor functions (i.e. `def _exec_single_test()` & `def _exec_multitest()`) there is some custom logic that changes based on what launcher object type is being used by the current test code.
@@ -148,7 +149,7 @@ if type(executable) in [WinEditor, LinuxEditor]:
                f"-pythontestcase={test_case_name}",
                "-logfile", f"@log@/{log_name}",
                "-project-log-path", log_path_function(run_id, workspace)] + test_cmdline_args
-elif type(executable) in [WinMaterialEditor, LinuxMaterialEditor]:
+elif type(executable) in [LinuxAtomToolsLauncher, WinAtomToolsLauncher]:
     log_path_function = editor_utils.retrieve_material_editor_log_path
     log_content_function = editor_utils.retrieve_material_editor_log_content
     cmdline = ["-runpythontest", test_filename,
@@ -159,8 +160,8 @@ executable.start(backupFiles=False, launch_ap=False, configure_settings=False)
   * This logic can be extended for any new Launcher type object introduced that also wants to use the Multitest Framework so that in effect automation can be created for any other executable within O3DE. There will be more info on how to do this later in the guide.
 ### Custom CLI args
 While no current examples exist of their usage, there are options built into the `multi_test_framework.py` code (specifically the `MultiTestCollector` class) that check for certain CLI args before running the tests. Below are those CLI arg options, but you can view the code for them here: https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/_internal/pytest_plugin/multi_testing.py:
-* `--no-test-batch`: Disables test batching completely. Any BatchedTest, EditorBatchedTest, MaterialEditorBatchedTest, etc. test class objects will be skipped and not collected if this is enabled.
-* `--no-test-parallel`: Disables test parallelization completely. Any ParallelTest, EditorParallelTest, MaterialEditorParallelTest, etc. test class objects will be skipped and not collected if this is enabled.
+* `--no-test-batch`: Disables test batching completely. Any BatchedTest, EditorBatchedTest, AtomToolsBatchedTest, etc. test class objects will be skipped and not collected if this is enabled.
+* `--no-test-parallel`: Disables test parallelization completely. Any ParallelTest, EditorParallelTest, AtomToolsParallelTest, etc. test class objects will be skipped and not collected if this is enabled.
 * `--parallel-executables`: Sets the maximum amount of allowed parallel executable instances. The `MultiTestSuite.get_number_parallel_executables()` function checks for this but otherwise uses the default value based on processor count for the current machine. I've included the code for this below:
 ```py
 @staticmethod
@@ -197,16 +198,16 @@ class Tests:
  
  
 def MaterialEditor_Launched_SuccessfullyLaunched():
-    import Atom.atom_utils.material_editor_utils as material_editor
+    import Atom.atom_utils.atom_tools_utils as atom_tools_utils
  
     from editor_python_test_tools.utils import Report, Tracer, TestHelper
  
     with Tracer() as error_tracer:
         # 1. Verify Material Inspector pane visibility to confirm the MaterialEditor launched.
-        material_editor.set_pane_visibility("Inspector", True)
+        atom_tools_utils.set_pane_visibility("Inspector", True)
         Report.result(
             Tests.material_editor_launched,
-            material_editor.is_pane_visible("Inspector") is True)
+            atom_tools_utils.is_pane_visible("Inspector") is True)
  
         # 2. Look for errors and asserts.
         TestHelper.wait_for_condition(lambda: error_tracer.has_errors or error_tracer.has_asserts, 1.0)
@@ -224,34 +225,37 @@ if __name__ == "__main__":
 ```py
 import logging
 import pytest
- 
-from ly_test_tools.o3de.material_editor_test import MaterialEditorBatchedTest, MaterialEditorTestSuite
- 
-logger = logging.getLogger(__name__)
- 
- 
+
+from ly_test_tools.o3de.atom_tools_test import AtomToolsBatchedTest, AtomToolsTestSuite
+
+
 @pytest.mark.parametrize("project", ["AutomatedTesting"])
-@pytest.mark.parametrize("launcher_platform", ['windows_material_editor'])
-class TestMaterialEditor(MaterialEditorTestSuite):
+@pytest.mark.parametrize("launcher_platform", ['windows_atom_tools'])
+class TestMaterialEditor(AtomToolsTestSuite):
+
+    global_extra_cmdline_args = []
+    use_null_renderer = False
+    log_name = "material_editor_test.log"
+    atom_tools_executable_name = "MaterialEditor"
  
-    class MaterialEditor_Atom_LaunchMaterialEditor_1(MaterialEditorBatchedTest):
+    class MaterialEditor_Atom_LaunchMaterialEditor_1(AtomToolsBatchedTest):
  
         from Atom.tests import MaterialEditor_Atom_LaunchMaterialEditor as test_module
  
-    class MaterialEditor_Atom_LaunchMaterialEditor_2(MaterialEditorBatchedTest):
+    class MaterialEditor_Atom_LaunchMaterialEditor_2(AtomToolsBatchedTest):
  
         from Atom.tests import MaterialEditor_Atom_LaunchMaterialEditor as test_module
 ```
-* The objects we've discussed so far largely interact with the launcher script but not the hydra script. Hydra bindings are an entirely separate thing and won't be covered in this guide, but it was important to bring up how they tie in with the launcher scripts.
+* The objects we've discussed so far largely interact with the launcher script but not the hydra script. Hydra bindings are an entirely separate topic and won't be covered in this guide, but it was important to bring up how they tie in with the launcher scripts.
 ### Location of existing examples
 These examples will demonstrate how simple modifications to the base attributes of the test suite apply to given set of test classes within that test suite.
-* Set of `EditorSingleTest` and `MaterialEditorSingleTest` classes with their `EditorTestSuite`/`MaterialEditorTestSuite` class utilizing `use_null_renderer = False` (GPU tests): https://github.com/o3de/o3de/blob/development/AutomatedTesting/Gem/PythonTests/Atom/TestSuite_Main_GPU.py
+* Set of `EditorSingleTest` and `AtomToolsSingleTest` classes with their `EditorTestSuite`/`AtomToolsTestSuite` class utilizing `use_null_renderer = False` (GPU tests): https://github.com/o3de/o3de/blob/development/AutomatedTesting/Gem/PythonTests/Atom/TestSuite_Main_GPU.py
 * Set of `EditorBatchedTest` classes inside of a `EditorTestSuite` class set with default null renderer batched test run settings: https://github.com/o3de/o3de/blob/development/AutomatedTesting/Gem/PythonTests/Atom/TestSuite_Main_Null_Render_Component_01.py
 * No `ParallelTest` examples exist since we aren't utilizing them until the intermittent failure bug can be addressed. They would look mostly the same as the batched test example, but using parallel test classes instead of batched test classes.
 * Set of `EditorBatchedTest` classes with some `EditorSingleTest` classes that also utilize skip functionality inside of an `EditorTestSuite` using default attribute variables: https://github.com/o3de/o3de/blob/development/AutomatedTesting/Gem/PythonTests/EditorPythonBindings/TestSuite_Periodic.py
 You can create permutations similar to these by just swapping out the type of test classes utilized inside of the test suite class (`SingleTest`, `BatchedTest`, `ParallelTest`, etc.).
 ## On-boarding new executable for batched automated tests.
-Now that we have a firm understanding of the framework and have had some examples to look at, how would we extend this to something like MaterialCanvas? This section aims to answer that question.
+Now that we have a firm understanding of the framework and have had some examples to look at, how would we extend this to a new tool or program inside o3de? This section aims to answer that question.
 
 For our example we are going to assume that a fake executable exists named "FakeProgram" and how we would extend functionality to it from multi_test_framework.py
 ### Step 1: Creating the new test module
@@ -270,6 +274,12 @@ class FakeProgramTestSuite(MultiTestSuite):
     use_null_renderer = True
     # Maximum time in seconds for a single FakeProgram to stay open across the set of shared tests.
     timeout_shared_test = 300
+    # Name of the executable's log file.
+    log_name = "fake_program_test.log"
+    # Executable name to look for if the test is an Atom Tools test, leave blank if not an Atom Tools test.
+    atom_tools_executable_name = ""
+    # Executable name to look for if the test is a FakeProgram test, leave blank if not a FakeProgram test.
+    fake_program_executable_name = "FakeProgram"
     # Maximum time (seconds) for waiting for a crash file to finish being dumped to disk.
     _timeout_crash_log = 20
     # Return code for test failure.
@@ -278,10 +288,6 @@ class FakeProgramTestSuite(MultiTestSuite):
     _single_test_class = FakeSingleTest
     # Test class to use for shared test collection.
     _shared_test_class = FakeSharedTest
-    # Name of the FakeProgram's log file.
-    _log_name = "fake_program_test.log"
-    # Executable function to call when launching FakeProgram.
-    _executable_function = launcher_helper.create_fake_program
  
     @pytest.mark.parametrize("crash_log_watchdog", [("raise_on_crash", False)])
     def pytest_multitest_makeitem(
@@ -298,12 +304,40 @@ class FakeProgramTestSuite(MultiTestSuite):
         """
         return FakeProgramTestSuite.MultiTestCollector.from_parent(parent=collector, name=name)
 ```
+Then we need add logic in the various `_exec` functions like what currently exists for the `atom_tools_executable_name` check. Something like this:
+```py
+    def _run_single_test(self,
+                         request: _pytest.fixtures.FixtureRequest,
+                         workspace: AbstractWorkspaceManager,
+                         collected_test_data: MultiTestSuite.TestData,
+                         test_spec: SingleTest) -> None:
+        """
+        Runs a single test (one executable, one test) with the given specs.
+        This function also sets up self.executable for a given program under test.
+        :param request: The Pytest Request
+        :param workspace: The LyTestTools Workspace object
+        :param collected_test_data: The TestData from calling collected_test_data()
+        :param test_spec: The test class that should be a subclass of SingleTest
+        :return: None
+        """
+        # Set the self.executable program for Launcher and re-bind our param workspace to it.
+        if self.atom_tools_executable_name:  # Atom Tools test.
+            self.executable = launcher_helper.create_atom_tools_launcher(workspace, self.atom_tools_executable_name)
+        elif self.fake_program_executable_name:  # FakeProgram test.
+            self.executable = launcher_helper.create_fake_program(workspace, self.fake_program_executable_name)
+        else:  # Editor test.
+            self.executable = launcher_helper.create_editor(workspace)
+        self.executable.workspace = workspace
+```
+Repeat for the `_run_batched_tests()`, `_run_parallel_batched_tests()`, and `_run_paralleltests()` functions.
+
 Now we have our test classes in order and add our launcher code in LyTestTools to support the new `FakeProgram` launcher.
+
 ### Step 2: Creating the new LyTestTools launcher code
 There are several locations that need to be updated to add a new launcher in LyTestTools:
 1. Inside https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/__init__.py you need to add new launcher options for FakeProgram:
 ```py
-ALL_LAUNCHER_OPTIONS = ['android', 'base', 'linux', 'mac', 'windows', 'windows_editor', 'windows_dedicated', 'windows_generic', 'windows_material_editor', 'fake_program']
+ALL_LAUNCHER_OPTIONS = ['android', 'base', 'linux', 'mac', 'windows', 'windows_editor', 'windows_dedicated', 'windows_generic', 'windows_atom_tools', 'fake_program']
 # Rest of the code changes aren't included but you basically just add 'fake_program' to each launcher option it needs to be in.
 ```
 2. You need to add a new function for finding FakeProgram logs inside https://github.com/o3de/o3de/blob/development/Tools/LyTestTools/ly_test_tools/_internal/managers/abstract_resource_locator.py:
