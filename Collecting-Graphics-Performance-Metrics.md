@@ -16,9 +16,14 @@ The type of data, how much data and when to collect the data is user controllabl
 Here is an example of the content of the output JSON file:  
 ```json
 [
-  {"name":"Graphics Simulation Time","cat":"Graphics","ph":"X","ts":1665748418715570,"pid":74772,"tid":1792,"args":{"avg":102.74759999999986,"min":76.0,"max":338.0,"sampleCount":2500,"units":"us","variance":374.0703223689477,"stdev":19.340897661922202,"mostRecentSampleValue":88.0},"dur":102},
-  {"name":"Graphics Render Time","cat":"Graphics","ph":"X","ts":1665748418715758,"pid":74772,"tid":1792,"args":{"avg":16414.801200000027,"min":15229.0,"max":16838.0,"sampleCount":2500,"units":"us","variance":22914.26338391335,"stdev":151.37457971506757,"mostRecentSampleValue":16453.0},"dur":16414},
-  {"name":"Engine Cpu Time","cat":"Graphics","ph":"X","ts":1665748418715802,"pid":74772,"tid":1792,"args":{"avg":16672.684273709503,"min":15537.0,"max":17977.0,"sampleCount":2499,"units":"us","variance":24357.791790214815,"stdev":156.06982985258495,"mostRecentSampleValue":16630.0},"dur":16672}
+  {"name":"Graphics Simulation Time","cat":"Graphics-Win64-vulkan","ph":"X","ts":1667948193877268,"pid":56808,"tid":55956,"args":
+{"avg":122.34280000000005,"min":99.0,"max":474.0,"sampleCount":2500,"units":"us","variance":143.1585515806325,"stdev":11.964888281159691,"mostRecentSampleValue":109.0},"dur":122},
+  {"name":"Graphics Render Time","cat":"Graphics-Win64-vulkan","ph":"X","ts":1667948193877420,"pid":56808,"tid":55956,"args":
+{"avg":2964.004799999998,"min":2605.0,"max":5060.0,"sampleCount":2500,"units":"us","variance":36986.33691172465,"stdev":192.31832183056468,"mostRecentSampleValue":3004.0},"dur":2964},
+  {"name":"Engine Cpu Time","cat":"Graphics-Win64-vulkan","ph":"X","ts":1667948193983164,"pid":56808,"tid":55956,"args":
+{"avg":3425.472589035615,"min":2939.0,"max":110194.0,"sampleCount":2499,"units":"us","variance":4618503.889060195,"stdev":2149.070470938586,"mostRecentSampleValue":3313.0},"dur":3425},
+  {"name":"Frame Gpu Time","cat":"Graphics-Win64-vulkan","ph":"X","ts":1667948193983204,"pid":56808,"tid":55956,"args":
+{"avg":2992.4170673076865,"min":2823.0,"max":4775.0,"sampleCount":2496,"units":"us","variance":98729.87688694714,"stdev":314.21310743975516,"mostRecentSampleValue":2841.0},"dur":2992}
 ]
 ```
 The `"dur"` property is the average value of the parameter in microseconds across all frames specified in `"args"."sampleCount"`. In the example above the number of frames was 2500.  
