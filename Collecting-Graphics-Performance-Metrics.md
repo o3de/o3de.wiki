@@ -2,6 +2,7 @@ There are three basic performance metrics (in _microseconds_) that can be collec
 1. **Graphics Simulation Time**: Measures the time spent inside RPISystem::Simulate().
 2. **Graphics Render Time**: Measures the time spent inside RPISystem::RenderTick().
 3. **Engine Cpu Time**: Measures the time spent in between calls to RPISystemComponent::OnSystemTick(). The inverse of this time equates to the "Frames Per Second" for the current scene: FPS=1'000'000/`Engine Cpu Time`.  
+4. **Frame Gpu Time**: Measures the time spent, per frame, in the GPU.
 
 ## How To Collect Performance Data
 The type of data, how much data and when to collect the data is user controllable via the following CVARs:  
@@ -10,6 +11,7 @@ The type of data, how much data and when to collect the data is user controllabl
 3. **r_metricsWaitTimePerCaptureBatch**: Default value `0` seconds. How many seconds to wait before capturing data on each batch.
 4. **r_metricsNumberOfCaptureBatches**: Default value `0` batches (OFF, no data is collected). When this CVAR is greater than 0, the performance data collection will start for this amount of batches. Once this counter reaches back to 0 then the performance collection stops and a file named `<project>/user/Performance_Graphics_<Date>.json` will be available with the performance data.  
 5. **r_metricsQuitUponCompletion**: Default value `false`. If set to `true`, the application will quit when Number Of Capture Batches reaches 0.  
+6. **r_metricsMeasureGpuTime**: Default value `false`. When enabled, the metric `Frame Gpu Time` is collected. Use judiciously, as this metric, when enabled, can affect performance. For example, if a scene is running at 300fps, the performance may reduce to ~290fps .
 
 Here is an example of the content of the output JSON file:  
 ```json
