@@ -12,7 +12,7 @@ These are a few common issues that come up when cloning or pushing LFS files fai
     If you receive a 200 response, your permissions can be found in the returned JSON.
 1. Verify you haven't exceeded your GitHub API rate limits by running the following command in a command window.  Substitute your username and token in the command.
     ```
-    curl -h <GitHub username>:<GitHub token> https://api.github.com/rate_limit
+    curl -H <GitHub username>:<GitHub token> https://api.github.com/rate_limit
     ```
     If you have no remaining resources, you will need to wait until the time set in the `reset` timestamp field.
 1. Examine the contents of the HTTP headers to troubleshoot the credentials and responses you are sending to the service.  In a command window enable additional logging
