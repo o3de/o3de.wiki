@@ -6,7 +6,7 @@ These are a few common issues that come up when cloning or pushing LFS files fai
 1. Verify the personal token in your password manager is correct.  If using Windows, these credentials can generally be found in your `Windows Credential Manager` with a name that includes the URL found in the `.lfsconfig` file at the root of the repository. At the time of writing, the o3de repo entry has a name similar to `git:https://d3df09qsjufr6g.cloudfront.net/api/v1`.  Keep in mind, we use different LFS URLs for each repository.
 1. Verify you can authenticate with GitHub's API by running the following command in a command window.  Substitute your username and token in the command along with the URL of the repository you are attempting to access.
     ```
-    curl -h <GitHub username>:<GitHub token> https://api.github.com/repos/o3de/o3de
+    curl -H <GitHub username>:<GitHub token> https://api.github.com/repos/o3de/o3de
     ```
     If you receive a 404 response, your credentials are invalid or you do not have permissions.  
     If you receive a 200 response, your permissions can be found in the returned JSON.
