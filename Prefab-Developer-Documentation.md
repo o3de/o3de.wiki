@@ -1,4 +1,4 @@
-#### Table of Contents:
+**Table of Contents:**
 
 - [Glossary](#glossary)
 - [Overview](#overview)
@@ -212,7 +212,7 @@ Templates have a unique identifier associated with them, which is an unsigned in
 
 For example, if there is one prefab file called Bike.prefab, there will be only one template associated with it. A template will only be created if a prefab is loaded into the editor.
 
-(image)
+![Template-File Relationship](https://user-images.githubusercontent.com/11157226/211912839-aeae793b-b1a9-46e0-a737-468353b7b234.png)
 
 ***Show me the code:***
 - [Template](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Template/Template.h) - Class that represents the template objects created while loading prefabs.
@@ -225,7 +225,8 @@ A prefab Instance class defines the prefab objects that represent the DOM stored
 
 For example, if there is a car prefab on file, there will be one car template defined but many instances can be generated using that single car template. Prefab instances can be populated by deserializing a DOM into an instance object using the InstanceSerializer::Load() method. They can also be built from the ground up by adding entities to them directly. Similar to templates, prefab instances can be converted into a DOM format as well by using the InstanceSerializer::Store() method. Prefab serialization and deserialization will be discussed in detail in a following section.
 
-(image)
+![Prefab-Instance Relationship](https://user-images.githubusercontent.com/11157226/211913022-489f5485-40ac-4b55-9404-b2bbbf4b7430.png)
+
 
 ***Show me the code:***
 - [Instance](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/Instance.h) - Class that represents the instance objects instantiated from prefab templates.
@@ -241,7 +242,7 @@ In the "SingleEntitySingleNestedPrefab" example above, the target template would
 
 One of the key members of a link object is the link DOM, which contains a file path to the source template and a list of patches to be applied on the source template. A link DOM may or may not contain patches in it. In the case where there are no patches, the target template would simply fetch the template DOM of the source template.
 
-(image)
+![Link Creation](https://user-images.githubusercontent.com/11157226/211913093-b666207c-b7e8-4bf0-bf10-4ae92cc1c921.png)
 
 ***Show me the code:***
 - [Link](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Link/Link.h) - Class that represents the link objects connecting two prefab templates.
@@ -292,7 +293,7 @@ After a nested instance is unfolded successfully, a link object will be created 
 
 When saving the template to disk later, we condense the instance DOM back to the state where it only shows the 'Source' and 'Patches' fields as it is in the nested template.
 
-(image)
+![Conversion between Prefab File and Template](https://user-images.githubusercontent.com/11157226/211913181-f967a911-9b16-4e2e-96da-1a4f1f4e4444.png)
 
 ### Sanitization of Prefab Templates
 <!-- <a name="sanitization-of-prefab-templates"> -->
@@ -301,7 +302,7 @@ The default behavior of the JSON serializer will exclude default values of types
 
 To prevent this from happening, users can define custom serializers to indicate what default values a certain field should take while loading. However, we cannot expect all components and types to have one custom serializer defined for sure. Therefore, during loading we add a sanitization phase where we temporarily serialize the same file with default values written out in place so that we can read from them. The opposite is done during saving where we temporarily serialize the file to strip out default values.
 
-(image)
+![Prefab Sanitization](https://user-images.githubusercontent.com/11157226/211913300-955dcd30-4ae1-4524-9dcc-01753a6321b4.png)
 
 ***Show me the code:***
 - [PrefabLoader](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabLoader.h) - Class that does the heavy lifting for loading prefab files to templates and saving templates to prefab files.
@@ -335,7 +336,7 @@ The process of loading and saving a level follows what we have described above a
 
 One of the key mechanisms prefabs support is propagation, which means modifying one prefab instance and easily replicating the same changes to all the other prefab instances; eg: modifying the color of one wheel instance and replicating the change to all the wheels in the level. There can be different types of changes we may want to propagate like modifying entities, removing components, adding nested prefabs, etc. But irrespective of the type of change, a propagation event follows the below flow:
 
-(image)
+![High-Level Propagation Workflow](https://user-images.githubusercontent.com/11157226/211913369-fd7554e0-5737-4368-8b70-7d39feff870a.png)
 
 Propagation is an important mechanism that keeps templates, instances and links in sync after changes are applied. We start by making changes to an instance, then bringing the changes to the template it belongs to, and finally propagating the changes to all instances registered by the template. The flow of changes can be divided into three categories:
 1. Patch Generation
@@ -359,16 +360,16 @@ Level
 
 Note that the objective here is to generate a patch and there are multiple ways to do that. Over the time, we have done multiple optimizations to the patch generation process to make it faster for some operations. A patch can be generated in any of the below ways:
 
-##### By serializing the instance
+##### By serializing instances
 1. Serialize the instance before applying the change to generate 'BeforeDom'
 1. Apply the change.
 1. Serialize the instance after applying the change to generate 'AfterDom'
 1. Compare both and generate patch
 
-(image)
+![Patch Generation By Serializing Instances](https://user-images.githubusercontent.com/11157226/211913444-7be2c28c-18b4-45cf-8cf7-177338fafeb5.png)
 
 
-##### By serializing only the relevant entity(s)
+##### By serializing relevant entities
 
 The above approach works but has the downside of taking a lot of time to convert an instance object into a DOM, particularly when we make a small change like modifying a single entity among 1000 entities in the prefab. To get around that,
 
@@ -380,9 +381,10 @@ The above approach works but has the downside of taking a lot of time to convert
 
 To be able to do something like this though, we need to know that we'd be only modifying a single entity or a group of entities. So this is used only for changes like entity updates.
 
-(image)
+![Patch Generation By Serializing Relevant Entities](https://user-images.githubusercontent.com/11157226/211913732-04625f87-03ab-4ed0-9e51-13fc6cb8b8c4.png)
 
-##### By using the template DOM as a before state 
+
+##### By using template DOM as before state 
 
 One interesting observation is that we don't need to serialize the instance or entity to get a 'BeforeDom' because that information should already be present in the corresponding template. So we can skip that step.
 
@@ -391,6 +393,7 @@ One interesting observation is that we don't need to serialize the instance or e
 1. Serialize the entity/instance after applying the change to generate 'AfterEntityDom'
 1. Compare both and generate patch
 1. Add required prefix to make the patches valid just like the previous case
+
 
 ##### By generating patches without serializing
 
@@ -424,7 +427,7 @@ Level.prefab
 
 **Example:** Let's say we have a level like above and we updated the DOM of the wheel prefab's template. This is what the template-template propagation process would look like.
 
-(image)
+![Template-Template Propagation](https://user-images.githubusercontent.com/11157226/211913987-dc520c7f-9762-4d64-a5ab-6b6bc074dd9f.png)
 
 ***Show me the code:***
 - [PrefabSystemComponent](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabSystemComponent.h) - The PrefabSystemComponent::PropagateTemplateChanges() method does the work of re-generating all nested instance DOMs by updating the links with latest DOM values
@@ -437,7 +440,7 @@ As seen above, when a template gets updated, it will trigger the updates for dep
 
 **Example:** Based on the same example above of the level having 2 bike prefabs, this is what the template to instance propagation would look like:
 
-(image)
+![Template-Instance Propagation](https://user-images.githubusercontent.com/11157226/211914043-53796a94-c155-4d20-a533-4aa9eb922f3f.png)
 
 The DOM used for deserialization corresponds to the instance as seen from the topmost(level) template in the hierarchy since it accounts for all possible overrides that may be applied to the instance. When the prefab being edited is not the level but some nested prefab(say 'prefabX') within the level, then 'prefabX' will become the topmost template and the DOM used will be the DOM as seen from the template of 'prefabX'.
 
@@ -464,7 +467,7 @@ The above sections cover core API features of prefabs and give an idea of how th
 
 In general, all of these below workflows follow this pattern:
 
-(image)
+![Prefab Editor Workflow](https://user-images.githubusercontent.com/11157226/211914137-b3911fd1-533b-46ad-84e1-e857e0430784.png)
 
 **Note:** The only exceptions to this are the duplicate workflows where instead of updating the prefab instances first, we take a DOM authoritative approach where we let propagation create the duplicate objects.
 
@@ -483,7 +486,7 @@ A user can create a new entity owned by a prefab. The prefab is called the ownin
 
 The following diagram demonstrates how a new Engine is added to a Car prefab instance.
 
-(image)
+![Editor Workflow - Create Entity](https://user-images.githubusercontent.com/11157226/211914292-f7b3a942-3312-4e1d-a0e0-5e2302a8f572.png)
 
 
 ### Create Prefab
@@ -500,7 +503,7 @@ RaceTrack.prefab
 
 In the above scenario, if the user wants to select the wheel prefab and engine entity and make a prefab out of them, this is what the workflow would look like:
 
-(image)
+![Editor Workflow - Create Prefab](https://user-images.githubusercontent.com/11157226/211914255-09b515d9-a537-413e-84b9-5a480ca1aead.png)
 
 A couple of things to note here:
 
@@ -518,7 +521,8 @@ Unlike 'Create Entity', this workflow includes extra work on creating a link bet
 
 The following diagram demonstrates how a Wheel prefab is instantiated and added to a Car prefab as a nested instance.
 
-(image)
+![Editor Workflow - Instantiate Prefab](https://user-images.githubusercontent.com/11157226/211914361-62045fcf-36da-457b-9468-e4d87951356e.png)
+
 
 ### Delete Entities and Nested Prefabs
 <!-- <a name="delete-entities-and-nested-prefabs"> -->
@@ -543,7 +547,7 @@ In the below example, if the user selects Engine entity and Seat prefab instance
 
 The following diagram demonstrates how the workflow looks like.
 
-(image)
+![Editor Workflow - Delete Entities and Nested Prefabs](https://user-images.githubusercontent.com/11157226/211914406-2018e325-467b-4d2e-b98c-b6e3bfb4a92f.png)
 
 
 ### Detach Prefab
@@ -569,7 +573,8 @@ Wheel.prefab
 
 In the above example, if the user selects the Wheel prefab under the Car prefab and detach it, all descendants of Wheel prefab will be put under a new Wheel entity under Car prefab instance. The following workflow demonstrates how this looks like.
 
-(image)
+![Detach Prefab](https://user-images.githubusercontent.com/11157226/211914501-75bdc5d8-e881-4f19-ba01-7a0f2b5cfc9f.png)
+
 
 ### Duplicate Entities and Prefabs
 <!-- <a name="duplicate-entities-and-prefabs"> -->
@@ -594,6 +599,6 @@ In the above example, if the user selects the 'Brooms' entity and the Car prefab
 
 The following diagram demonstrates how the workflow looks like.
 
-(image)
+![Duplicate Entities and Prefabs](https://user-images.githubusercontent.com/11157226/211914525-07065603-a642-479a-a46a-bde48fdc1abe.png)
 
 Note that the second step is surrounded with dot lines. As we mentioned above, for this particular operation, we currently generate patches and apply the patches directly on the template DOM. It is a template DOM authoritative approach. The prefab instance object will be updated during propagation.
