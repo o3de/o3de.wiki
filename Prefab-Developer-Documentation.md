@@ -1,4 +1,17 @@
+## Table of Contents
+1. [Glossary](#glossary)
+1. [Overview](#overview)
+1. [Loading and Saving a Prefab](#loading-and-saving)
+1. [Prefab Serialization and Deserialization](#serialization-and-deserialization)
+1. [Level as Prefab](#level-as-prefab)
+1. [Propagation](#propagation)
+    1. [Patch Generation](#patch-generation)
+    1. [Template-Template Propagation](#template-template-propagation)
+    1. [Template-Instance Propagation](#template-instance-propagation)
+1. [Prefab Editor Workflow](#prefab-editor-workflow)
+
 ## Glossary
+<a name="glossary">
 
 | Name            | Description |
 | :-------------- | :---------- |
@@ -10,6 +23,7 @@
 | Patch           | Represents a JSON patch that get applied on top of the nested prefab instance to distinguish it from other nested instances that are instantiated from the same template (i.e. the source template). |
 | DOM             | Stands for Document Object Model. It's a language agnostic logical model that represents any object data in a tree-like hierarchical structure where each node in the tree holds some relevant information about the data. In prefab system, DOM values are represented by [RapidJSON](https://rapidjson.org/) objects. Prefab DOM types are defined in [PrefabDomTypes.h](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabDomTypes.h). |
 
+<a name="overview">
 ## Overview
 
 To get an understanding of what prefabs are, we first need to understand what entities are. Entities are the foundational game objects that encapsulate logic required to build game worlds. An entity is made up of components that define its properties. More information about entities and components can be found [Guide to Component Development](https://www.o3de.org/docs/user-guide/programming/components/). 
@@ -180,23 +194,26 @@ Here is an example of a prefab that contains a single entity and a single nested
 To see what prefab entities look like in the outliner, see [Entity and Prefab Basics](https://www.o3de.org/docs/learning-guide/tutorials/entities-and-prefabs/entity-and-prefab-basics/).
 
 ## Loading and Saving a Prefab
+<a name="loading-and-saving">
 
 
 ## Prefab Serialization and Deserialization
-
+<a name="serialization-and-deserialization">
 
 ## Level as Prefab
-
+<a name="level-as-prefab">
 
 ## Propagation
+<a name="propagation">
 
 ### Patch Generation
-
+<a name="patch-generation">
 
 ### Template-Template Propagation
-
+<a name="template-template-propagation">
 
 ### Template-Instance Propagation
-
+<a name="template-instance-propagation">
 
 ## Prefab Editor Workflow
+<a name="prefab-editor-workflow">
