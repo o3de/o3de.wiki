@@ -1,13 +1,19 @@
 #### Table of Contents:
+
 - [Glossary](#glossary)
 - [Overview](#overview)
 - [Loading and Saving Prefab](#loading-and-saving)
-- [Prefab Serialization and Deserialization](#serialization-and-deserialization)
+    - [Creating Template DOM from JSON String](#creating-template-dom-from-json-string)
+    - [Unfolding of Nested Instances](#unfolding-of-nested-instances)
+    - [Sanitization of Prefab Templates](#sanitization-of-prefab-templates)
 - [Level as Prefab](#level-as-prefab)
 - [Propagation](#propagation)
     - [Patch Generation](#patch-generation)
+        - [Multiple Ways to Generate Patches](#multiple-ways-to-generate-patches)
+        - [Best Effort Patching](#best-effort-patching)
     - [Template-Template Propagation](#template-template-propagation)
     - [Template-Instance Propagation](#template-instance-propagation)
+        - [Selective Deserialization](#selective-deserialization)
 - [Prefab Editor Workflow](#prefab-editor-workflow)
 
 ## Glossary
@@ -264,9 +270,9 @@ Given a file path, PrefabLoader is able to read raw JSON string from a prefab fi
     "Entities": { }
     "Instances": {
         "Nested_Instance_1": {
-            "Source": <filepath>,
+            "Source": "filepath",
             "Patches": {
-                // ...
+                ...
             }
         }
     }
@@ -299,23 +305,157 @@ To prevent this from happening, users can define custom serializers to indicate 
 ***Show me the code:***
 - [PrefabLoader](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabLoader.h) - Class that does the heavy lifting for loading prefab files to templates and saving templates to prefab files.
 
-## Prefab Serialization and Deserialization
-<!-- <a name="serialization-and-deserialization"> -->
-
 ## Level as Prefab
 <!-- <a name="level-as-prefab"> -->
+
+All entities and prefabs are placed under a level. A level is just another prefab. Like other prefabs, the level prefab must have one container entity and can include entities and instances if any.
+
+```json
+{
+    "ContainerEntity": {
+        "Id": "Entity_[1146574390643]",
+        "Name": "Level",
+        "Components": { }
+    },
+    "Entities": { },
+    "Instances": { }
+}
+```
+
+Unlike other prefabs, there can be only one instance created from the level template, which is the root instance. It is an Instance object owned and managed by PrefabEditorEntityOwnershipService and the name of its container entity is hard coded to "Level".
+
+The process of loading and saving a level follows what we have described above about loading and saving templates. Since it is the one that owns everything, it is loaded first and all other nested templates are then recursively loaded.
+
+***Show me the code:***
+- [PrefabEditorEntityOwnershipService](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Entity/PrefabEditorEntityOwnershipService.h) - Singleton class that owns and manages the level prefab instance.
 
 ## Propagation
 <!-- <a name="propagation"> -->
 
+One of the key mechanisms prefabs support is propagation, which means modifying one prefab instance and easily replicating the same changes to all the other prefab instances; eg: modifying the color of one wheel instance and replicating the change to all the wheels in the level. There can be different types of changes we may want to propagate like modifying entities, removing components, adding nested prefabs, etc. But irrespective of the type of change, a propagation event follows the below flow:
+
+(image)
+
+Propagation is an important mechanism that keeps templates, instances and links in sync after changes are applied. We start by making changes to an instance, then bringing the changes to the template it belongs to, and finally propagating the changes to all instances registered by the template. The flow of changes can be divided into three categories:
+1. Patch Generation
+1. Template-Template Propagation
+1. Template-Instance Propagation
+
 ### Patch Generation
 <!-- <a name="patch-generation"> -->
+
+After we make changes to an instance, e.g. updating its owning entity’s position, we want to bring these changes to its corresponding template. InstanceToTemplatePropagator provides a couple of helper functions that generate DOMs from an instance object before and after the changes are applied, create JSON patches between the generated DOMs, as well as apply the patches to the template DOM.
+
+```
+Level
+|-- Car.prefab
+    |-- Engine entity
+```
+
+**Example:** We have a car prefab instance that contains an engine entity. We update the position of the engine. Two instance DOMs are generated before and after the changes are applied to the car instance object. A JSON patch is generated that represents the difference between the two DOMs, i.e. the changing position of the engine. The patch will then be applied to the car template DOM so the template will reflect the latest state. Once the template is updated, it should be ready for template-template propagation, which is covered in the next section.
+
+#### Multiple Ways to Generate Patches
+
+Note that the objective here is to generate a patch and there are multiple ways to do that. Over the time, we have done multiple optimizations to the patch generation process to make it faster for some operations. A patch can be generated in any of the below ways:
+
+##### By serializing the instance
+1. Serialize the instance before applying the change to generate 'BeforeDom'
+1. Apply the change.
+1. Serialize the instance after applying the change to generate 'AfterDom'
+1. Compare both and generate patch
+
+(image)
+
+
+##### By serializing only the relevant entity(s)
+
+The above approach works but has the downside of taking a lot of time to convert an instance object into a DOM, particularly when we make a small change like modifying a single entity among 1000 entities in the prefab. To get around that,
+
+1. Serialize the entity before applying the change to generate 'BeforeEntityDom'
+1. Apply the change
+1. Serialize the entity after applying the change to generate 'AfterEntityDom'
+1. Compare both and generate patch
+1. Add required prefix to make the patches valid. For example, the patches would be generated with paths like 'ComponentA/....' but we also need to add the entity prefix to it to know which entity within the prefab we are referring to ('Entities/Entity1/Components/ComponentA/...')
+
+To be able to do something like this though, we need to know that we'd be only modifying a single entity or a group of entities. So this is used only for changes like entity updates.
+
+(image)
+
+##### By using the template DOM as a before state 
+
+One interesting observation is that we don't need to serialize the instance or entity to get a 'BeforeDom' because that information should already be present in the corresponding template. So we can skip that step.
+
+1. Get before state of DOM by fetching it from the corresponding template
+1. Apply the change
+1. Serialize the entity/instance after applying the change to generate 'AfterEntityDom'
+1. Compare both and generate patch
+1. Add required prefix to make the patches valid just like the previous case
+
+##### By generating patches without serializing
+
+If we know what operation the user wants to do like adding or removing an entity, we don't have to serialize the entire instance/entity to get the after state of DOM. We can be smart about it and create a patch ourselves:
+
+Based on the operation, create a patch that has 'op', 'path' and 'value' fields to match JsonPatch standards
+This works for simple operations like adding or removing an entity but may not work for more complex use cases like modifying a particular component. With DPE patches, this can change in the future though.
+
+#### Best Effort Patching
+
+We use the Json serializer's default patch application mechanism to apply patches on a DOM. If an error occurs while applying an array of patches, the patch application will immediately halt. But for prefabs, there could be stale patches or the system might have generated an incorrect patch due to a bug. In these cases, to prevent data loss, we implement best effort patching wherein we apply one patch at a time and skip the patches that result in an error. At the end of the patch application function, we send a warning indicating what patches couldn't be applied.
+
+***Show me the code:***
+
+- [InstanceToTemplatePropagator](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceToTemplatePropagator.h) - Class that defines helper functions that generate DOM values from instances and entities.
 
 ### Template-Template Propagation
 <!-- <a name="template-template-propagation"> -->
 
+In template-template propagation, we update all dependent templates with the latest DOM values. Target template DOM includes instance DOMs that are generated from source template DOMs. Source template DOMs have to be up to date in the first place in order to allow target template DOM to pick up the latest changes.
+
+```
+Level.prefab
+|-- Bike1 (Bike.prefab)
+    |-- Wheel1 (wheel.prefab)
+    |-- Wheel2 (wheel.prefab)
+|-- Bike1 (Bike.prefab)
+    |-- Wheel1 (wheel.prefab)
+    |-- Wheel2 (wheel.prefab)
+```
+
+**Example:** Let's say we have a level like above and we updated the DOM of the wheel prefab's template. This is what the template-template propagation process would look like.
+
+(image)
+
+***Show me the code:***
+- [PrefabSystemComponent](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabSystemComponent.h) - The PrefabSystemComponent::PropagateTemplateChanges() method does the work of re-generating all nested instance DOMs by updating the links with latest DOM values
+
+
 ### Template-Instance Propagation
 <!-- <a name="template-instance-propagation"> -->
+
+As seen above, when a template gets updated, it will trigger the updates for dependent templates. After that finishes, we still need to update the actual prefab instances in the scene. This is where template to instance propagation comes into the picture. All the prefab instances that are created from a prefab template will be put into a queue. Upon next system tick, all instances in the queue will be updated by selectively deserializing template DOMs to the prefab instance objects.
+
+**Example:** Based on the same example above of the level having 2 bike prefabs, this is what the template to instance propagation would look like:
+
+(image)
+
+The DOM used for deserialization corresponds to the instance as seen from the topmost(level) template in the hierarchy since it accounts for all possible overrides that may be applied to the instance. When the prefab being edited is not the level but some nested prefab(say 'prefabX') within the level, then 'prefabX' will become the topmost template and the DOM used will be the DOM as seen from the template of 'prefabX'.
+
+#### Selective Deserialization
+<!-- <a name="selective-deserialization"> -->
+
+The JSON de-serializer is additive and doesn't provide an out-of-the box solution to selectively de-serialize only the modified values. So the contents of a prefab instance used to be cleared out and de-serialized from scratch. However, this didn't scale as prefabs grew in size or the number of prefab instances grew in size. Moreover, several other systems listen and respond to changes to entities and recreating them from scratch added more computational cost coming from those systems too. To solve these issues, selective deserialization was introduced which covers the following features:
+
+1. We cache the DOM used for deserialization in the instance object. If the instance didn't have a cached DOM, we'll clear and reload everything just like before. But if there was a cached DOM, we use it to compare against the current DOM and generate a JsonPatch.
+1. We then iterate through the set of patches created and identify which entities need to be reloaded by inspecting the patch paths.
+1. The de-serializer only clears the contents of those particular entities and deserialize them from the DOM provided.
+1. For adding and deleting entities, it takes advantage of the 'EntityAliases' already stored under the instance to modify the entities container without affecting other entities.
+1. Repeat steps 3 and 4 for nested prefab instances stored under a prefab instance using 'InstanceAliases' instead of 'EntityAliases'.
+
+***Show me the code:***
+At the end of PrefabComponentSystem::PropagateTemplateChanges() method, it delegates the template-instance propagation job to InstanceUpdateExecutor. Deserialization happens in the PrefabDomUtils::LoadInstanceFromPrefabDom() method and the JSON serializer is defined by InstanceSerializer.cpp.
+
+- InstanceUpdateExecutor - Class that manages template-to-instance propagation.
+- InstanceSerializer - Class that defines how to deserializes DOMs into instance objects.
 
 ## Prefab Editor Workflow
 <!-- <a name="prefab-editor-workflow"> -->
