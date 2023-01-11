@@ -1,4 +1,5 @@
-# Traffic Simulation [ D R A F T ] [ U N D E R  P R O G R E S S ]
+# Traffic Simulation 
+## [ D R A F T ] &nbsp; [ U N D E R &nbsp; P R O G R E S S ]
 
 ## Goal
 Simulate a traffic-system with diverse traffictypes like 
@@ -7,12 +8,13 @@ Simulate a traffic-system with diverse traffictypes like
 * air traffic 
 
 under the restriction to use only features of O3DE without using, if possible, direct scripting in C++ or Python or Lua.
-The moving objects should run either under control of an automatically intelligence. 
-The speeds are given by signs at the track or by user input.
+The moving objects should run under control of an automatically intelligence. The speeds are given by signs at the track or by user input.
 
 ## Annotation
-This all isn't perfect. The reaseon to write this, is to document a way to reach the goal. Becaus I'm new to O3DE there where any questions that seems to be trivial to experts, but they where basically for me. 
-My knowleges about english language are not as deep as they should, so please, you are welcome to bring the things I wrote to a good verbalism, if necessary, so all english speakong folkes may read it well.
+This all isn't perfect. The reaseon to write this, is to document for me a way to reach the goal. 
+Because I'm new to O3DE (January 2023) there where any questions that seems to be trivial to experts, but they where basically for me as a O3DE newbe. 
+
+My knowleges about english language aren't as deep as they should, so please, you are welcome to bring the things I wrote to a good verbalism, if necessary, so all english speaking folkes may read and understand it well. A cupple of words is translated with the Leo-Dictionary from german to english.
 
 ## Basic approaches
 ### Vehicle
