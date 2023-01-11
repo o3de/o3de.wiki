@@ -9,11 +9,8 @@
 - [Level as Prefab](#level-as-prefab)
 - [Propagation](#propagation)
     - [Patch Generation](#patch-generation)
-        - [Multiple Ways to Generate Patches](#multiple-ways-to-generate-patches)
-        - [Best Effort Patching](#best-effort-patching)
     - [Template-Template Propagation](#template-template-propagation)
     - [Template-Instance Propagation](#template-instance-propagation)
-        - [Selective Deserialization](#selective-deserialization)
 - [Prefab Editor Workflow](#prefab-editor-workflow)
     - [Create Entity](#create-entity)
     - [Create Prefab](#create-prefab)
@@ -23,7 +20,7 @@
     - [Duplicate Entities and Prefabs](#duplicate-entities-and-prefabs)
 
 ## Glossary
-<a name="glossary">
+<!-- <a name="glossary"> -->
 
 | Name            | Description |
 | :-------------- | :---------- |
@@ -36,7 +33,7 @@
 | DOM             | Stands for Document Object Model. It's a language agnostic logical model that represents any object data in a tree-like hierarchical structure where each node in the tree holds some relevant information about the data. In prefab system, DOM values are represented by [RapidJSON](https://rapidjson.org/) objects. Prefab DOM types are defined in [PrefabDomTypes.h](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabDomTypes.h). |
 
 ## Overview
-<a name="overview">
+<!-- <a name="overview"> -->
 
 To get an understanding of what prefabs are, we first need to understand what entities are. Entities are the foundational game objects that encapsulate logic required to build game worlds. An entity is made up of components that define its properties. More information about entities and components can be found [Guide to Component Development](https://www.o3de.org/docs/user-guide/programming/components/). 
 
@@ -46,7 +43,7 @@ Simply put, a prefab is a collection of entities and nested prefabs. The further
 
 
 ### Prefab File Format
-<a name="prefab-file-format">
+<!-- <a name="prefab-file-format"> -->
 
 Prefab files use a JSON format. A prefab file will have the following fields within it:
 
@@ -445,7 +442,6 @@ As seen above, when a template gets updated, it will trigger the updates for dep
 The DOM used for deserialization corresponds to the instance as seen from the topmost(level) template in the hierarchy since it accounts for all possible overrides that may be applied to the instance. When the prefab being edited is not the level but some nested prefab(say 'prefabX') within the level, then 'prefabX' will become the topmost template and the DOM used will be the DOM as seen from the template of 'prefabX'.
 
 #### Selective Deserialization
-<!-- <a name="selective-deserialization"> -->
 
 The JSON de-serializer is additive and doesn't provide an out-of-the box solution to selectively de-serialize only the modified values. So the contents of a prefab instance used to be cleared out and de-serialized from scratch. However, this didn't scale as prefabs grew in size or the number of prefab instances grew in size. Moreover, several other systems listen and respond to changes to entities and recreating them from scratch added more computational cost coming from those systems too. To solve these issues, selective deserialization was introduced which covers the following features:
 
