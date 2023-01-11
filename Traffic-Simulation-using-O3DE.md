@@ -1,4 +1,4 @@
-# Traffic Simulation [ D R A F T ]
+# Traffic Simulation [ D R A F T ] [ U N D E R  P R O G R E S S ]
 
 ## Goal
 Simulate a traffic-system with diverse traffictypes like 
@@ -24,7 +24,9 @@ A vehicle part may be a coupler, a storage area, a chassis, a vehicle body, a tr
 ### Vehicle compounding
 A vehicle compounding is a chain of vehicles. The links of the chain where compounded by specially vehicle parts, here called coupling.
 
-`_**ToDo:**_ By thinking a while there will be the question about which vehicle part appoints the location of the vehicle (position, direction, ...) in the world?`
+`_**ToDo:**_`
+
+`By thinking a while there will be the question about which vehicle part appoints the location of the vehicle (position, direction, ...) in the world?`
 
 ### Traction unit
 From the sight at motion is the traction unit a system of vehicle parts that brings the summarized directed power to moving region in the designated direction.
@@ -42,4 +44,4 @@ Mit Hilfe einer Lenkung wird eine Richtungsänderung bewirkt.
 The storage area defines the kind of freight and how much of it may be loaded. Basically there are three kinds of freight: unit load, bulk load and fluid load. A specially unit load is a container, which is it self a storage area.
 
 ## Free moving space
-The Free moving space of vehicles may be restricted to lanes, which are the traces followed by the vehicles and vehicle groups.
+The free moving space of vehicles may be restricted to lanes, which are the traces followed by the vehicles and vehicle groups.
