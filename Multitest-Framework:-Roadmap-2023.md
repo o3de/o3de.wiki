@@ -1,0 +1,47 @@
+# **DISCLAIMER: THIS IS A WORK IN PROGRESS (DRAFT) AND NOT COMPLETE**
+There will be a calendar added in the next update which includes the planned changes below and the dates being planned for updates (unless other higher priority work collides with this).
+# Multitest Framework: Roadmap 2023
+**IMPORTANT:** I recommend checking out the wiki page for how the Multitest Framework collects and runs tests in order to understand this roadmap better: https://github.com/o3de/o3de/wiki/Multitest-Framework:-Running-one-or-multiple-tests-in-one-or-multiple-executable(s).
+
+## Introduction
+Welcome to the Roadmap page for the Multitest Framework tool. The primary focus of Q1 for the roadmap is going to be bug resolution and stability improvements for the existing Multitest Framework as we believe solidifying this first is more important than adding a new feature right away for Q1. We can explore changing this in Q2 or Q3 depending on how the fixes go.
+* The Q1 goals created here are based off of the list of issues reported here: https://github.com/o3de/o3de/issues?q=is%3Aissue+is%3Aopen+label%3Asig%2Ftesting+
+* Issues selected will be based on viability to implement as well as its impact on issue resolution. GHI tickets deal with crashes, freezes, and other critical/blocker priority issues will be the focal point in order to increase stability of the Multitest Framework.
+
+## Q1: Stability
+### **Feature Request: Improve reporting deadlocks from EditorTest** (https://github.com/o3de/o3de/issues/8364)
+* **Related GHIs**:
+  * https://github.com/o3de/o3de/issues/11260 
+  * https://github.com/o3de/o3de/issues/10402 
+* **Description**: This has been an issue for a while now, though feedback regarding it has gone down. Still, it may become a problem in the future, so the plan is to add code in the Multitest Framework that will force crash the currently frozen Editor (or other executable) and then dump the results of that into the test output logs. This will hopefully help debug freezes and hard locks in the future once added.
+
+### **Parallel and Shared Python tests disabled by default** (https://github.com/o3de/o3de/issues/12465)
+* **Related GHIs**:
+  * https://github.com/o3de/o3de/issues/9295
+  * https://github.com/o3de/o3de/pull/9547
+  * https://github.com/o3de/o3de/issues/9484
+* **Description**: Parallel tests are no longer used by any test code and only exist currently to confuse users of the Multitest Framework. Additionally, they have issues with crash logs when multiple instances of the same executable (such as Editor) are open. This creates a massive risk just to gain a bit of speed on the run time of the tests, so the trade off ends up not being worth it. Editor itself isn't coded in such a way to handle multiple instances of itself being open and some applications (such as MaterialEditor) even limit how many can be open at once. For these reasons, we'll be removing the parallel test options from the Multitest Framework code completely. All references to it will be updated on the Multitest Framework wikis.
+
+### **TestResult Editor_Test.Log is Missing Data if Test Successful** (https://github.com/o3de/o3de/issues/8537)
+* **Related GHIs**: N/A
+* **Description**: This is a Linux specific issue and should be fixed (assuming there isn't an underlying issue with the Editor itself).
+
+### **Automated Test Teardown and Wrap_Run Doesn't Run if Test Fails** (https://github.com/o3de/o3de/issues/8058)
+* **Related GHIs**: N/A
+* **Description**: These calls should work as expected, especially with EditorSingleTest class objects. This is most likely just a bug somewhere in the logic and hopefully will be easy to fix. The harder part will be the testing to verify it still works as expected. Regarding other test class objects such as EditorBatchedTest, it might not be possible to use wrap_run() and teardown() but we will double check to make sure this is the case.
+
+### **Test Tools: launcher_platform parameterization behaves unexpectedly** (https://github.com/o3de/o3de/issues/10941)
+* **Related GHIs**: N/A
+* **Description**: Users select their platforms using this fixture and it should be supported by the Multitest Framework. This change will most likely require an update to the launchers in ly_test_tools but its also possible this information isn't being pushed to the launcher from the Multitest Framework. Regardless, it will be fixed in Q1 for this stability push on Multitest Framework.
+
+### **AR Bug Report: editor_test.log Wrong Time Stamp** (https://github.com/o3de/o3de/issues/13913)
+* **Related GHIs**: N/A
+* **Description**: Simply a bug with the timestamp in the editor_test.log. We'll get this fixed for Q1.
+
+## Q2: Code clean-up and stability follow-up.
+### **EditorTest expectations library** (https://github.com/o3de/o3de/issues/8874)
+* **Related GHIs**: N/A
+* **Description**: This answers the problem with crashes failing all of the tests that come after the test that causes the crash. Ideally when a crash occurs we have a way to continue running the test, or somehow move the tests into the next batch of tests that are going to run. This will require a bit of exploration to see how possible it is to do, but would be a great addition to help with identifying crashes.
+
+## Q3: Work in progress
+## Q4: Work in progress
