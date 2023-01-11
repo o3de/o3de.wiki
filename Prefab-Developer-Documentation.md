@@ -455,10 +455,11 @@ The JSON de-serializer is additive and doesn't provide an out-of-the box solutio
 1. Repeat steps 3 and 4 for nested prefab instances stored under a prefab instance using 'InstanceAliases' instead of 'EntityAliases'.
 
 ***Show me the code:***
+
 At the end of PrefabComponentSystem::PropagateTemplateChanges() method, it delegates the template-instance propagation job to InstanceUpdateExecutor. Deserialization happens in the PrefabDomUtils::LoadInstanceFromPrefabDom() method and the JSON serializer is defined by InstanceSerializer.cpp.
 
-- InstanceUpdateExecutor - Class that manages template-to-instance propagation.
-- InstanceSerializer - Class that defines how to deserializes DOMs into instance objects.
+- [InstanceUpdateExecutor](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceUpdateExecutor.h) - Class that manages template-to-instance propagation.
+- [InstanceSerializer](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabPublicInterface.h) - Class that defines how to deserializes DOMs into instance objects.
 
 ## Prefab Editor Workflow
 <!-- <a name="prefab-editor-workflow"> -->
