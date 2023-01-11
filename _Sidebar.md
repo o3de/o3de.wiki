@@ -23,8 +23,8 @@
 * [Developer Guide: Shader Build Arguments Customization](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Developer-Guide:-Shader-Build-Arguments-Customization)
 * [Collecting Graphics Performance Metrics](https://github.com/o3de/o3de/wiki/Collecting-Graphics-Performance-Metrics)
 
-## Prefab Developer Documentation
-* [doc link](https://github.com/o3de/o3de/wiki/Prefab-Developer-Documentation)
+## Prefab
+* [Prefab Developer Documentation](https://github.com/o3de/o3de/wiki/Prefab-Developer-Documentation)
 
 ## Impactful Changes
 * [GHI-7125 Flipped Bitangents](https://github.com/o3de/o3de/wiki/Impactful-Change---Flipped-Bitangents)
