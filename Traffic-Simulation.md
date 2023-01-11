@@ -19,29 +19,27 @@ My knowleges about english language are not as deep as they should, so please, y
 A vehicle is a inseparable group of vehicle parts. 
 
 ### Vehicle part
-A vehicle part may be a coupler, a storage area, a chassis, a vehicle body, a traction unit, a ateering unit, ...
+A vehicle part may be a coupler, a storage area, a chassis, a vehicle body, a traction unit, a steering unit, ...
 
 ### Vehicle compounding
 A vehicle compounding is a chain of vehicles. The links of the chain where compounded by specially vehicle parts, here called coupling.
 
-ToDo: By thinking a while there will be the question about which vehicle part appoints the location of the vehicle (position, direction, ...) in the world?
+`_**ToDo:**_ By thinking a while there will be the question about which vehicle part appoints the location of the vehicle (position, direction, ...) in the world?`
 
 ### Traction unit
 From the sight at motion is the traction unit a system of vehicle parts that brings the summarized directed power to moving region in the designated direction.
 
-For instance consists street vehicles of driving axle with engine and gear unit. The engine gives the power and the gear unit transmits it to the driving axle, which brings it to the street. The driving axle knows only two direction of moving: forward and backward.
+For instance consists street vehicles of driving axle with engine and gear unit. The engine gives the power and the gear unit transmits it to the driving axle, which brings it to the street. The driving axle knows only two direction of moving: forward and backward. The change of driving direction will be realised by a steering mechanism.
 
-Bei Schienenfahrzeugen gibt es keine eigene Lenkung. Diese wird mit Hilfe von Drehgestellen und einer Schienenführung umgesetzt. Die Antriebsachse ist hier das so genannte Drehgestell.
+Rail vehicles don't have a steering mechanism. The change of driving direction is narrated by the track over the bogies. One (may be more or all?) of the bogies are driven by the traction unit.
+ 
+Air vehicles are similary to street vehicles, but they have the third moving direction up and down. Of course they have the capabillity of horizontal or vertical gradients, but this will lead to flying left and right or up and down. While starting or landing the first respectively last time the air vehicle behaves like a street vehicle or rail vehicle.
 
-Bei Luftfahrzeugen wird die Analyse etwas komplexer. Denn bis zum möglichen Abheben bewegt sich das „Fahrzeug“ als Fahrzeug auf Rädern, vielleicht sogar entlang einer Schiene.
-
-### Lenkung
+### Steering unit
 Mit Hilfe einer Lenkung wird eine Richtungsänderung bewirkt.
 
-### Laderaum
-Der Laderaum legt nur fest, welche Ladegutart und wieviel davon geladen werden kann. Man unterscheidet grundsätzlich in Stückgut, Schüttgut und Flüssigkeiten. Ein spezielles Stückgut ist dabei ein Container, der selbst wieder ein Laderaum sein kann.
+### Storage area
+The storage area defines the kind of freight and how much of it may be loaded. Basically there are three kinds of freight: unit load, bulk load and fluid load. A specially unit load is a container, which is it self a storage area.
 
-## Bewegungsraum
-Die Bewegungsfreiheit von Fahrzeugen kann durch Fahrwege eingeschränkt werden. Dann
-Fahrwege sind die „Spuren“, denen Fahrzeuge bzw. Fahrzeugverbände folgen.
-
+## Free moving space
+The Free moving space of vehicles may be restricted to lanes, which are the traces followed by the vehicles and vehicle groups.
