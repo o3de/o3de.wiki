@@ -228,9 +228,9 @@ A *prefab template* is an in-memory representation of the prefab. It represents 
 
 Each template has a unique identifier `TemplateId`, which is an unsigned integer assigned by `PrefabSystemComponent`. The mapping of a template id to a a template object is maintained in the system component. A prefab template has a one-to-one relationship with the prefab file.
 
-Example: If there is one prefab file called `Bike.prefab`, there will be only one template associated with it. A template will only be created if a prefab is loaded into the editor.
+For example, if there is one prefab file called `Bike.prefab`, there will be only one template associated with it. A template will only be created if a prefab is loaded into the editor.
 
-![Template-File Relationship](https://user-images.githubusercontent.com/11157226/211912839-aeae793b-b1a9-46e0-a737-468353b7b234.png)
+![Template-file relationship](https://user-images.githubusercontent.com/11157226/212158400-d6d6e558-1e97-4030-8c2c-77dde5df4f8c.png)
 
 | Code | Description |
 | :-   | :-          |
@@ -270,7 +270,7 @@ One of the key members of a link object is the link DOM, which contains a file p
 > **Note**
 > In the latest development branch, a link maintains a `PrefabOverridePrefixTree` rather than a link DOM. The link DOM will be generated from the tree on the fly. This supports the new **Prefab Override** feature.
 
-![Link Creation](https://user-images.githubusercontent.com/11157226/211913093-b666207c-b7e8-4bf0-bf10-4ae92cc1c921.png)
+![Link creation](https://user-images.githubusercontent.com/11157226/212159052-a040d7c8-98ae-4b7f-8138-5cf741c01825.png)
 
 | Code | Description |
 | :-   | :-          |
@@ -330,7 +330,7 @@ After a nested instance is unfolded, a link object will be created to represent 
 
 When saving the template to disk, we condense the instance DOM back to the state where it only shows the **Source** and **Patches** fields as they are in the nested template.
 
-![Conversion between Prefab File and Template](https://user-images.githubusercontent.com/11157226/211913181-f967a911-9b16-4e2e-96da-1a4f1f4e4444.png)
+![Conversion between prefab file and template](https://user-images.githubusercontent.com/11157226/212157928-9e3071a9-6fba-4892-a9f6-10d219e6388e.png)
 
 
 ### Sanitize prefab templates
@@ -384,7 +384,8 @@ The process of loading and saving a level follows what we have described above a
 
 One of the key mechanisms prefabs support is propagation. It means modifying one prefab instance and easily replicating the same changes to all the other prefab instances. For example, modifying the color of one wheel instance and replicating the change to all the wheels in the level. There can be different types of changes we may want to propagate such as modifying entities, removing components, adding nested prefabs, etc. But no matter what the type is, the flow of a propagation event looks like something below:
 
-![High-Level Propagation Workflow](https://user-images.githubusercontent.com/11157226/211913369-fd7554e0-5737-4368-8b70-7d39feff870a.png)
+![High-level propagation workflow](https://user-images.githubusercontent.com/11157226/212159755-cdc2cf5d-aa00-4a2f-b924-b93f981d5512.png)
+
 
 Propagation is an important mechanism that keeps templates, instances and links in sync after changes are applied. We start by making changes to an instance, then bringing the changes to the template it belongs to, and finally propagating the changes to all instances registered by the template. The flow of changes can be divided into three parts:
 1. Patch generation
@@ -481,7 +482,7 @@ Level
 
 For example, if we have a level like above and we update the DOM of the Wheel prefab instance's template. This is what the template-template propagation process would look like:
 
-![Template-template propagation](https://user-images.githubusercontent.com/11157226/211913987-dc520c7f-9762-4d64-a5ab-6b6bc074dd9f.png)
+![Template-template propagation](https://user-images.githubusercontent.com/11157226/212160152-c5ad60c6-f99f-43dc-8b9a-a6274e0711aa.png)
 
 | Code | Description |
 | :-   | :-          |
@@ -496,7 +497,7 @@ As seen above, when a template gets updated, it will trigger the updates for dep
 
 Based on the same example above of the level having two Bike prefabs, this is what the template-instance propagation would look like:
 
-![Template-instance propagation](https://user-images.githubusercontent.com/11157226/211914043-53796a94-c155-4d20-a533-4aa9eb922f3f.png)
+![Template-instance propagation](https://user-images.githubusercontent.com/11157226/212161093-ca33b661-dc83-4fb9-a735-dc6d50bebcfe.png)
 
 The instance DOM used for deserialization corresponds to the instance as seen from the topmost template (level) in the hierarchy since it accounts for all possible overrides that may be applied to the instance. When the prefab being edited is not the level but some nested prefab within the level, then that prefab will become the topmost template and the DOM used will be the DOM as seen from that template.
 
@@ -513,7 +514,7 @@ The JSON deserializer is additive and does not provide an out-of-the-box solutio
 
 | Code | Description |
 | :-   | :-          |
-| [InstanceUpdateExecutor](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceUpdateExecutor.h) | Class that manages template-to-instance propagation. At the end of `PrefabComponentSystem::PropagateTemplateChanges()` method, it delegates the template-instance propagation job to `InstanceUpdateExecutor`. |
+| [InstanceUpdateExecutor](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceUpdateExecutor.h) | Class that manages template-instance propagation. At the end of `PrefabComponentSystem::PropagateTemplateChanges()` method, it delegates the template-instance propagation job to `InstanceUpdateExecutor`. |
 | [InstanceSerializer](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabPublicInterface.h) | Class that defines how to deserialize DOMs into instance objects. Deserialization happens in the `PrefabDomUtils::LoadInstanceFromPrefabDom()` method and the JSON serializer for prefabs is defined by `InstanceSerializer`. |
 
 
