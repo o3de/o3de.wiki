@@ -479,7 +479,7 @@ Level
   | Wheel2    (Wheel.prefab)
 ```
 
-For example, if we have a level like above and we update the DOM of the Wheel prefab instance's template. This is what the template-template propagation process would look like.
+For example, if we have a level like above and we update the DOM of the Wheel prefab instance's template. This is what the template-template propagation process would look like:
 
 ![Template-template propagation](https://user-images.githubusercontent.com/11157226/211913987-dc520c7f-9762-4d64-a5ab-6b6bc074dd9f.png)
 
@@ -494,7 +494,7 @@ For example, if we have a level like above and we update the DOM of the Wheel pr
 
 As seen above, when a template gets updated, it will trigger the updates for dependent templates. After that processs ends, we still need to update the actual prefab instances in the scene. This is where template-instance propagation comes into the picture. All the prefab instances that are created from a prefab template will be put into a queue. Upon next system tick, all instances in the queue will be updated by selectively deserializing template DOMs to the prefab instance objects with patches applied.
 
-Based on the same example above of the level having two Bike prefabs, this is what the template-instance propagation would look like.
+Based on the same example above of the level having two Bike prefabs, this is what the template-instance propagation would look like:
 
 ![Template-instance propagation](https://user-images.githubusercontent.com/11157226/211914043-53796a94-c155-4d20-a533-4aa9eb922f3f.png)
 
@@ -523,13 +523,14 @@ The JSON deserializer is additive and does not provide an out-of-the-box solutio
 ## Prefab editor workflow
 <!-- <a name="prefab-editor-workflow"> -->
 
-The above sections cover core API features of prefabs and give an idea of how the prefab system works. This section will cover how prefabs are integrated into the O3DE editor and how to create, modify and delete prefabs in the editor.
+The above sections cover core API features of prefabs and give an idea of how the prefab system works. This section will cover how prefabs are integrated into the O3DE editor and how internally to create, modify and delete entities and prefabs.
 
 In general, all of these below workflows follow this pattern:
 
 ![Prefab editor workflow](https://user-images.githubusercontent.com/11157226/211914137-b3911fd1-533b-46ad-84e1-e857e0430784.png)
 
-**Note:** The only exceptions to this are the duplicate workflows where instead of updating the prefab instances first, we take a DOM authoritative approach where we let propagation create the duplicate objects.
+> **Note**
+> The only exceptions to this are the duplicate workflows where instead of updating the prefab instances first, we take a DOM authoritative approach where we let propagation create the duplicate objects.
 
 | Code | Description |
 | :-   | :-          |
@@ -543,7 +544,7 @@ In general, all of these below workflows follow this pattern:
 
 You can create a new entity owned by a prefab. The prefab is called the owning prefab instance. The new entity is by default created under the container entity of the prefab being edited, otherwise the new entity is created under the entity selected.
 
-The following diagram demonstrates how a new Engine is added to a Car prefab instance.
+The following diagram demonstrates how a new Engine entity is added to a Car prefab instance:
 
 ![Editor workflow - Create entity](https://user-images.githubusercontent.com/11157226/211914292-f7b3a942-3312-4e1d-a0e0-5e2302a8f572.png)
 
@@ -551,7 +552,7 @@ The following diagram demonstrates how a new Engine is added to a Car prefab ins
 ### Create prefab
 <!-- <a name="create-prefab"> -->
 
-You can select a number of entities and prefabs that share a common owning prefab and share a common root parent and convert them to a prefab. In order to do so, the selected entities and prefabs should be removed from the owning template and moved into the newly created template.
+You can select a number of entities and prefabs that share a common owning prefab and share a common root parent and put them under a new prefab. In order to do so, the selected entities and prefabs should be removed from the owning template and then moved into the newly created template.
 
 ```
 RaceTrack    (RaceTrack.prefab)
@@ -560,15 +561,13 @@ RaceTrack    (RaceTrack.prefab)
 | Road
 ```
 
-In the above scenario, if you want to select the wheel prefab and engine entity and make a prefab out of them, this is what the workflow would look like:
+In the above example, if you want to select the Wheel prefab and Engine entity and make a prefab out of them, this is what the workflow would look like:
 
 ![Editor workflow - Create prefab](https://user-images.githubusercontent.com/11157226/211914255-09b515d9-a537-413e-84b9-5a480ca1aead.png)
 
-A couple of things to note here:
+When a template is removed from another template, we need to remove the link between the two templates too. It means deleting the `Link` object held in `PrefabSystemComponent`. The link between Wheel prefab and RaceTrack is deleted in the process of the above example.
 
-1. When a prefab is removed from another prefab, we need to remove the link between the two templates too. It means deleting the Link object held in PrefabSystemComponent. In the above example, the link between 'Wheel.prefab' and `RaceTrack.prefab` is deleted in the process.
-1. Similarly, a new link must be created between the newly created prefab and the owning prefab it is put under. In the above example, a new link is created between `Car.prefab` and `RaceTrack.prefab`.
-1. After propagation, all other instances of RaceTrack prefab will get these changes too. If there are 10 race tracks, in all of them, a new car instance will appear.
+Similarly, a new `Link` object must be created between the newly created prefab and the owning prefab it is put under. In the above example, a new link is created between Car prefab and RaceTrack prefab. After propagation, all other instances of RaceTrack prefab will get these changes too. If there are ten RaceTrack instances, inside all of them, a new Car instance will appear.
 
 
 ### Instantiate prefab
@@ -578,7 +577,7 @@ You can create a new prefab instance from a prefab template on disk. The templat
 
 Unlike **Create entity**, this workflow includes extra work on creating a link between the template being instantiated from and the owning prefab it is put under.
 
-The following diagram demonstrates how a Wheel prefab is instantiated and added to a Car prefab as a nested instance.
+The following diagram demonstrates how a Wheel prefab is instantiated and added to a Car prefab as a nested instance:
 
 ![Editor workflow - Instantiate prefab](https://user-images.githubusercontent.com/11157226/211914361-62045fcf-36da-457b-9468-e4d87951356e.png)
 
@@ -586,12 +585,10 @@ The following diagram demonstrates how a Wheel prefab is instantiated and added 
 ### Delete entities and nested prefabs
 <!-- <a name="delete-entities-and-nested-prefabs"> -->
 
-You can select a number of entities and prefabs and remove them from the owning template. Note that the selected items need to share a common owning prefab, otherwise the operation would not succeed.
-
-As of an entity being deleted, the workflow will also delete all the entity's descendant entities and prefab instances.
+You can select a number of entities and prefabs and remove them from the owning template. The selected items need to share a common owning prefab, otherwise the operation would not succeed. When an entity is deleted, the workflow will also delete all the entity's descendant entities and prefab instances.
 
 ```
-Car.prefab
+Car        (Car.prefab)
 | Wheel    (Wheel.prefab)
 | Engine                   <-- select this
   | Piston
@@ -600,11 +597,11 @@ Car.prefab
   | Seat   (Seat.prefab)   <-- select this
 ```
 
-In the below example, if you select Engine entity and Seat prefab instance, two lists will be generated for deletion:
+In the above example, if you select Engine entity and Seat prefab, two lists will be generated for deletion:
 1. **Entity List:** Engine, Piston, Distributor
-1. **Nested Prefab Instance List:** Seat prefab instance
+1. **Nested Prefab List:** Seat
 
-The following diagram demonstrates how the workflow looks like.
+The following diagram demonstrates what the workflow looks like:
 
 ![Editor workflow - Delete entities and nested prefabs](https://user-images.githubusercontent.com/11157226/211914406-2018e325-467b-4d2e-b98c-b6e3bfb4a92f.png)
 
@@ -614,24 +611,23 @@ The following diagram demonstrates how the workflow looks like.
 
 You can select a prefab instance and detach it in Entity Outliner. By detaching, it means:
 
-1. Converting the container entity of the selected prefab into a regular entity. This entity has the same parent as the container entity did have.
+1. Converting the container entity of the selected prefab into a regular entity. This entity has the same parent as the container entity has.
 1. Putting all entities and nested prefab instances (owned by the selected prefab) under the entity.
-It is an opposite operation of 'Create Prefab'.
+It is an opposite operation of **Create prefab**.
 
 > **Note**
-> You can detach only one prefab at a time. If multiple prefabs are selected, the 'Detach Prefab' option won't appear in the context menu.
+> You can detach only one prefab at a time. If multiple prefabs are selected, the **Detach Prefab...** option would not appear in the context menu.
 
 ```
 Car       (Car.prefab)
-| Wheel.prefab            <-- select this
- 
+| Wheel   (Wheel.prefab)    <-- select this
 Wheel     (Wheel.prefab)
 | Tire    (Tire.prefab)
 | Rim
 | Hub
 ```
 
-In the above example, if you select the Wheel prefab under the Car prefab and detach it, all descendants of Wheel prefab will be put under a new Wheel entity under Car prefab instance. The following workflow demonstrates how this looks like.
+In the above example, if you select the Wheel prefab under the Car prefab and detach it, all descendants of Wheel prefab will be put under a new Wheel entity under Car prefab instance. The following diagram demonstrates what the workflow looks like:
 
 ![Editor workflow - Detach prefab](https://user-images.githubusercontent.com/11157226/211914501-75bdc5d8-e881-4f19-ba01-7a0f2b5cfc9f.png)
 
@@ -639,26 +635,26 @@ In the above example, if you select the Wheel prefab under the Car prefab and de
 ### Duplicate entities and prefabs
 <!-- <a name="duplicate-entities-and-prefabs"> -->
 
-You can select a number of entities and prefabs and duplicate them in Entity Outliner. All selected should be owned by the same prefab instance, otherwise the operation would fail.
+You can select a number of entities and prefabs and duplicate them in Entity Outliner. All selected should be owned by the same prefab instance, otherwise the operation would not succeed.
 
 > **Note**
 > Duplication of an entity will duplicate all its descendants.
 
 ```
 Garage_Small
-| Brooms                    <-- select this
+| Brooms                     <-- select this
   | Broom_1
   | Broom_2
 Garage_Large
-| Car        (Car.prefab)   <-- select this
+| Car         (Car.prefab)   <-- select this
 ```
 
-In the above example, if you select the Brooms entity and the Car prefab and duplicate them, the duplication will lead to the entity and prefab instance creation:
+In the above example, if you select the Brooms entity and the Car prefab and duplicate them, the duplication will lead to entity and prefab instance creation:
 
 1. A new entity Brooms (with Broom_1 and Broom_2) will be created. Brooms' parent is Garage_Small.
-1. A new nested prefab instance Car.prefab will be created. The prefab's parent is Garage_Large.
+1. A new nested prefab instance Car will be created. The prefab's parent is Garage_Large.
 
-The following diagram demonstrates how the workflow looks like.
+The following diagram demonstrates what the workflow looks like.
 
 ![Editor workflow - Duplicate entities and prefabs](https://user-images.githubusercontent.com/11157226/211914525-07065603-a642-479a-a46a-bde48fdc1abe.png)
 
