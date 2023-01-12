@@ -1,7 +1,8 @@
 # **DISCLAIMER: THIS IS A WORK IN PROGRESS (DRAFT) AND NOT COMPLETE**
-There will be a calendar added in the next update which includes the planned changes below and the dates being planned for updates (unless other higher priority work collides with this).
 # Multitest Framework: Roadmap 2023
-**IMPORTANT:** I recommend checking out the wiki page for how the Multitest Framework collects and runs tests in order to understand this roadmap better: https://github.com/o3de/o3de/wiki/Multitest-Framework:-Running-one-or-multiple-tests-in-one-or-multiple-executable(s).
+## Important Links
+* Wiki for using the Multitest Framework: https://github.com/o3de/o3de/wiki/Multitest-Framework:-Running-one-or-multiple-tests-in-one-or-multiple-executable(s).
+* Github project page for Multitest Framework Roadmap 2023: 
 
 ## Introduction
 Welcome to the Roadmap page for the Multitest Framework tool. The primary focus of Q1 for the roadmap is going to be bug resolution and stability improvements for the existing Multitest Framework as we believe solidifying this first is more important than adding a new feature right away for Q1. We can explore changing this in Q2 or Q3 depending on how the fixes go.
@@ -43,5 +44,13 @@ Welcome to the Roadmap page for the Multitest Framework tool. The primary focus 
 * **Related GHIs**: N/A
 * **Description**: This answers the problem with crashes failing all of the tests that come after the test that causes the crash. Ideally when a crash occurs we have a way to continue running the test, or somehow move the tests into the next batch of tests that are going to run. This will require a bit of exploration to see how possible it is to do, but would be a great addition to help with identifying crashes.
 
-## Q3: Work in progress
-## Q4: Work in progress
+### **Code Cleanup reminder for Multitest Framework (typos, etc. - not a full re-factor).** (No issue link currently)
+* **Related GHIs**: N/A
+* **Description**: There are various typos and random errors in the various Multitest Framework files that should be cleaned up to prevent confusion. One example is a reference to `BaseTestSuite` which no longer exists, but there are other typo errors too.
+
+### **Gather feedback from sig-testing team for feature requests or improvements.** (No issue link currently)
+* **Related GHIs**: N/A
+* **Description**: This will be good to get a gauge on how users feel about the Multitest Framework and find some new feature proposals to add to it or important changes to make for bug fixes.
+
+## Q3: This will be updated sometime in Q2.
+## Q4: This also will be updated sometime in Q2.
