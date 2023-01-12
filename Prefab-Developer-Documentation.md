@@ -2,47 +2,52 @@
 
 - [Glossary](#glossary)
 - [Overview](#overview)
-- [Loading and Saving Prefab](#loading-and-saving)
-    - [Creating Template DOM from JSON String](#creating-template-dom-from-json-string)
-    - [Unfolding of Nested Instances](#unfolding-of-nested-instances)
-    - [Sanitization of Prefab Templates](#sanitization-of-prefab-templates)
-- [Level as Prefab](#level-as-prefab)
+    - [Prefab file format](#prefab-file-format)
+    - [Prefab template](#prefab-template)
+    - [Prefab instance](#prefab-instance)
+    - [Prefab link](#prefab-link)
+- [Loading and saving prefab](#loading-and-saving)
+    - [Creating template DOM from JSON string](#creating-template-dom-from-json-string)
+    - [Unfolding of nested instances](#unfolding-of-nested-instances)
+    - [Sanitization of prefab templates](#sanitization-of-prefab-templates)
+- [Level as prefab](#level-as-prefab)
 - [Propagation](#propagation)
-    - [Patch Generation](#patch-generation)
-    - [Template-Template Propagation](#template-template-propagation)
-    - [Template-Instance Propagation](#template-instance-propagation)
-- [Prefab Editor Workflow](#prefab-editor-workflow)
-    - [Create Entity](#create-entity)
-    - [Create Prefab](#create-prefab)
-    - [Instantiate Prefab](#instantiate-prefab)
-    - [Delete Entities and Nested Prefabs](#delete-entities-and-nested-prefabs)
-    - [Detach Prefab](#detach-prefab)
-    - [Duplicate Entities and Prefabs](#duplicate-entities-and-prefabs)
+    - [Patch generation](#patch-generation)
+    - [Template-template propagation](#template-template-propagation)
+    - [Template-instance propagation](#template-instance-propagation)
+- [Prefab editor workflow](#prefab-editor-workflow)
+    - [Create entity](#create-entity)
+    - [Create prefab](#create-prefab)
+    - [Instantiate prefab](#instantiate-prefab)
+    - [Delete entities and nested prefabs](#delete-entities-and-nested-prefabs)
+    - [Detach prefab](#detach-prefab)
+    - [Duplicate entities and prefabs](#duplicate-entities-and-prefabs)
 
 ## Glossary
 <!-- <a name="glossary"> -->
 
 | Name            | Description |
-| :-------------- | :---------- |
+| :-              | :-          |
 | Entity          | A collection of components that define the properties and behavior of the entity. |
 | Component       | A grouping of properties that helps define the behavior of the entity. |
-| Prefab Template | An in-memory representation of the prefab. It represents the current state of prefab loaded in-memory. This includes the file loaded from disk and any changes the user applied on top of it. |
+| Prefab Template | An in-memory representation of the prefab. It represents the current state of prefab loaded in memory. This includes the file loaded from disk and any changes the user applied on top of it. |
 | Prefab Instance | The actual prefab game object that is instantiated by using the prefab template. A single prefab template can be used to instantiate any number of prefab instances. |
 | Link            | An object used to express the connection between a source template and a target template. It contains a list of patches. |
-| Patch           | Represents a JSON patch that get applied on top of the nested prefab instance to distinguish it from other nested instances that are instantiated from the same template (i.e. the source template). |
-| DOM             | Stands for Document Object Model. It's a language agnostic logical model that represents any object data in a tree-like hierarchical structure where each node in the tree holds some relevant information about the data. In prefab system, DOM values are represented by [RapidJSON](https://rapidjson.org/) objects. Prefab DOM types are defined in [PrefabDomTypes.h](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabDomTypes.h). |
+| Patch           | Represents a JSON patch that is applied on top of the nested prefab instance to distinguish it from other nested instances that are instantiated from the same template (the source template). |
+| DOM             | Stands for Document Object Model. It is a language agnostic logical model that represents any object data in a tree-like hierarchical structure where each node in the tree holds some relevant information about the data. In prefab system, DOM values are represented by [RapidJSON](https://rapidjson.org/) objects. Prefab DOM types are defined in [`PrefabDomTypes`](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabDomTypes.h). |
+
 
 ## Overview
 <!-- <a name="overview"> -->
 
-To get an understanding of what prefabs are, we first need to understand what entities are. Entities are the foundational game objects that encapsulate logic required to build game worlds. An entity is made up of components that define its properties. More information about entities and components can be found [Guide to Component Development](https://www.o3de.org/docs/user-guide/programming/components/). 
+To get an understanding of what prefabs are, we first need to understand what entities are. Entities are the foundational game objects that encapsulate logic required to build game worlds. An entity is made up of components that define its properties. More information about entities and components can be found in [Guide to Component Development](https://www.o3de.org/docs/user-guide/programming/components/). 
 
 Prefabs serve the purpose of easily building and modifying large and complex worlds for games. Creating large worlds often requires duplicating a lot of entities in the world. While this can be done by simply creating a bunch of entities and duplicating them in the editor, modifying them becomes a pain point since you would have to go into each of those entities and make the same changes. You would also have to come up with custom tracking mechanisms to identify which entities to modify in which areas of the world. In addition, you may also want some entities to retain their old properties and not to change along with other entities. All of these problems are resolved by prefabs.
 
 Simply put, a prefab is a collection of entities and nested prefabs. The further sections will explain how this collection of entities and nested prefabs are used to solve the above problems and many more.
 
 
-### Prefab File Format
+### Prefab file format
 <!-- <a name="prefab-file-format"> -->
 
 Prefab files use a JSON format. A prefab file will have the following fields within it:
@@ -203,7 +208,7 @@ Here is an example of a prefab that contains a single entity and a single nested
 
 To see what prefab entities look like in the outliner, see [Entity and Prefab Basics](https://www.o3de.org/docs/learning-guide/tutorials/entities-and-prefabs/entity-and-prefab-basics/).
 
-### Prefab Template
+### Prefab template
 <!-- <a name="prefab-template"> -->
 
 A prefab Template class is an in-memory representation of the prefab. It represents the current state of prefab loaded in memory. This includes the file DOM loaded from disk and additional metadata as needed. Once loaded, a user can keep making more changes to the template DOM without needing to save the template to file for each edit. The template object also stores a container of link objects which represent the connection between this template and other templates. Links will be discussed in detail in the following sections.
@@ -218,7 +223,7 @@ For example, if there is one prefab file called Bike.prefab, there will be only 
 - [Template](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Template/Template.h) - Class that represents the template objects created while loading prefabs.
 - [PrefabSystemComponent](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabSystemComponent.h) - Singleton system component that manages prefab objects like templates, links and instances.
 
-### Prefab Instance
+### Prefab instance
 <!-- <a name="prefab-instance"> -->
 
 A prefab Instance class defines the prefab objects that represent the DOM stored in the prefab templates. Just like the template DOM, the prefab instance has member variables for the container entity, entities and nested instances. There is a one-to-many relationship between a prefab template and prefab instances.
@@ -233,7 +238,7 @@ For example, if there is a car prefab on file, there will be one car template de
 - [InstanceSerializer](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceSerializer.cpp) - Class that helps load a DOM into a prefab instance and store a prefab instance into a DOM.
 
 
-### Prefab Link
+### Prefab link
 <!-- <a name="prefab-link"> -->
 
 A prefab Link defines how two templates are connected. A link exists between two templates, identified by a LinkId (a unique integer like TemplateId) and defined by a source TemplateId and a target TemplateId. The target template is the one which has a nested instance in it that points to a source template.
@@ -247,16 +252,16 @@ One of the key members of a link object is the link DOM, which contains a file p
 ***Show me the code:***
 - [Link](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Link/Link.h) - Class that represents the link objects connecting two prefab templates.
 
-## Loading and Saving Prefab
+## Loading and saving prefab
 <!-- <a name="loading-and-saving"> -->
 
 When a prefab file is loaded, we create a prefab template associated with it. Similarly, when a prefab needs to be stored into a file, we take the corresponding template and store (i.e. saving) it into the file. This process is achieved by implementation in PrefabLoader and it follows three key steps of manipulating template DOMs:
 
-1. Creating Template DOM from JSON String
-1. Unfolding of Nested Instances
-1. Sanitization of Prefab Templates
+1. Creating template DOM from JSON string
+1. Unfolding of nested instances
+1. Sanitization of prefab templates
 
-### Creating Template DOM from JSON String
+### Creating template DOM from JSON string
 <!-- <a name="creating-template-dom-from-json-string"> -->
 
 Given a file path, PrefabLoader is able to read raw JSON string from a prefab file. In order to easily and efficiently manipulate data in the string, the loader converts the string to a PrefabDom (i.e. rapidjson::Document) object. To learn more about operations on RapidJSON objects, see the [RapidJSON documentation](https://rapidjson.org/).
@@ -284,7 +289,7 @@ Given a file path, PrefabLoader is able to read raw JSON string from a prefab fi
 After the conversion, the DOM is just a 1-1 representation of the JSON string and the actual content does not change. If there is any nested instance, the DOM is not ready and the loader will follow the next step to expand the content in each nested instance. 
 
 
-### Unfolding of Nested Instances
+### Unfolding of nested Ijinstances
 <!-- <a name="unfolding-of-nested-instances"> -->
 
 As seen in the example above, the file only stores the path to the nested prefab file and the patches. However, for a prefab template to be fully loaded, we need to unfold the nested instance DOM and replace the condensed version of the nested instance DOM with the fully expanded instance DOM generated from the source template. The unfolding is required because we need to work with the exact entities and components described in the nested template during editor operations. The PrefabLoader::LoadNestedInstances() method defines how to unfold all the nested instances. If the source template of a nested instance is not loaded yet, it will recursively loads the source template before unfolding. To avoid cyclical dependency issue, the loading method maintains a file path set to check if the template file is being processed.
@@ -295,7 +300,7 @@ When saving the template to disk later, we condense the instance DOM back to the
 
 ![Conversion between Prefab File and Template](https://user-images.githubusercontent.com/11157226/211913181-f967a911-9b16-4e2e-96da-1a4f1f4e4444.png)
 
-### Sanitization of Prefab Templates
+### Sanitization of prefab templates
 <!-- <a name="sanitization-of-prefab-templates"> -->
 
 The default behavior of the JSON serializer will exclude default values of types from being serialized to JSON. For example, if you have a component with a property whose default value is zero, unless the value is non-zero, the property will be stripped out when the component is serialized to produce JSON. The idea behind this is to keep the serialized JSON string in files compact. Unfortunately, this makes loading JSON string from files a bit tricky. If a value is not present in a file, then it cannot be read at all.
@@ -307,7 +312,7 @@ To prevent this from happening, users can define custom serializers to indicate 
 ***Show me the code:***
 - [PrefabLoader](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabLoader.h) - Class that does the heavy lifting for loading prefab files to templates and saving templates to prefab files.
 
-## Level as Prefab
+## Level as prefab
 <!-- <a name="level-as-prefab"> -->
 
 All entities and prefabs are placed under a level. A level is just another prefab. Like other prefabs, the level prefab must have one container entity and can include entities and instances if any.
@@ -343,7 +348,7 @@ Propagation is an important mechanism that keeps templates, instances and links 
 1. Template-Template Propagation
 1. Template-Instance Propagation
 
-### Patch Generation
+### Patch generation
 <!-- <a name="patch-generation"> -->
 
 After we make changes to an instance, e.g. updating its owning entity’s position, we want to bring these changes to its corresponding template. InstanceToTemplatePropagator provides a couple of helper functions that generate DOMs from an instance object before and after the changes are applied, create JSON patches between the generated DOMs, as well as apply the patches to the template DOM.
@@ -356,7 +361,7 @@ Level
 
 **Example:** We have a car prefab instance that contains an engine entity. We update the position of the engine. Two instance DOMs are generated before and after the changes are applied to the car instance object. A JSON patch is generated that represents the difference between the two DOMs, i.e. the changing position of the engine. The patch will then be applied to the car template DOM so the template will reflect the latest state. Once the template is updated, it should be ready for template-template propagation, which is covered in the next section.
 
-#### Multiple Ways to Generate Patches
+#### Multiple ways to generate patches
 
 Note that the objective here is to generate a patch and there are multiple ways to do that. Over the time, we have done multiple optimizations to the patch generation process to make it faster for some operations. A patch can be generated in any of the below ways:
 
@@ -402,7 +407,7 @@ If we know what operation the user wants to do like adding or removing an entity
 Based on the operation, create a patch that has 'op', 'path' and 'value' fields to match JsonPatch standards
 This works for simple operations like adding or removing an entity but may not work for more complex use cases like modifying a particular component. With DPE patches, this can change in the future though.
 
-#### Best Effort Patching
+#### Best effort patching
 
 We use the Json serializer's default patch application mechanism to apply patches on a DOM. If an error occurs while applying an array of patches, the patch application will immediately halt. But for prefabs, there could be stale patches or the system might have generated an incorrect patch due to a bug. In these cases, to prevent data loss, we implement best effort patching wherein we apply one patch at a time and skip the patches that result in an error. At the end of the patch application function, we send a warning indicating what patches couldn't be applied.
 
@@ -410,7 +415,7 @@ We use the Json serializer's default patch application mechanism to apply patche
 
 - [InstanceToTemplatePropagator](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceToTemplatePropagator.h) - Class that defines helper functions that generate DOM values from instances and entities.
 
-### Template-Template Propagation
+### Template-template propagation
 <!-- <a name="template-template-propagation"> -->
 
 In template-template propagation, we update all dependent templates with the latest DOM values. Target template DOM includes instance DOMs that are generated from source template DOMs. Source template DOMs have to be up to date in the first place in order to allow target template DOM to pick up the latest changes.
@@ -433,7 +438,7 @@ Level.prefab
 - [PrefabSystemComponent](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabSystemComponent.h) - The PrefabSystemComponent::PropagateTemplateChanges() method does the work of re-generating all nested instance DOMs by updating the links with latest DOM values
 
 
-### Template-Instance Propagation
+### Template-instance propagation
 <!-- <a name="template-instance-propagation"> -->
 
 As seen above, when a template gets updated, it will trigger the updates for dependent templates. After that finishes, we still need to update the actual prefab instances in the scene. This is where template to instance propagation comes into the picture. All the prefab instances that are created from a prefab template will be put into a queue. Upon next system tick, all instances in the queue will be updated by selectively deserializing template DOMs to the prefab instance objects.
@@ -444,7 +449,7 @@ As seen above, when a template gets updated, it will trigger the updates for dep
 
 The DOM used for deserialization corresponds to the instance as seen from the topmost(level) template in the hierarchy since it accounts for all possible overrides that may be applied to the instance. When the prefab being edited is not the level but some nested prefab(say 'prefabX') within the level, then 'prefabX' will become the topmost template and the DOM used will be the DOM as seen from the template of 'prefabX'.
 
-#### Selective Deserialization
+#### Selective deserialization
 
 The JSON de-serializer is additive and doesn't provide an out-of-the box solution to selectively de-serialize only the modified values. So the contents of a prefab instance used to be cleared out and de-serialized from scratch. However, this didn't scale as prefabs grew in size or the number of prefab instances grew in size. Moreover, several other systems listen and respond to changes to entities and recreating them from scratch added more computational cost coming from those systems too. To solve these issues, selective deserialization was introduced which covers the following features:
 
@@ -461,7 +466,7 @@ At the end of PrefabComponentSystem::PropagateTemplateChanges() method, it deleg
 - [InstanceUpdateExecutor](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceUpdateExecutor.h) - Class that manages template-to-instance propagation.
 - [InstanceSerializer](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabPublicInterface.h) - Class that defines how to deserializes DOMs into instance objects.
 
-## Prefab Editor Workflow
+## Prefab editor workflow
 <!-- <a name="prefab-editor-workflow"> -->
 
 The above sections cover core API features of prefabs and give an idea of how the prefab system works. This section will cover how prefabs are integrated into the O3DE editor and how to create, modify and delete prefabs in the editor.
@@ -480,7 +485,7 @@ PrefabPublicHandler is the class that implements the editor workflows. Internall
 - [PrefabPublicInterface](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabPublicInterface.h) - Interface that the public handler implements.
 
 
-### Create Entity
+### Create entity
 <!-- <a name="create-entity"> -->
 
 A user can create a new entity owned by a prefab. The prefab is called the owning prefab instance. The new entity is by default created under the container entity of the prefab being edited, otherwise the new entity is created under the entity selected by user.
@@ -490,7 +495,7 @@ The following diagram demonstrates how a new Engine is added to a Car prefab ins
 ![Editor Workflow - Create Entity](https://user-images.githubusercontent.com/11157226/211914292-f7b3a942-3312-4e1d-a0e0-5e2302a8f572.png)
 
 
-### Create Prefab
+### Create prefab
 <!-- <a name="create-prefab"> -->
 
 A user can select a number of entities and prefabs that share a common owning prefab and share a common root parent and convert them to a prefab. In order to do so, the selected entities and prefabs should be removed from the owning template and moved into the newly created template.
@@ -513,7 +518,7 @@ A couple of things to note here:
 1. After propagation, all other instances of RaceTrack prefab will get these changes too. If there are 10 race tracks, in all of them, a new car instance will appear.
 
 
-### Instantiate Prefab
+### Instantiate prefab
 <!-- <a name="instantiate-prefab"> -->
 
 A user can create a new prefab instance (i.e. instantiate) from a prefab template on disk. The template can be loaded or not loaded before instantiation; if not loaded, Prefab Loader will load the template first. The new prefab instance is by default created under the container entity of the prefab being edited, otherwise the new instance is created under the entity selected by user.
@@ -525,7 +530,7 @@ The following diagram demonstrates how a Wheel prefab is instantiated and added 
 ![Editor Workflow - Instantiate Prefab](https://user-images.githubusercontent.com/11157226/211914361-62045fcf-36da-457b-9468-e4d87951356e.png)
 
 
-### Delete Entities and Nested Prefabs
+### Delete entities and nested prefabs
 <!-- <a name="delete-entities-and-nested-prefabs"> -->
 
 A user can select a number of entities and prefabs and remove them from the owning template. Note that the selected items need to share a common owning prefab, otherwise the operation would not succeed.
@@ -551,7 +556,7 @@ The following diagram demonstrates how the workflow looks like.
 ![Editor Workflow - Delete Entities and Nested Prefabs](https://user-images.githubusercontent.com/11157226/211914406-2018e325-467b-4d2e-b98c-b6e3bfb4a92f.png)
 
 
-### Detach Prefab
+### Detach prefab
 <!-- <a name="detach-prefab"> -->
 
 A user can select a prefab instance and detach it in Entity Outliner. By detaching, it means:
@@ -577,7 +582,7 @@ In the above example, if the user selects the Wheel prefab under the Car prefab 
 ![Detach Prefab](https://user-images.githubusercontent.com/11157226/211914501-75bdc5d8-e881-4f19-ba01-7a0f2b5cfc9f.png)
 
 
-### Duplicate Entities and Prefabs
+### Duplicate entities and prefabs
 <!-- <a name="duplicate-entities-and-prefabs"> -->
 
 A user can select a number of entities and prefabs and duplicate them in Entity Outliner. All selected should be owned by the same prefab instance, otherwise the operation would fail.
