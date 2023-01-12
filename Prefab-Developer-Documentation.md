@@ -1,27 +1,27 @@
 **Table of Contents:**
 
-- [Glossary](#glossary)
-- [Overview](#overview)
-    - [Prefab file format](#prefab-file-format)
-    - [Prefab template](#prefab-template)
-    - [Prefab instance](#prefab-instance)
-    - [Prefab link](#prefab-link)
-- [Loading and saving prefab](#loading-and-saving)
-    - [Creating template DOM from JSON string](#creating-template-dom-from-json-string)
-    - [Unfolding of nested instances](#unfolding-of-nested-instances)
-    - [Sanitization of prefab templates](#sanitization-of-prefab-templates)
-- [Level as prefab](#level-as-prefab)
-- [Propagation](#propagation)
-    - [Patch generation](#patch-generation)
-    - [Template-template propagation](#template-template-propagation)
-    - [Template-instance propagation](#template-instance-propagation)
-- [Prefab editor workflow](#prefab-editor-workflow)
-    - [Create entity](#create-entity)
-    - [Create prefab](#create-prefab)
-    - [Instantiate prefab](#instantiate-prefab)
-    - [Delete entities and nested prefabs](#delete-entities-and-nested-prefabs)
-    - [Detach prefab](#detach-prefab)
-    - [Duplicate entities and prefabs](#duplicate-entities-and-prefabs)
+* [Glossary](#glossary)
+* [Overview](#overview)
+    * [Prefab file format](#prefab-file-format)
+    * [Prefab template](#prefab-template)
+    * [Prefab instance](#prefab-instance)
+    * [Prefab link](#prefab-link)
+* [Loading and saving prefab](#loading-and-saving)
+    * [Creating template DOM from JSON string](#creating-template-dom-from-json-string)
+    * [Unfolding of nested instances](#unfolding-of-nested-instances)
+    * [Sanitization of prefab templates](#sanitization-of-prefab-templates)
+* [Level as prefab](#level-as-prefab)
+* [Propagation](#propagation)
+    * [Patch generation](#patch-generation)
+    * [Template-template propagation](#template-template-propagation)
+    * [Template-instance propagation](#template-instance-propagation)
+* [Prefab editor workflow](#prefab-editor-workflow)
+    * [Create entity](#create-entity)
+    * [Create prefab](#create-prefab)
+    * [Instantiate prefab](#instantiate-prefab)
+    * [Delete entities and nested prefabs](#delete-entities-and-nested-prefabs)
+    * [Detach prefab](#detach-prefab)
+    * [Duplicate entities and prefabs](#duplicate-entities-and-prefabs)
 
 ## Glossary
 <!-- <a name="glossary"> -->
@@ -30,11 +30,13 @@
 | :-              | :-          |
 | Entity          | A collection of components that define the properties and behavior of the entity. |
 | Component       | A grouping of properties that helps define the behavior of the entity. |
-| Prefab Template | An in-memory representation of the prefab. It represents the current state of prefab loaded in memory. This includes the file loaded from disk and any changes the user applied on top of it. |
+| Prefab Template | An in-memory representation of the prefab. It represents the current state of prefab loaded in memory. This includes the file loaded from disk and any changes you applied on top of it. |
 | Prefab Instance | The actual prefab game object that is instantiated by using the prefab template. A single prefab template can be used to instantiate any number of prefab instances. |
 | Link            | An object used to express the connection between a source template and a target template. It contains a list of patches. |
 | Patch           | Represents a JSON patch that is applied on top of the nested prefab instance to distinguish it from other nested instances that are instantiated from the same template (the source template). |
 | DOM             | Stands for Document Object Model. It is a language agnostic logical model that represents any object data in a tree-like hierarchical structure where each node in the tree holds some relevant information about the data. In prefab system, DOM values are represented by [RapidJSON](https://rapidjson.org/) objects. Prefab DOM types are defined in [`PrefabDomTypes`](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabDomTypes.h). |
+
+
 
 
 ## Overview
@@ -50,15 +52,26 @@ Simply put, a prefab is a collection of entities and nested prefabs. The further
 ### Prefab file format
 <!-- <a name="prefab-file-format"> -->
 
-Prefab files use a JSON format. A prefab file will have the following fields within it:
+Prefab files use JSON format. A prefab file has the following fields.
 
-- **Container Entity:** A wrapper entity, which is the parent of all other entities and nested prefabs contained within a prefab. This is also used to distinguish prefabs from regular entities in the [Entity Outliner](https://www.o3de.org/docs/user-guide/editor/entity-outliner/). A prefab must have a single container entity.
-- **Entities:** A container for entities owned by a prefab. A prefab may contain zero or more nested entities.
-- **Instances:** A container for nested prefabs owned by a prefab. A prefab may contain zero or more nested prefabs.
-  - **Source:** The relative path to the prefab file that this nested prefab needs to load from.
-  - **Patches:** A list of changes that get applied on top of the nested prefab.
+<dl>
+  <dt>Container Entity</dt>
+  <dd>A wrapper entity, which is the parent of all other entities and nested prefabs contained within a prefab. This is also used to distinguish prefabs from regular entities in the <a href="https://www.o3de.org/docs/user-guide/editor/entity-outliner/"><b>Entity Outliner</b></a>. A prefab must have a single container entity.</dd>
 
-Here is an example of a prefab that contains a single entity and a single nested prefab in it.
+  <dt>Entities</dt>
+  <dd>A container for entities owned by a prefab. A prefab may contain zero or more nested entities.</dd>
+
+  <dt>Instances</dt>
+  <dd>A container for nested prefabs owned by a prefab. A prefab may contain zero or more nested prefabs.</dd>
+
+  <dt>Source</dt>
+  <dd>The relative path to the prefab file that the nested prefab needs to load from.</dd>
+
+  <dt>Patches</dt>
+  <dd>A list of changes that get applied on top of the nested prefab.</dd>
+</dl>
+
+For example, this is a prefab that contains a single entity and a single nested prefab:
 
 <details>
 <summary>Car.prefab</summary>
@@ -206,51 +219,66 @@ Here is an example of a prefab that contains a single entity and a single nested
 ```
 </details>
 
-To see what prefab entities look like in the outliner, see [Entity and Prefab Basics](https://www.o3de.org/docs/learning-guide/tutorials/entities-and-prefabs/entity-and-prefab-basics/).
+To see what prefabs and entities look like in the Entity Outliner, see [Entity and Prefab Basics](https://www.o3de.org/docs/learning-guide/tutorials/entities-and-prefabs/entity-and-prefab-basics/).
 
 ### Prefab template
 <!-- <a name="prefab-template"> -->
 
-A prefab Template class is an in-memory representation of the prefab. It represents the current state of prefab loaded in memory. This includes the file DOM loaded from disk and additional metadata as needed. Once loaded, a user can keep making more changes to the template DOM without needing to save the template to file for each edit. The template object also stores a container of link objects which represent the connection between this template and other templates. Links will be discussed in detail in the following sections.
+A *prefab template* is an in-memory representation of the prefab. It represents the current state of prefab loaded in memory. This includes the file DOM loaded from disk and additional metadata as needed. When loaded, you can keep making more changes to the template DOM without needing to save the template to file for each edit. In addition, the template object stores a container of link objects which represent the connection between this template and other templates.
 
-Templates have a unique identifier associated with them, which is an unsigned integer assigned by the PrefabSystemComponent. The mapping of a template id to a a template object is also maintained in the system component. A prefab template has a one-to-one relationship with the prefab file it is associated with.
+Each template has a unique identifier `TemplateId`, which is an unsigned integer assigned by `PrefabSystemComponent`. The mapping of a template id to a a template object is maintained in the system component. A prefab template has a one-to-one relationship with the prefab file.
 
-For example, if there is one prefab file called Bike.prefab, there will be only one template associated with it. A template will only be created if a prefab is loaded into the editor.
+Example: If there is one prefab file called `Bike.prefab`, there will be only one template associated with it. A template will only be created if a prefab is loaded into the editor.
 
 ![Template-File Relationship](https://user-images.githubusercontent.com/11157226/211912839-aeae793b-b1a9-46e0-a737-468353b7b234.png)
 
-***Show me the code:***
-- [Template](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Template/Template.h) - Class that represents the template objects created while loading prefabs.
-- [PrefabSystemComponent](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabSystemComponent.h) - Singleton system component that manages prefab objects like templates, links and instances.
+| Code | Description |
+| :-   | :-          |
+| [Template](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Template/Template.h) | Class that represents the template objects created while loading prefabs. |
+| [PrefabSystemComponent](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabSystemComponent.h) | Singleton system component that manages prefab objects like templates, links and instances. |
+
 
 ### Prefab instance
 <!-- <a name="prefab-instance"> -->
 
-A prefab Instance class defines the prefab objects that represent the DOM stored in the prefab templates. Just like the template DOM, the prefab instance has member variables for the container entity, entities and nested instances. There is a one-to-many relationship between a prefab template and prefab instances.
+A *prefab instance* defines a prefab object that represents the DOM stored in the prefab templates. Similar to the template DOM, the prefab instance has member variables for the container entity, entities and nested instances. There is a one-to-many relationship between a prefab template and prefab instances.
 
-For example, if there is a car prefab on file, there will be one car template defined but many instances can be generated using that single car template. Prefab instances can be populated by deserializing a DOM into an instance object using the InstanceSerializer::Load() method. They can also be built from the ground up by adding entities to them directly. Similar to templates, prefab instances can be converted into a DOM format as well by using the InstanceSerializer::Store() method. Prefab serialization and deserialization will be discussed in detail in a following section.
+For example, if there is a Car prefab on file, there will be one Car template defined. Many instances can be generated using that single car template. Prefab instances can be populated by deserializing DOM into instance objects using `InstanceSerializer::Load()` method. Prefab instances can also be built from the ground up by adding entities to them directly. Similar to templates, prefab instances can be converted into DOM format by using `InstanceSerializer::Store()` method. Prefab serialization and deserialization will be discussed in detail in a following section.
 
 ![Prefab-Instance Relationship](https://user-images.githubusercontent.com/11157226/211913022-489f5485-40ac-4b55-9404-b2bbbf4b7430.png)
 
-
-***Show me the code:***
-- [Instance](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/Instance.h) - Class that represents the instance objects instantiated from prefab templates.
-- [InstanceSerializer](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceSerializer.cpp) - Class that helps load a DOM into a prefab instance and store a prefab instance into a DOM.
+| Code | Description |
+| :-   | :-          |
+| [Instance](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/Instance.h) | Class that represents the instance objects instantiated from prefab templates. |
+| [InstanceSerializer](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Instance/InstanceSerializer.cpp) | Class that loads DOMs into prefab instances and stores prefab instances into DOMs. |
 
 
 ### Prefab link
 <!-- <a name="prefab-link"> -->
 
-A prefab Link defines how two templates are connected. A link exists between two templates, identified by a LinkId (a unique integer like TemplateId) and defined by a source TemplateId and a target TemplateId. The target template is the one which has a nested instance in it that points to a source template.
+A *prefab link* defines how two templates are connected. A link exists between two templates, identified by a `LinkId` (a unique integer like `TemplateId`) and defined by a source template id and a target template id. The target template is the one which has a nested instance in it that points to a source template.
 
-In the "SingleEntitySingleNestedPrefab" example above, the target template would be the one corresponding to SingleEntitySingleNestedPrefab.prefab file and the source template would be the one corresponding to SimplePrefab.prefab file. When the target template is loaded, the prefab system component creates a link between the two relevant templates and maintains a mapping of link id to link objects.
+```
+Bike        (Bike.prefab)
+|- Wheel   (Wheel.prefab)
+```
+
+In the above example of link between Bike and Wheel templates, the target template would be the one corresponding to `Bike.prefab` file and the source template would be the one corresponding to `Wheel.prefab` file. When the target template is loaded, the prefab system component creates a link between the two relevant templates and maintains a mapping of link ids to link objects.
 
 One of the key members of a link object is the link DOM, which contains a file path to the source template and a list of patches to be applied on the source template. A link DOM may or may not contain patches in it. In the case where there are no patches, the target template would simply fetch the template DOM of the source template.
 
+> **Note**
+> In the latest development branch, a link maintains a `PrefabOverridePrefixTree` rather than a link DOM. The link DOM will be generated from the tree on the fly. This supports the new prefab override feature.
+
 ![Link Creation](https://user-images.githubusercontent.com/11157226/211913093-b666207c-b7e8-4bf0-bf10-4ae92cc1c921.png)
 
-***Show me the code:***
-- [Link](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Link/Link.h) - Class that represents the link objects connecting two prefab templates.
+| Code | Description |
+| :-   | :-          |
+| [Link](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/Link/Link.h) | Class that represents the link objects connecting two prefab templates. |
+
+
+
+
 
 ## Loading and saving prefab
 <!-- <a name="loading-and-saving"> -->
@@ -305,7 +333,7 @@ When saving the template to disk later, we condense the instance DOM back to the
 
 The default behavior of the JSON serializer will exclude default values of types from being serialized to JSON. For example, if you have a component with a property whose default value is zero, unless the value is non-zero, the property will be stripped out when the component is serialized to produce JSON. The idea behind this is to keep the serialized JSON string in files compact. Unfortunately, this makes loading JSON string from files a bit tricky. If a value is not present in a file, then it cannot be read at all.
 
-To prevent this from happening, users can define custom serializers to indicate what default values a certain field should take while loading. However, we cannot expect all components and types to have one custom serializer defined for sure. Therefore, during loading we add a sanitization phase where we temporarily serialize the same file with default values written out in place so that we can read from them. The opposite is done during saving where we temporarily serialize the file to strip out default values.
+To prevent this from happening, you can define custom serializers to indicate what default values a certain field should take while loading. However, we cannot expect all components and types to have one custom serializer defined for sure. Therefore, during loading we add a sanitization phase where we temporarily serialize the same file with default values written out in place so that we can read from them. The opposite is done during saving where we temporarily serialize the file to strip out default values.
 
 ![Prefab Sanitization](https://user-images.githubusercontent.com/11157226/211913300-955dcd30-4ae1-4524-9dcc-01753a6321b4.png)
 
