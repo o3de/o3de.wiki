@@ -1,4 +1,3 @@
-# Multitest Framework: Roadmap 2023
 - [Roadmap Project Link](#roadmap-project-link)
 - [Multitest Framework wiki](#multitest-framework-wiki)
 - [Introduction](#introduction)
