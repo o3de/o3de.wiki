@@ -6,10 +6,10 @@
     * [Prefab template](#prefab-template)
     * [Prefab instance](#prefab-instance)
     * [Prefab link](#prefab-link)
-* [Loading and saving prefab](#loading-and-saving)
-    * [Creating template DOM from JSON string](#creating-template-dom-from-json-string)
-    * [Unfolding of nested instances](#unfolding-of-nested-instances)
-    * [Sanitization of prefab templates](#sanitization-of-prefab-templates)
+* [Loading and saving prefab](#loading-and-saving-prefab)
+    * [Create template DOM from JSON string](#create-template-dom-from-json-string)
+    * [Unfold nested instances](#unfold-nested-instances)
+    * [Sanitize prefab templates](#sanitize-prefab-templates)
 * [Level as prefab](#level-as-prefab)
 * [Propagation](#propagation)
     * [Patch generation](#patch-generation)
@@ -259,7 +259,7 @@ For example, if there is a Car prefab on file, there will be one Car template de
 A *prefab link* defines how two templates are connected. A link exists between two templates, identified by a `LinkId` (a unique integer like `TemplateId`) and defined by a source template id and a target template id. The target template is the one which has a nested instance in it that points to a source template.
 
 ```
-Bike        (Bike.prefab)
+Bike       (Bike.prefab)
 |- Wheel   (Wheel.prefab)
 ```
 
@@ -283,28 +283,30 @@ One of the key members of a link object is the link DOM, which contains a file p
 ## Loading and saving prefab
 <!-- <a name="loading-and-saving"> -->
 
-When a prefab file is loaded, we create a prefab template associated with it. Similarly, when a prefab needs to be stored into a file, we take the corresponding template and store (i.e. saving) it into the file. This process is achieved by implementation in PrefabLoader and it follows three key steps of manipulating template DOMs:
+When a prefab file is loaded, we create a prefab template associated with it. Similarly, when a prefab needs to be stored into a file, we take the corresponding template and save it into the file. This process is achieved by `PrefabLoader` and it follows three key steps of processing template DOMs:
 
-1. Creating template DOM from JSON string
-1. Unfolding of nested instances
-1. Sanitization of prefab templates
+1. Create template DOM from JSON string
+1. Unfold nested instances
+1. Sanitize prefab templates
 
-### Creating template DOM from JSON string
-<!-- <a name="creating-template-dom-from-json-string"> -->
 
-Given a file path, PrefabLoader is able to read raw JSON string from a prefab file. In order to easily and efficiently manipulate data in the string, the loader converts the string to a PrefabDom (i.e. rapidjson::Document) object. To learn more about operations on RapidJSON objects, see the [RapidJSON documentation](https://rapidjson.org/).
+### Create template DOM from JSON string
+<!-- <a name="create-template-dom-from-json-string"> -->
 
-**Example:** Below is an DOM example of Level.prefab before any further processing.
+Given a file path, `PrefabLoader` is able to read the raw JSON string from a prefab file. In order to easily and efficiently manipulate data in the string, the loader converts the string to a `PrefabDom`, which is a RapidJSON document object.
+
+Below is a simplified DOM example of `Level.prefab`:
 
 ```json
-
 {
     "ContainerEntity": {
         "Id": "Entity_[1146574390643]",
         "Name": "Level",
         "Components": { }
     },
-    "Entities": { }
+    "Entities": {
+        "Entity_1": { } 
+    }
     "Instances": {
         "Nested_Instance_1": {
             "Source": "filepath",
@@ -314,31 +316,38 @@ Given a file path, PrefabLoader is able to read raw JSON string from a prefab fi
 }
 ```
 
-After the conversion, the DOM is just a 1-1 representation of the JSON string and the actual content does not change. If there is any nested instance, the DOM is not ready and the loader will follow the next step to expand the content in each nested instance. 
+After the conversion, the DOM is just a 1-1 representation of the JSON string. The actual content does not change. At this moment, the nested instance DOM is exactly what it looks like in file. The loader will follow the next step to expand the content in each nested instance.
 
 
-### Unfolding of nested Ijinstances
-<!-- <a name="unfolding-of-nested-instances"> -->
+### Unfold nested instances
+<!-- <a name="unfold-nested-instances"> -->
 
-As seen in the example above, the file only stores the path to the nested prefab file and the patches. However, for a prefab template to be fully loaded, we need to unfold the nested instance DOM and replace the condensed version of the nested instance DOM with the fully expanded instance DOM generated from the source template. The unfolding is required because we need to work with the exact entities and components described in the nested template during editor operations. The PrefabLoader::LoadNestedInstances() method defines how to unfold all the nested instances. If the source template of a nested instance is not loaded yet, it will recursively loads the source template before unfolding. To avoid cyclical dependency issue, the loading method maintains a file path set to check if the template file is being processed.
+As seen in the example above, the file only stores the path to the nested prefab file and the patches. However, for a prefab template to be fully loaded, we need to unfold any nested instance DOM and replace the condensed version of the DOM with the fully expanded DOM generated from the source template. The unfolding is required because we need to work with the exact entities and components described in the nested template during editor operations.
 
-After a nested instance is unfolded successfully, a link object will be created to represent the relationship between the target template and the nested instance of the source template. You can think there is a 1-1 mapping between an instance and a link and a target template may contain multiple nested instances/links.
+`PrefabLoader::LoadNestedInstances()` method defines how to unfold all the nested instances. If the source template of a nested instance is not loaded yet, it will recursively load the source template before unfolding. To avoid cyclical dependency issue, the loading method maintains a file path set to check if the template file is being processed.
 
-When saving the template to disk later, we condense the instance DOM back to the state where it only shows the 'Source' and 'Patches' fields as it is in the nested template.
+After a nested instance is unfolded, a link object will be created to represent the connection between the target template and the nested instance of the source template. You can think there is a 1-1 mapping between an instance and a link. A target template may contain multiple nested instances and links.
+
+When saving the template to disk, we condense the instance DOM back to the state where it only shows the **Source** and **Patches** fields as they are in the nested template.
 
 ![Conversion between Prefab File and Template](https://user-images.githubusercontent.com/11157226/211913181-f967a911-9b16-4e2e-96da-1a4f1f4e4444.png)
 
-### Sanitization of prefab templates
-<!-- <a name="sanitization-of-prefab-templates"> -->
 
-The default behavior of the JSON serializer will exclude default values of types from being serialized to JSON. For example, if you have a component with a property whose default value is zero, unless the value is non-zero, the property will be stripped out when the component is serialized to produce JSON. The idea behind this is to keep the serialized JSON string in files compact. Unfortunately, this makes loading JSON string from files a bit tricky. If a value is not present in a file, then it cannot be read at all.
+### Sanitize prefab templates
+<!-- <a name="sanitize-prefab-templates"> -->
+
+The default behavior of the JSON serializer will exclude default values of types from being serialized to JSON. For example, if you have a component with a property whose default value is zero, unless the value is non-zero, the property will be stripped out when the component is serialized to produce JSON. The purpose behind this is to keep the serialized JSON string in files compact. Unfortunately, this makes loading JSON strings from files a bit tricky. If a value is not present in a file, it cannot be read at all.
 
 To prevent this from happening, you can define custom serializers to indicate what default values a certain field should take while loading. However, we cannot expect all components and types to have one custom serializer defined for sure. Therefore, during loading we add a sanitization phase where we temporarily serialize the same file with default values written out in place so that we can read from them. The opposite is done during saving where we temporarily serialize the file to strip out default values.
 
 ![Prefab Sanitization](https://user-images.githubusercontent.com/11157226/211913300-955dcd30-4ae1-4524-9dcc-01753a6321b4.png)
 
-***Show me the code:***
-- [PrefabLoader](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabLoader.h) - Class that does the heavy lifting for loading prefab files to templates and saving templates to prefab files.
+| Code | Description |
+| :-   | :-          |
+| [PrefabLoader](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Prefab/PrefabLoader.h) | Class that does the heavy lifting for loading prefab files to templates and saving templates to prefab files. |
+
+
+
 
 ## Level as prefab
 <!-- <a name="level-as-prefab"> -->
@@ -357,12 +366,18 @@ All entities and prefabs are placed under a level. A level is just another prefa
 }
 ```
 
-Unlike other prefabs, there can be only one instance created from the level template, which is the root instance. It is an Instance object owned and managed by PrefabEditorEntityOwnershipService and the name of its container entity is hard coded to "Level".
+Unlike other prefabs, there can be only one instance created from the level template, which is the level instance (or root instance). It is an instance owned and managed by `PrefabEditorEntityOwnershipService` and the name of its container entity is hard coded to "Level".
 
 The process of loading and saving a level follows what we have described above about loading and saving templates. Since it is the one that owns everything, it is loaded first and all other nested templates are then recursively loaded.
 
-***Show me the code:***
-- [PrefabEditorEntityOwnershipService](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Entity/PrefabEditorEntityOwnershipService.h) - Singleton class that owns and manages the level prefab instance.
+
+| Code | Description |
+| :-   | :-          |
+| [PrefabEditorEntityOwnershipService](https://github.com/o3de/o3de/blob/development/Code/Framework/AzToolsFramework/AzToolsFramework/Entity/PrefabEditorEntityOwnershipService.h) | Singleton class that owns and manages the level prefab instance. |
+
+
+
+
 
 ## Propagation
 <!-- <a name="propagation"> -->
