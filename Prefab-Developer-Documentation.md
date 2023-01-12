@@ -15,7 +15,7 @@
     * [Patch generation](#patch-generation)
     * [Template-template propagation](#template-template-propagation)
     * [Template-instance propagation](#template-instance-propagation)
-* [Prefab editor workflow](#prefab-editor-workflow)
+* [Prefab editor workflows](#prefab-editor-workflows)
     * [Create entity](#create-entity)
     * [Create prefab](#create-prefab)
     * [Instantiate prefab](#instantiate-prefab)
@@ -521,8 +521,8 @@ The JSON deserializer is additive and does not provide an out-of-the-box solutio
 
 
 
-## Prefab editor workflow
-<!-- <a name="prefab-editor-workflow"> -->
+## Prefab editor workflows
+<!-- <a name="prefab-editor-workflows"> -->
 
 The above sections cover core API features of prefabs and give an idea of how the prefab system works. This section will cover how prefabs are integrated into the O3DE editor and how internally to create, modify and delete entities and prefabs.
 
