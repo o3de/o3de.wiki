@@ -1,15 +1,32 @@
-# **DISCLAIMER: THIS IS A WORK IN PROGRESS (DRAFT) AND NOT COMPLETE**
 # Multitest Framework: Roadmap 2023
-## Important Links
-* Wiki for using the Multitest Framework: https://github.com/o3de/o3de/wiki/Multitest-Framework:-Running-one-or-multiple-tests-in-one-or-multiple-executable(s).
-* Github project page for Multitest Framework Roadmap 2023: 
+- [Roadmap Project Link](#roadmap-project-link)
+- [Multitest Framework wiki](#multitest-framework-wiki)
+- [Introduction](#introduction)
+- [Q1 Jan-Mar: Stability](#q1-jan-mar-stability)
+  * [Feature Request: Improve reporting deadlocks from EditorTest](#feature-request-improve-reporting-deadlocks-from-editortest-httpsgithubcomo3deo3deissues8364)
+  * [Parallel and Shared Python tests disabled by default](#parallel-and-shared-python-tests-disabled-by-default-httpsgithubcomo3deo3deissues12465)
+  * [TestResult Editor_Test.Log is Missing Data if Test Successful](#testresult-editor_testlog-is-missing-data-if-test-successful-httpsgithubcomo3deo3deissues8537)
+  * [Automated Test Teardown and Wrap_Run Doesn't Run if Test Fails](#automated-test-teardown-and-wrap_run-doesnt-run-if-test-fails-httpsgithubcomo3deo3deissues8058)
+  * [Test Tools: launcher_platform parameterization behaves unexpectedly](#test-tools-launcher_platform-parameterization-behaves-unexpectedly-httpsgithubcomo3deo3deissues10941)
+  * [AR Bug Report: editor_test.log Wrong Time Stamp](#ar-bug-report-editor_testlog-wrong-time-stamp-httpsgithubcomo3deo3deissues13913)
+- [Q2 Apr-Jun: Code cleanup and stability follow-up.](#q2-apr-jun-code-cleanup-and-stability-follow-up)
+  * [EditorTest expectations library](#editortest-expectations-library-httpsgithubcomo3deo3deissues8874)
+  * [Code Cleanup reminder for Multitest Framework (typos, etc. - not a full re-factor).](#code-cleanup-reminder-for-multitest-framework-typos-etc---not-a-full-re-factor-no-issue-link-currently)
+  * [Gather feedback from sig-testing team for feature requests or improvements.](#gather-feedback-from-sig-testing-team-for-feature-requests-or-improvements-no-issue-link-currently)
+
+## Roadmap Project Link
+* Github project page for Multitest Framework Roadmap 2023: https://github.com/orgs/o3de/projects/30/views/1 
+
+## Multitest Framework wiki
+* Wiki page for using the Multitest Framework to write automated tests: https://github.com/o3de/o3de/wiki/Multitest-Framework:-Running-one-or-multiple-tests-in-one-or-multiple-executable(s). 
 
 ## Introduction
 Welcome to the Roadmap page for the Multitest Framework tool. The primary focus of Q1 for the roadmap is going to be bug resolution and stability improvements for the existing Multitest Framework as we believe solidifying this first is more important than adding a new feature right away for Q1. We can explore changing this in Q2 or Q3 depending on how the fixes go.
 * The Q1 goals created here are based off of the list of issues reported here: https://github.com/o3de/o3de/issues?q=is%3Aissue+is%3Aopen+label%3Asig%2Ftesting+
 * Issues selected will be based on viability to implement as well as its impact on issue resolution. GHI tickets deal with crashes, freezes, and other critical/blocker priority issues will be the focal point in order to increase stability of the Multitest Framework.
+* Q3 and Q4 haven't been planned out yet. We plan to use the results of Q1 and Q2 as well as gather feedback from sig-testing during Q2 before planning out Q3 and Q4. This feedback gathering initiative is part of the Q2 roadmap so we won't forget to do it for planning Q3 and Q4.
 
-## Q1: Stability
+## Q1 Jan-Mar: Stability
 ### **Feature Request: Improve reporting deadlocks from EditorTest** (https://github.com/o3de/o3de/issues/8364)
 * **Related GHIs**:
   * https://github.com/o3de/o3de/issues/11260 
@@ -39,7 +56,7 @@ Welcome to the Roadmap page for the Multitest Framework tool. The primary focus 
 * **Related GHIs**: N/A
 * **Description**: Simply a bug with the timestamp in the editor_test.log. We'll get this fixed for Q1.
 
-## Q2: Code clean-up and stability follow-up.
+## Q2 Apr-Jun: Code cleanup and stability follow-up.
 ### **EditorTest expectations library** (https://github.com/o3de/o3de/issues/8874)
 * **Related GHIs**: N/A
 * **Description**: This answers the problem with crashes failing all of the tests that come after the test that causes the crash. Ideally when a crash occurs we have a way to continue running the test, or somehow move the tests into the next batch of tests that are going to run. This will require a bit of exploration to see how possible it is to do, but would be a great addition to help with identifying crashes.
