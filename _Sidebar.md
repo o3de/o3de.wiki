@@ -2,7 +2,7 @@
 
 * [GPU Crash Debugging and Reporting](https://github.com/o3de/o3de/wiki/GPU-Crash-Debugging-and-Reporting)
 * [CPU & GPU Debugging and Profiling Tools](https://github.com/o3de/o3de/wiki/CPU-&-GPU-Debugging-and-Profiling-Tools)
-* [CPU Profiling Tools] (https://github.com/o3de/o3de/wiki/CPU-Profilling)
+* [CPU Profiling Tools](https://github.com/o3de/o3de/wiki/CPU-Profilling)
 * [GPU Memory Profiling](https://github.com/o3de/o3de/wiki/GPU-Memory-Profiling)
 * [Faster Shader Iteration](https://github.com/o3de/o3de/wiki/Faster-Shader-Iteration)
 * [Commit sign off](https://github.com/o3de/o3de/wiki/Commit-Sign-Offs)
