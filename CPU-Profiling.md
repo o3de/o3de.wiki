@@ -28,7 +28,7 @@ You can press **Capture** to save the captured data to a json file
 
 You can also use **Load File** button to load a previously saved file for analysis at a later stage.
 
-## Pix (CPU & GPU profiling)
+## Pix (Build steps)
 
 **Note:** Only available in Windows
 
@@ -39,7 +39,7 @@ You can also use **Load File** button to load a previously saved file for analys
 5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly (note, this should point to where you extracted the WinPixEventRuntime package, *not* where the Pix executable is installed)
 6. After regenerating and recompiling, you'll be able to do captures for CPU timings, or GPU analysis.
 
-### CPU Profiling
+### Pix (Launch steps)
 
 Ensure that GPU capture is unchecked when launching or attaching to the executable you wish to profile. After Pix is attached to the runtime, collect a timing capture (not the "legacy capture") by hitting the big play button. You'll generally want to collect samples (at 4k to 8k rate) (along with kernel and IO data as needed). Callstacks on context switches can also be helpful when diagnosing multithreaded workload issues and performance bottlenecks.
 
