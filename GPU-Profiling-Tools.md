@@ -27,3 +27,13 @@ To force the selection of a particular GPU adapter, use the `--forceAdapter="You
 ## Other GPU Profilers
 
 Other GPU profilers (e.g. Nvidia Nsight) also benefit from having Pix events to instrument the timeline. To enable GPU pix events without loading the Pix runtime DLL at application start, use the `--enablePixGpuMarkers` CLI flag.
+
+## Profiler Gem (in-game GPU profiling)
+
+**Supported on non-mobile platforms**
+
+2. Build as you would normally
+3. Enable the ImGui menu
+    - **Host Platforms:** While running either the GameLauncher or Editor, press the "Home" key to bring up the ImGui menu
+4. Select "Profiler" from the menu bar, then the "GPU Profiler" entry in the dropdown
+![image](https://user-images.githubusercontent.com/47460854/213026200-0ba10290-e57e-4345-aad2-095f7d6bf620.png)
