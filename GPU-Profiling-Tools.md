@@ -37,3 +37,5 @@ Other GPU profilers (e.g. Nvidia Nsight) also benefit from having Pix events to 
     - **Host Platforms:** While running either the GameLauncher or Editor, press the "Home" key to bring up the ImGui menu
 4. Select "Profiler" from the menu bar, then the "GPU Profiler" entry in the dropdown
 ![image](https://user-images.githubusercontent.com/47460854/213026200-0ba10290-e57e-4345-aad2-095f7d6bf620.png)
+You can press Pause/Resume to start/stop and display the last captured frame information. In the screenshot below I am using the "Flat" display instead of default "Hierarchical" display
+![image](https://user-images.githubusercontent.com/47460854/213026740-b454f859-a950-4f4b-99b1-cda26697e6c3.png)
