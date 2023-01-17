@@ -2,31 +2,30 @@
 
 **Supported on all platforms**
 
-1. Enable the "Profiler" Gem via the Project Manager tool (bin/o3de) or the O3DE CLI (scripts/o3de)<br/>
+* Enable the "Profiler" Gem via the Project Manager tool (bin/o3de) or the O3DE CLI (scripts/o3de)<br/>
 CLI Example:
 ```
 cd <engine_root>
 ./scripts/o3de enable-gem -pp <project_path> -gn Profiler
 ```
-2. Build as you would normally
-3. Enable the ImGui menu
+* Build as you would normally
+* Enable the ImGui menu
     - **Host Platforms:** While running either the GameLauncher or Editor, press the "Home" key to bring up the ImGui menu
     - **Mobile Platforms:** Edit the respective platform's system config (e.g. Android = system_android_android.cfg) to include `imgui_EnableImGui=1` before deploying to device
-4. Select "Profiler" from the menu bar, then the "CPU" entry in the dropdown
+* Select "Profiler" from the menu bar, then the "CPU" entry in the dropdown
 
 ![image](https://user-images.githubusercontent.com/47460854/213022961-44abc6a4-883c-4683-ad92-b9100c2d721e.png)
 
-You can press **Pause**/**Resume** to stop/start the profiler from capturing data every frame and show the data for the last frame.
+* You can press **Pause**/**Resume** to stop/start the profiler from capturing data every frame and show the data for the last frame.
 ![image](https://user-images.githubusercontent.com/47460854/213023358-516d8791-7029-4846-88b2-bd2100b7fbb2.png)
 
-You can press **Swap to Visualizer** in order to help better analyze the capture. 
+* You can press **Swap to Visualizer** in order to help better analyze the capture. 
 ![image](https://user-images.githubusercontent.com/47460854/213023714-50276bd8-afbe-4906-8d5e-ae83df526d8a.png)
 
-
-You can press **Capture** to save the captured data to a json file
+* You can press **Capture** to save the captured data to a json file
 ![image](https://user-images.githubusercontent.com/47460854/213024183-55e5edb1-4454-4f70-8113-fc35759d05a1.png)
 
-You can also use **Load File** button to load a previously saved file for analysis at a later stage.
+* You can also use **Load File** button to load a previously saved file for analysis at a later stage.
 
 ## Pix (Build steps)
 
