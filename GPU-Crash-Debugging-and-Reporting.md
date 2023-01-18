@@ -1,4 +1,4 @@
-***This page has moved to [Atom Renderer Guide](https://www.o3de.org/docs/atom-guide/dev-guide/troubleshoot/). If you want to maintain this page, please submit changes to [o3de.org](https://github.com/o3de/o3de.org) repository. See [Contributing to O3DE Documentation Guide](https://www.o3de.org/docs/contributing/to-docs/) for submitting changes.***
+***Parts of this page has moved to [Atom Renderer Guide](https://www.o3de.org/docs/atom-guide/dev-guide/troubleshoot/). As more changes are made here, please also plan to submit them to [o3de.org](https://github.com/o3de/o3de.org) repository. See [Contributing to O3DE Documentation Guide](https://www.o3de.org/docs/contributing/to-docs/) for submitting changes.***
 
 _NOTE: a "device removal" in the logs constitutes a crash as far as GPU crashes go_
 
