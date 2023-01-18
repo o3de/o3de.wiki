@@ -1,3 +1,6 @@
+## O3DE Objects Info
+* [O3DE Standard repo formats](https://github.com/o3de/o3de/wiki/O3DE-Standard-repo-formats)
+
 ## Engine Programming Info
 
 * [GPU Crash Debugging and Reporting](https://github.com/o3de/o3de/wiki/GPU-Crash-Debugging-and-Reporting)
