@@ -1,4 +1,6 @@
-Whether you need to validate a new AZSLc package, or simply try a different version of AZSLc for your local engine build, there's a way to do so without having to hack the CMake 3rdParty Package Fetch system. Simply set the registry key `"/O3DE/Atom/AzslCompilerOverridePath"` to the absolute path to the AZSLc binary you may want to work with.  
+Whether you need to validate a new AZSLc package, or simply try a different version of AZSLc for your local engine build, there's a way to do so without having to hack the CMake 3rdParty Package Fetch system. Set the registry key:  
+`"/O3DE/Atom/AzslCompilerOverridePath"`  
+to the absolute path to the AZSLc binary you may want to work with.  
   
 Registry keys can be defined within any `*.setreg` file under one of the `Registry/` subfolders of O3DE. For the sake of organization there's already a `setreg` file that consolidates property keys related with the Shader Build Pipeline:  
 **o3de/Gems/Atom/Asset/Shader/Registry/atom_shaders.setreg**, with the following default content:  
