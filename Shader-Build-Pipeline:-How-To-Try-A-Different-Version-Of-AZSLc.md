@@ -1,0 +1,1 @@
+Whether you need to validate a new AZSLc package, or simply try a different version of AZSLc for your local engine build, there's a way to do so wuthout having to hack the CMake 3rdParty Package Fetch system.
