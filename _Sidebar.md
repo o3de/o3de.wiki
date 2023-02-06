@@ -26,6 +26,7 @@
 * [Shader Management Console (SMC)](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Shader-Management-Console-(SMC))
 * [Work With Passes In Gems](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Work-With-Passes-In-Gems)
 * [Developer Guide: Shader Build Arguments Customization](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Developer-Guide:-Shader-Build-Arguments-Customization)
+* [Developer Guide: Customize AZSLc Executable](https://github.com/o3de/o3de/wiki/Shader-Build-Pipeline:-How-To-Try-A-Different-Version-Of-AZSLc)
 * [Collecting Graphics Performance Metrics](https://github.com/o3de/o3de/wiki/Collecting-Graphics-Performance-Metrics)
 
 ## Prefab
