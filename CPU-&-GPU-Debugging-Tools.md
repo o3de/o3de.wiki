@@ -41,3 +41,11 @@ After saving the shader file, the `AssetProcessor` will detect the changes, reco
 4. Attach RenderDoc to the running instance (note: do *not* launch the app within RenderDoc as we load the RenderDoc DLL ourselves manually just prior to device creation).
 
 Note that on DX12, Pix must also be enabled for GPU event markers (see instructions below).
+
+## NVIDIA NSight (GPU debugging)
+
+1. Install NVIDIA NSight
+2. Launch NSight, click on Connection, launch the Editor.exe with arguments filled in to launch the engine editor.
+4. After the editor launched, use Capture for Live Analysis to capture a frame and debug.
+
+Optional: you may set your NSight aftermath sdk path as the CMake variable LY_AFTERMATH_PATH to view a minimal stacktrace after a GPU crash. But Nsight should work without it.
