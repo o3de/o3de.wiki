@@ -26,7 +26,7 @@ To force the selection of a particular GPU adapter, use the `--forceAdapter="You
 
 ## Other GPU Profilers
 
-Other GPU profilers (e.g. Nvidia Nsight) also benefit from having Pix events to instrument the timeline. To enable GPU pix events without loading the Pix runtime DLL at application start, use the `--enablePixGpuMarkers` CLI flag.
+Other GPU profilers (e.g. Nvidia Nsight) also benefit from having Pix events to instrument the timeline.
 
 ## Profiler Gem (in-game GPU profiling)
 
