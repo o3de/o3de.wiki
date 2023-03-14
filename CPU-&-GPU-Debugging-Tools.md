@@ -1,3 +1,5 @@
+Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXFDkc
+
 _NOTE: The contents of this page pertain to the `development` branch, not the `main` branch or any particular release.
 ## Shader PDBs (D3D12 only)
 
@@ -49,5 +51,3 @@ Note that on DX12, Pix must also be enabled for GPU event markers (see instructi
 4. After the editor launched, use Capture for Live Analysis to capture a frame and debug.
 
 Optional: you may set your NSight aftermath sdk path as the CMake variable LY_AFTERMATH_PATH to view a minimal stacktrace after a GPU crash. But Nsight should work without it.
-
-Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXFDkc
