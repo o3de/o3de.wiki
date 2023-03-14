@@ -1,3 +1,5 @@
+Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXFDkc
+
 ## Pix (Build steps)
 
 **Note:** Only available in Windows
@@ -43,5 +45,3 @@ Other GPU profilers (e.g. Nvidia Nsight) also benefit from having Pix events to 
 ![image](https://user-images.githubusercontent.com/47460854/213026740-b454f859-a950-4f4b-99b1-cda26697e6c3.png)
 
 * You can also use features like "Hide Zero cost Passes" or "Show Timeline" to help better analyze the capture. 
-
-Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXFDkc
