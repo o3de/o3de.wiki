@@ -1,5 +1,7 @@
 ***Parts of this page has moved to [Atom Renderer Guide](https://www.o3de.org/docs/atom-guide/dev-guide/troubleshoot/). As more changes are made here, please also plan to submit them to [o3de.org](https://github.com/o3de/o3de.org) repository. See [Contributing to O3DE Documentation Guide](https://www.o3de.org/docs/contributing/to-docs/) for submitting changes.***
 
+Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXFDkc
+
 _NOTE: a "device removal" in the logs constitutes a crash as far as GPU crashes go_
 
 So you've encountered a crash in the GPU 🐞, what are your options?
@@ -67,4 +69,3 @@ You have a few options when trying to debug GPU TDRs or Device removed errors.
     * Recompile and run
     * When the gpu crashes the cpu will also crash/hang and allow you to inspect the main thread which should have called execute/commit on the work related to the pass that crashed the gpu. 
     
-Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXFDkc
