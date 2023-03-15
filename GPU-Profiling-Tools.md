@@ -2,7 +2,7 @@ Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXF
 
 ## Pix (Build steps)
 
-**Note:** Only available in Windows
+**Note:** Only available for DX12 on Windows
 
 1. Install Pix ([installer link](https://devblogs.microsoft.com/pix/download/)). Version 2107.01 and later is supported at this time.
 2. Download the [WinPixEventRuntime](https://www.nuget.org/api/v2/package/WinPixEventRuntime/1.0.210818001) nuget package (note that this link directs you to version 1.0.210818001 which is the currently supported version).
