@@ -26,7 +26,7 @@ To do that, create a `ShaderName.systemoptions` with the same path of the shader
 {
      "o_option1": "true",
      "o_option2": "2",
-     "o_option3": "Modulate::None"
+     "o_option3": "Modulate::None",
      "o_option4": ""     // value unset
 }
 ```
