@@ -37,7 +37,9 @@ Note there is currently duplicated mechanism in c++ and python for this function
 
 
 # Generate and save all shader variant list for all material
-The function is using the script `GenerateShaderVariantListForAllShaders.py`, which searches for all built material asset, and generate shader variant list for all shader being used, the lists are automatically saved in `{Project folder}\ShaderVariants`.
+The function is using the script `GenerateShaderVariantListForAllShaders.py`, since it is not operating on one single shader, we can run it using File > Python Scripts > Run Python Script... and select the script on disk.
+
+The script searches for all built material asset, and generate shader variant list for all shader being used, the lists are automatically saved in `{Project folder}\ShaderVariants`.
 
 Note this script is not yet using the `.systemoptions` feature.
 
