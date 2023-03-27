@@ -23,10 +23,12 @@ Note that you can modify the output of the script by providing a custom `.system
 
 To do that, create a `ShaderName.systemoptions` with the same path of the shader, the file should be a json looking like this
 ```
+{
      "o_option1": "true",
      "o_option2": "2",
      "o_option3": "Modulate::None"
      "o_option4": ""     // value unset
+}
 ```
 If the value is set, it will replace the value retrieved from material; if it is unset, it will be automatically expanded with all the possible combinations.
 
