@@ -10,6 +10,7 @@ When double-clicking on other file types, the default text editor is used to ope
 
 Other than editing `.shadervariantlist`, you can extend SMC functionality with python scripts, some examples are in `Gems\Atom\Tools\ShaderManagementConsole\Scripts`, explained below:
 
+
 # Generate shader variant list from single `.shader`
 The function is using the script `GenerateShaderVariantListForMaterials.py`, which already has path setup in `setreg`, so we can use it directly by right-clicking on any `.shader` file, Python Scripts > GenerateShaderVariantListForMaterials.py.
 
@@ -34,10 +35,12 @@ If the value is set, it will replace the value retrieved from material; if it is
 
 Note there is currently duplicated mechanism in c++ and python for this function, because we can't get `ShaderOptionDescriptor` in the script if there is no material using the shader, so we have to handle this case in c++.
 
+
 # Generate and save all shader variant list for all material
 The function is using the script `GenerateShaderVariantListForAllShaders.py`, which searches for all built material asset, and generate shader variant list for all shader being used, the lists are automatically saved in `{Project folder}\ShaderVariants`.
 
 Note this script is not yet using the `.systemoptions` feature.
+
 
 # Shader variant statistic
 This is an analysis feature to give an idea about how much impact a shader option has in the system.
