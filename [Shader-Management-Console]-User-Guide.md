@@ -19,7 +19,18 @@ When saving the table a window will pop up asking about saving location, default
 
 ![image](https://user-images.githubusercontent.com/4178768/227851738-8ae2bb34-cd9a-43b3-b0fd-9446e9f90835.png)
 
-Note that you can modify the output of the script by providing a custom `.systemoptions` file, this feature is created for changing and enumerating system option value, which is not accessible from material 
+Note that you can modify the output of the script by providing a custom `.systemoptions` file, this feature is created for changing and enumerating system option value, which is not accessible from material.
+
+To do that, create a `ShaderName.systemoptions` with the same path of the shader, the file should be a json looking like this
+```
+     "o_option1": "true",
+     "o_option2": "2",
+     "o_option3": "Modulate::None"
+     "o_option4": ""     // value unset
+```
+If the value is set, it will replace the value retrieved from material; if it is unset, it will be automatically expanded with all the possible combinations.
+
+Note there is currently duplicated mechanism in c++ and python for this function, because we can't get `ShaderOptionDescriptor` in the script if there is no material using the shader, so we have to handle this case in c++.
 
 
 
