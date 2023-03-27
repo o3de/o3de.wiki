@@ -55,9 +55,7 @@ One row represents one shader variant, the row title value is the number of shad
 
 The number next to the shader option value is the number of shader items with this option value.
 
-By right-clicking on each column you can see a context menu `See materials using option_name`, it will show you all the material using this option.
-
-Note the number is different from the table value, because there are multiple shader items in one material.
+By right-clicking on each column you can see a context menu `See materials using option_name`, which will show you all the materials using this option, note the number is different from the table value, because there are multiple shader items in one material.
 
 Note this feature is not done in python script, mostly because of the issue on `AZ::RPI::ShaderVariantId`
 * It can not do key indexing in python dictionary, so we have to loop through the dictionary and compare the key instead of doing `dict[key]`
