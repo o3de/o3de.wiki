@@ -15,7 +15,7 @@ The function is using the script `GenerateShaderVariantListForMaterials.py`, whi
 
 The script search for all material using this shader, then extract shader variant from them and generate the table.
 
-When saving the table a window will pop up asking about saving location, default is `Save to project`, where it is saved to `{Project folder}\ShaderVariants`, if `Save to engine` is selected, it will be saved to the same path as the selected `.sahder` file.
+When saving the table a window will pop up asking about saving location, default is `Save to project`, where it will be saved to `{Project folder}\ShaderVariants`, if `Save to engine` is selected, it will be saved to the same path as the selected `.sahder` file.
 
 ![image](https://user-images.githubusercontent.com/4178768/227851738-8ae2bb34-cd9a-43b3-b0fd-9446e9f90835.png)
 
