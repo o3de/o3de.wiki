@@ -1,4 +1,5 @@
 Shader Management Console is an editor for `.shadervariantlist` file, on Windows, it locates in `{Project folder}\{Build folder}\bin\profile\ShaderManagementConsole.exe`. 
+
 Users can check the content of a `.shadervariantlist` by double-clicking it in AssetBrowser, shader option value can be changed by clicking on each value in the table, and users can save the editing from File>Save or simply Ctrl-S.
 When double-clicking on other file types, the default text editor is used to open them.
 
