@@ -35,9 +35,28 @@ If the value is set, it will replace the value retrieved from material; if it is
 Note there is currently duplicated mechanism in c++ and python for this function, because we can't get `ShaderOptionDescriptor` in the script if there is no material using the shader, so we have to handle this case in c++.
 
 # Generate and save all shader variant list for all material
-The function is using the script `GenerateShaderVariantListForAllShaders.py`, which searches for all built material asset, and generate shader variant list for all shader being used, the lists are saved in `{Project folder}\ShaderVariants`.
+The function is using the script `GenerateShaderVariantListForAllShaders.py`, which searches for all built material asset, and generate shader variant list for all shader being used, the lists are automatically saved in `{Project folder}\ShaderVariants`.
 
 Note this script is not yet using the `.systemoptions` feature.
+
+# Shader variant statistic
+This is an analysis feature to give an idea about how much impact a shader option has in the system.
+
+You can run it by File > Generate Shader Variant Statistic...
+
+![image](https://user-images.githubusercontent.com/4178768/227864840-20a57e3f-46db-4b59-91c3-61ab87e5971b.png)
+
+One row represents one shader variant, the row title value is the number of shader items using this variant.
+
+The number next to the shader option value is the number of shader items with this option value.
+
+By right-clicking on each column you can see a context menu `See materials using option_name`, it will show you all the material using this option.
+
+Note the number is different from the table value, because there are multiple shader items in one material.
+
+Note this feature is not done in python script, mostly because of the issue on `AZ::RPI::ShaderVariantId`
+* It can not do key indexing in python dictionary, so we have to loop through the dictionary and compare the key instead of doing `disc[key]`
+* AZStd::unordered_map will report errors when using `AZ::RPI::ShaderVariantId` as key
 
 
 
