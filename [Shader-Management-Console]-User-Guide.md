@@ -12,7 +12,7 @@ Other than editing `.shadervariantlist`, you can extend SMC functionality with p
 
 
 # Generate shader variant list from single `.shader`
-The function is using the script `GenerateShaderVariantListForMaterials.py`, which already has path setup in `setreg`, so we can use it directly by right-clicking on any `.shader` file, Python Scripts > GenerateShaderVariantListForMaterials.py.
+The function is using the script `GenerateShaderVariantListForMaterials.py`, which already has path setup in `setreg`, so we can use it directly by right-clicking on any `.shader` file, `Python Scripts > GenerateShaderVariantListForMaterials.py`.
 
 The script search for all material using this shader, then extract shader variant from them and generate the table.
 
@@ -37,7 +37,7 @@ Note there is currently duplicated mechanism in c++ and python for this function
 
 
 # Generate and save all shader variant list for all material
-The function is using the script `GenerateShaderVariantListForAllShaders.py`, since it is not operating on one single shader, we can run it using File > Python Scripts > Run Python Script... and select the script on disk.
+The function is using the script `GenerateShaderVariantListForAllShaders.py`, since it is not operating on one single shader, we can run it using `File > Python Scripts > Run Python Script...` and select the script on disk.
 
 The script searches for all built material asset, and generate shader variant list for all shader being used, the lists are automatically saved in `{Project folder}\ShaderVariants`.
 
@@ -47,7 +47,7 @@ Note this script is not yet using the `.systemoptions` feature.
 # Shader variant statistic
 This is an analysis feature to give an idea about how much impact a shader option has in the system.
 
-You can run it by File > Generate Shader Variant Statistic...
+You can run it by `File > Generate Shader Variant Statistic...`
 
 ![image](https://user-images.githubusercontent.com/4178768/227864840-20a57e3f-46db-4b59-91c3-61ab87e5971b.png)
 
