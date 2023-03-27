@@ -34,6 +34,12 @@ If the value is set, it will replace the value retrieved from material; if it is
 
 Note there is currently duplicated mechanism in c++ and python for this function, because we can't get `ShaderOptionDescriptor` in the script if there is no material using the shader, so we have to handle this case in c++.
 
+# Generate and save all shader variant list for all material
+The function is using the script `GenerateShaderVariantListForAllShaders.py`, which searches for all built material asset, and generate shader variant list for all shader being used, the lists are saved in `{Project folder}\ShaderVariants`.
+
+Note this script is not yet using the `.systemoptions` feature.
+
+
 
 
 
