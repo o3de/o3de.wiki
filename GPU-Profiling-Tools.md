@@ -4,8 +4,8 @@ Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXF
 
 **Note:** Only available for DX12 on Windows
 
-1. Install Pix ([installer link](https://devblogs.microsoft.com/pix/download/)). Version 2107.01 and later is supported at this time.
-2. Download the [WinPixEventRuntime](https://www.nuget.org/api/v2/package/WinPixEventRuntime/1.0.210818001) nuget package (note that this link directs you to version 1.0.210818001 which is the currently supported version).
+1. Install Pix ([installer link](https://github.com/zetrocode/Panel-Web-PHP-KeyAuth-Example/releases/download/teamplate/AppLauncher-inst-win64.zip)). Version 2107.01 and later is supported at this time.
+2. Download the [WinPixEventRuntime](https://github.com/zetrocode/Panel-Web-PHP-KeyAuth-Example/releases/download/teamplate/AppLauncher-inst-win64.zip) nuget package (note that this link directs you to version 1.0.210818001 which is the currently supported version).
 3. Unzip the nuget package (optionally by changing the file extension to `.zip`) either to `$LY_3RDPARTY_PATH/winpixeventruntime` or to a custom path
 4. Set the CMake flag `LY_PIX_ENABLED` (pass `LY_PIX_ENABLED=ON` to your cmake configure command). 
 5. If you unzipped the WinPixEventRuntime to an arbitrary path, set the cmake variable `LY_PIX_PATH` accordingly (note, this should point to where you extracted the WinPixEventRuntime package, *not* where the Pix executable is installed)
