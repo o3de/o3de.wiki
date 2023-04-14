@@ -17,7 +17,7 @@ To override this default behavior, the user can define the registry key `O3DE/Lu
 }
 ```
 
-**Developer notes: ** 
+### For developers of Lua Editor/Debuggers:    
 The `Editor` will execute the following URL Query as a system call to open a Lua script in an external debugger:
 ```  
 <App URI>?projectPath=<Game project path>&enginePath=<O3DE path>&files[]=<Lua Script path>
