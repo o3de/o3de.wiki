@@ -12,12 +12,13 @@
 * [Commit sign off](https://github.com/o3de/o3de/wiki/Commit-Sign-Offs)
 * [PerformanceCollector API](https://github.com/o3de/o3de/wiki/How-To-Use-The-PerformanceCollector-API-To-Instrument-Key-Performance-Metrics)
 
-## Beginner Lua Scripting in O3DE
+## Lua Scripting in O3DE
 
 * [Hello World](https://github.com/o3de/o3de/wiki/%5BLua%5D-Hello-World)
 * [Using Tick Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Tick-Bus)
 * [Using Transform Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Transform-Bus)
 * [Reflecting Properties to the Editor](https://github.com/o3de/o3de/wiki/%5BLua%5D-Reflecting-Properties-to-the-Editor)
+* [Working With An External Lua Debugger](https://github.com/o3de/o3de/wiki/Working-With-An-External-Lua-Debugger)
 
 ## Atom Renderer
 * [Attachment Images and Buffers](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Attachment-Images-and-Buffers)
