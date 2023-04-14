@@ -22,8 +22,8 @@ The `Editor` will execute the following URL Query as a system call to open a Lua
 ```  
 <App URI>?projectPath=<Game project path>&enginePath=<O3DE path>&files[]=<Lua Script path>
 ```
-`<App URI>`: The value of `O3DE/Lua/Debugger/Uri`, e.g. `vscode://lumbermixalot.o3de-lua-debug/debug?`.  
-`<Game project path>`: Absolute path to the current game project, e.g. `C:\GIT\MyGame`.
-`<O3DE path>`: Absolute path to the root of O3DE, e.g. `C:\GIT\o3de`.  
-`<Lua Script path>`: Absolute path to the Lua script that needs to be edited/debugged, e.g. `C:\GIT\MyGame\Assets\score_counter.lua`.  
+* `<App URI>`: The value of `O3DE/Lua/Debugger/Uri`, e.g. `vscode://lumbermixalot.o3de-lua-debug/debug?`.  
+* `<Game project path>`: Absolute path to the current game project, e.g. `C:\GIT\MyGame`.
+* `<O3DE path>`: Absolute path to the root of O3DE, e.g. `C:\GIT\o3de`.  
+* `<Lua Script path>`: Absolute path to the Lua script that needs to be edited/debugged, e.g. `C:\GIT\MyGame\Assets\score_counter.lua`.  
 
