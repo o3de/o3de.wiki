@@ -29,7 +29,7 @@
 * [Developer Guide: Shader Build Arguments Customization](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Developer-Guide:-Shader-Build-Arguments-Customization)
 * [Developer Guide: Customize AZSLc Executable](https://github.com/o3de/o3de/wiki/Shader-Build-Pipeline:-How-To-Try-A-Different-Version-Of-AZSLc)
 * [Collecting Graphics Performance Metrics](https://github.com/o3de/o3de/wiki/Collecting-Graphics-Performance-Metrics)
-
+* [Mesh Instancing](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Mesh-Instancing)
 ## Prefab
 * [Prefab Developer Documentation](https://github.com/o3de/o3de/wiki/Prefab-Developer-Documentation)
 
