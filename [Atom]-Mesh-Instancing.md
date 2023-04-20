@@ -17,6 +17,37 @@ Note: some engines support overriding specific properties such as base color in 
 ### Enabling Instancing
 There is no manual work needed to identify an object as something that can be instanced - it is all handled under the hood. However, instancing as a whole is disabled by default. It can be enabled via a cvar: r_meshInstancingEnabled = true. Once instancing is enabled, everything goes down the instancing path, even unique objects with unique materials. They will just end up as instanced draw calls with 1 instance. This incurs some overhead, so for scenes that don't use multiple instances it's best to leave r_meshInstancingEnabled off. Eventually this constraint can be relaxed if improvements are made to better handle unique objects alongside instanced objects, but initially you must opt into instancing if you want to use it.
 
+### Example Performance Measurements
+ROSCon apple picker demo
+Vulkan
+22.5ms->12.5ms GPU
+26ms->14.5 ms CPU
+
+DX12
+21.7ms -> 19.7ms GPU
+18.5ms -> 13.8ms CPU
+
+
+MultiplayerSample
+Vulkan
+11.5ms GPU (no change)
+8.8ms->9.4ms CPU
+
+DX12
+17ms GPU (no change)
+13ms CPU (no change)
+
+10kVegInstancesTest
+DX12
+Spawn Time: 16.7->11.2 seconds
+15ms->10.8ms GPU
+20.5ms->15ms CPU
+
+10kEntityCpuPerfTest
+DX12
+Spawn Time: 8.8->4.6 seconds spawn
+11.8ms->10.1ms GPU
+
 ### Prefabs
 It is not necessary to use the prefab system in order for something to use instanced draw calls. Any two entities with the same mesh + material combination. However, making multiple instantiations of the same prefab is a convenient way to make sure that any change made to the original prefab is applied to all instances of that prefab so that you don't end up with multiple entities that have slightly different settings making it so they are not instanced together. However, making a property override via the material component (to, for example, change the base color) or via scripting will cause the meshes to not be instanced together, even if that change is made in a prefab such that it applies to all copies of that prefab. A better workflow in this case would be to create a new material in the material editor and apply the change there. If you're looking to leverage the inheritance/override properties of prefabs while authoring materials to override just a few properties, instead you could leverage the material inheritance system. Child materials that have the same parent will not be instanced together, but two copies of the same child material will be.
 
@@ -78,4 +109,9 @@ It is common to create a custom material that still uses the default shadowmap a
 If you are using the helper ForwardPassVertexAndPixel.azsil file, which defines a vertex shader for you and passes the vertex data to an EvaluateVertexGeometry macro, and you are overriding EvaluateVertexGeometry with your own implementation, you can ignore the second argument that is now passed into EvaluateVertexGeometry:
 #define EvaluateVertexGeometry(IN, SV) MyEvaluateVertexGeometryFunction(IN)
 
-## Engine Maintainers/Contributors
+## For Engine Maintainers/Contributors
+### High Level Overview
+When r_meshInstancingEnabled = true, the MeshFeatureProcessor registers cullables with the culling system using the TYPE_RPI_VisibleObjectList. This tells the culling system not to submit the draw items to views directly, but instead it creates a list of visible objects for each view, which the MeshFeatureProcessor can then process to generate per-view instance buffers based on what is currently visible for each view. The only instance data we store in the per-view instance buffers is the objectID, which can be used to look up the ObjectToWorld, ObjectToWorldInverseTranspose, and ObjectToWorldPrev transformation matrices. There is a MeshInstanceManager class that, given a 'key' (model + material + lod index + mesh index) determines what 'group' a given mesh + material belong to. These groups live in a StableDynamicArray, which stores the groups in pages. Each page is treated as a bucket in a bucket sort. When processing the VisibleObjectList, the MeshFeatureProcessor will first sort the visible objects into their respective buckets, then sort within those buckets so that the objectId's are sorted by instance group and then by depth. Once the buckets are sorted, the data is combined to create a per-view instance buffer filled with visible objectId's.
+
+### High Level Performance Considerations
+The processing of the visible object lists has an overhead, which is greatly offset by the reduction in draw count for scenes with lots of visible objects. However, the initial implementation has an all-or-nothing approach to instancing, so even objects where there is only one instance in the scene will be part of this process. Thus, instancing is disabled by default. The bucket sort does a reasonable job of handling the case of mostly unique objects, but not well enough to be enabled all the time. There is a debug cvar that can be used to more easily verify this: r_meshInstancingForceOneObjectPerDrawCall.
