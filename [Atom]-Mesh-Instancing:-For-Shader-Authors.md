@@ -1,8 +1,8 @@
 This document covers everything you need to know to author custom shaders that support instancing.
 
 See also:
-- Mesh Instancing: For Content Creators
-- Mesh Instancing: For Engine Maintainers/Contributors
+- [Mesh Instancing: For Content Creators](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Mesh-Instancing:-For-Content-Creators)
+- [Mesh Instancing: For Engine Maintainers/Contributors](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Mesh-Instancing:-For-Engine-Maintainers-Contributors)
 
 # Supporting Instancing
 
