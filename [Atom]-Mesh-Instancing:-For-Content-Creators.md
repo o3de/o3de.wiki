@@ -29,6 +29,8 @@ r_meshInstancingBucketSortScatterBatchSize - This can be tweaked to tune perform
 r_meshInstancingDebugForceUniqueObjectsForProfiling - This is a debug utility for engine maintainers working on instancing to test performance, and can be ignored by content creators.
 
 # Example Performance Measurements
+Here are some example scenes you can use to get a rough idea of when enabling instancing might and might not have a performance benefit.
+
 All performance measurements were done using default camera positions for consistency, and measured in the Editor on the following device:
  - Device: PC
  - OS: Windows
