@@ -34,6 +34,7 @@
 * [Mesh Instancing: For Engine Maintainers/Contributors](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Mesh-Instancing:-For-Engine-Maintainers-Contributors)
 ## Prefab
 * [Prefab Developer Documentation](https://github.com/o3de/o3de/wiki/Prefab-Developer-Documentation)
+* [Screen Capture Image Comparison Testing](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Screen-Capture-Image-Comparison-testing)
 
 ## Impactful Changes
 * [GHI-7125 Flipped Bitangents](https://github.com/o3de/o3de/wiki/Impactful-Change---Flipped-Bitangents)
