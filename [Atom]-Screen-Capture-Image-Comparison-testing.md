@@ -68,7 +68,8 @@ Which you chose will depend on if you need to use a setting that is incompatible
 ##### Option 1 
 Make a new level with a named camera entity that shows what you want to test. An example of this is the DepthOfField test. The level for that test is here - o3de/AutomatedTesting/Levels/AtomScreenshotTests/Feature/DepthOfField  
 This is what the test captures.  
-__Embed image here__
+<img src=https://user-images.githubusercontent.com/82187279/236353035-5ddb878a-fd96-4e53-8fed-a7fe062fbd6f.png width=480 height=270>
+
 
 This is what the level looks like in the editor.  
 __Embed image here__
@@ -78,8 +79,9 @@ Once the level is created, its settings need to be added to the python unit test
 ##### Option 2
 Load an existing test level and make a new test zone within the level. An example of this is the AreaLight test, where each zone tests an area light type and the zones are spaced so they don't affect each other. The level for the area light tests is here - o3de/AutomatedTesting/Levels/AtomScreenshotTests/Feature/AreaLight
 
-These are examples of what the AreaLight test captures.
-***Embed Images Here***
+These are examples of what the AreaLight test captures.  
+<img src=https://user-images.githubusercontent.com/82187279/236353061-52d0205b-5844-4f7f-b4a6-c2ee51bc0d1f.png width=480 height=270>
+<img src=https://user-images.githubusercontent.com/82187279/236353085-6cfd7116-9e89-424f-8284-f8455d14d0d5.png width=480 height=270>
 
 This is what the AreaLight test level looks like.
 **blah**
