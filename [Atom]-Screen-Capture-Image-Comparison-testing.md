@@ -72,7 +72,8 @@ This is what the test captures.
 
 
 This is what the level looks like in the editor.  
-__Embed image here__
+<img src=https://user-images.githubusercontent.com/82187279/236355534-8f3f72ba-9395-4222-852a-6e9a5aa85388.png width=796 height=409>
+
 
 Once the level is created, its settings need to be added to the python unit test file - o3de/AutomatedTesting/Gem/PythonTests/Atom/TestSuite_Periodic_GPU.py.
 
@@ -83,8 +84,8 @@ These are examples of what the AreaLight test captures.
 <img src=https://user-images.githubusercontent.com/82187279/236353061-52d0205b-5844-4f7f-b4a6-c2ee51bc0d1f.png width=480 height=270>
 <img src=https://user-images.githubusercontent.com/82187279/236353085-6cfd7116-9e89-424f-8284-f8455d14d0d5.png width=480 height=270>
 
-This is what the AreaLight test level looks like.
-**blah**
+This is what the AreaLight test level looks like.  
+<img src=https://user-images.githubusercontent.com/82187279/236355515-024a1984-0a87-4d86-ac84-0e19187f09ae.png width=634 height=387>
 
 Once the level is updated, add the name of the camera entity, the comparison level, and the screenshot file name to the test info in the python unit test file - o3de/AutomatedTesting/Gem/PythonTests/Atom/TestSuite_Periodic_GPU.py.
 
