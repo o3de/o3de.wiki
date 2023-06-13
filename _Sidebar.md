@@ -12,6 +12,9 @@
 * [Commit sign off](https://github.com/o3de/o3de/wiki/Commit-Sign-Offs)
 * [PerformanceCollector API](https://github.com/o3de/o3de/wiki/How-To-Use-The-PerformanceCollector-API-To-Instrument-Key-Performance-Metrics)
 
+## IDE Setup
+* [VSCode](https://github.com/o3de/o3de/wiki/Using-VSCode-to-build-O3DE)
+
 ## Lua Scripting in O3DE
 
 * [Hello World](https://github.com/o3de/o3de/wiki/%5BLua%5D-Hello-World)
