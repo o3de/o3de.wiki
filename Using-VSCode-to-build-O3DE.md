@@ -1,18 +1,59 @@
-Posted from horvay on Discord:
+[Visual Studio Code (VS Code)](https://code.visualstudio.com/) is an [open source](https://github.com/Microsoft/vscode/) IDE that runs on Windows, Linux and Mac.  By activating extensions you can set it up as a powerful editor and debugger for O3DE.
 
+Before configuring please be sure to install O3DE and create a project by following the guide (https://o3de.org/docs/welcome-guide/create/creating-projects-using-cli/)
 
-For anyone else that wanted to use vscode, I was able to get it to work with the CMake Tools extension. 
+## Platform Specific Instructions
+* [Linux](#linux) 
+* [Mac](#mac) 
+* [Windows](#windows)
 
-I had to do this after building the editor and asset processor:
+# Linux
 
-Configure the project with the terminal, following the guide (https://o3de.org/docs/welcome-guide/create/creating-projects-using-cli/)
-```
-cd C:\o3de-projects\MyProject
-cmake -B build/windows_vs2019 -G "Visual Studio 16" -DLY_3RDPARTY_PATH=C:\o3de-packages -DLY_UNITY_BUILD=ON
+### 1. Install recommended extensions
+* C/C++ Extension Pack (by Microsoft) includes:
+    * C/C++ (by Microsoft)
+    * C/C++ Themes (by Microsoft)
+    * CMake Tools (by Microsoft)
+* CMake (by twxs)
+* CodeLLDB (by Vadim Chugunov)
 
-In your settings in vscode, you'll need to add some settings to your project's .vscode/settings.json file:
+### 2. Create a `.vscode/settings.json` configuration file for your project
+
+TODO
+
+### 3. Create a `<project root>/.vscode/launch.json` configuration file for your project
+
+TODO
+
+### 4. Open your project's folder in Visual Studio Code
+
+In Visual Studio Code, use the `File > Open Folder` menu option and browse to the location of your project, and press `Select Folder`
+
+The CMake extension may automatically detect your settings and prompt you to configure the project.
+
+### 5. Build and run your project
+
+TODO
+
+# Mac
+
+The Mac instructions have not yet been written but should be similar to [Linux](#linux)
+
+# Windows
+
+### 1. Install recommended extensions
+* C/C++ Extension Pack (by Microsoft) includes:
+    * C/C++ (by Microsoft)
+    * C/C++ Themes (by Microsoft)
+    * CMake Tools (by Microsoft)
+* CMake (by twxs)
+
+### 2. Create a `.vscode/settings.json` configuration file for your project
+
+Create or update `<project root>/.vscode/settings.json` and customize the below settings.
+```json
 {
-    "cmake.buildDirectory": "${workspaceFolder}/build/windows_vs2019",
+    "cmake.buildDirectory": "${workspaceFolder}/build/windows",
     "cmake.parallelJobs": 5,
     "cmake.configureSettings": {
         "LY_3RDPARTY_PATH": "C:\\o3de-packages"
@@ -42,14 +83,12 @@ In your settings in vscode, you'll need to add some settings to your project's .
     }
 }
 ```
-The cmake.parallelJobs is optional
+The cmake.parallelJobs is optional.
 
-Then when you open the folder C:\o3de-projects\MyProject in vscode with that cmake extension, it should be able to configure, and will probably ask you to once you open it.
+### 3. Create a `<project root>/.vscode/launch.json` configuration file for your project
 
-To build properly you need to select a proper target by clicking the bottom target name in the status bar (next to Build button.) Make it MyProject.GameLauncher.
-
-Finally, to launch, I had to make these entries in the launch.json file:
-```
+Create or update `<project root>/.vscode/launch.json` and customize the below settings. Replace `MyProject` with the name of your project.
+```json
 {
     "version": "0.2.0",
     "configurations": [
@@ -57,7 +96,7 @@ Finally, to launch, I had to make these entries in the launch.json file:
             "name": "Launcher",
             "type": "cppvsdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/windows_vs2019/bin/profile/MyProject.GameLauncher.exe",
+            "program": "${workspaceFolder}/build/windows/bin/profile/MyProject.GameLauncher.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
@@ -68,8 +107,11 @@ Finally, to launch, I had to make these entries in the launch.json file:
             "name": "Editor",
             "type": "cppvsdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/../o3de/bin/Windows/profile/Editor.exe",
-            "args": [],
+            "program": "c:/O3DE/23.05.0/bin/Windows/profile/Default/Editor.exe",
+            "args": [
+                 "--project-path",
+                 "${workspaceFolder}"
+             ],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
             "environment": [],
@@ -79,4 +121,18 @@ Finally, to launch, I had to make these entries in the launch.json file:
 }
 ```
 
-Be sure to change ${workspaceFolder}/../o3de/bin/Windows/profile/Editor.exe to wherever your editor is
+### 4. Open your project's folder in Visual Studio Code
+
+In Visual Studio Code, use the `File > Open Folder` menu option and browse to the location of your project, and press `Select Folder`
+
+The CMake extension may automatically detect your settings and prompt you to configure the project.
+
+### 5. Build and run your project
+
+First, use the CMake extension to configure your project if it didn't already.
+
+To build properly you need to select a proper target by clicking the target name in the status bar (next to Build button.) 
+Make it `Editor`.
+
+Finally, to launch, open the `Run and Debug` panel, select the `Editor` entry from the drop down and press the `Play` button.
+
