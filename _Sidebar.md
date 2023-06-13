@@ -13,7 +13,7 @@
 * [PerformanceCollector API](https://github.com/o3de/o3de/wiki/How-To-Use-The-PerformanceCollector-API-To-Instrument-Key-Performance-Metrics)
 
 ## IDE Setup
-* [VSCode](https://github.com/o3de/o3de/wiki/Using-VSCode-to-build-O3DE)
+* [Visual Studio Code](https://github.com/o3de/o3de/wiki/Using-VSCode-to-build-O3DE)
 
 ## Lua Scripting in O3DE
 
