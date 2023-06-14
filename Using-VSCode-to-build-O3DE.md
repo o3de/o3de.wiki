@@ -16,6 +16,7 @@ Before configuring please be sure to install O3DE and create a project by follow
     * CMake Tools (by Microsoft)
 * CMake (by twxs)
 * CodeLLDB (by Vadim Chugunov)
+* Python (by Microsoft)
 
 ### 2. Create a `.vscode/settings.json` configuration file for your project
 
@@ -23,7 +24,102 @@ TODO
 
 ### 3. Create a `<project root>/.vscode/launch.json` configuration file for your project
 
-TODO
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Editor",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/Editor",
+            "args": ["--project-path=AutomatedTesting"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "MaterialEditor",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/MaterialEditor",
+            "args": ["--project-path=AutomatedTesting"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "cppdbg",
+            "request": "launch",
+            "name": "SerializeContextTools",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/SerializeContextTools",
+            "args": ["dumptypes", "--project-path=AutomatedTesting"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "EditorCore.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libEditorCore.Tests", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "AzCore.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libAzCore.Tests", "AzRunUnitTests", "--gtest_filter=*", "--gtest_repeat=1"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "AzFramework.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libAzFramework.Tests", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "AzToolsFramework.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libAzToolsFramework.Tests", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "AssetProcessor.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libAssetProcessor.Tests", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "AWSMetrics.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libAWSMetrics.Tests", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "EMotionFX.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libEMotionFX.Tests", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "ScriptCanvasTesting.Editor.Tests",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libScriptCanvasTesting.Editor.Tests", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
+
+```
 
 ### 4. Open your project's folder in Visual Studio Code
 
@@ -47,6 +143,7 @@ The Mac instructions have not yet been written but should be similar to [Linux](
     * C/C++ Themes (by Microsoft)
     * CMake Tools (by Microsoft)
 * CMake (by twxs)
+* Python (by Microsoft)
 
 ### 2. Create a `.vscode/settings.json` configuration file for your project
 
@@ -96,7 +193,7 @@ Create or update `<project root>/.vscode/launch.json` and customize the below se
             "name": "Launcher",
             "type": "cppvsdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/windows/bin/profile/MyProject.GameLauncher.exe",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/MyProject.GameLauncher.exe",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
