@@ -118,7 +118,6 @@ TODO
         }
     ]
 }
-
 ```
 
 ### 4. Open your project's folder in Visual Studio Code
@@ -126,6 +125,10 @@ TODO
 In Visual Studio Code, use the `File > Open Folder` menu option and browse to the location of your project, and press `Select Folder`
 
 The CMake extension may automatically detect your settings and prompt you to configure the project.
+
+CMake Presets can be used to configure your project for Linux or Android (if the NDK is installed).
+![image](https://github.com/o3de/o3de/assets/56135373/c1a5300e-4a82-4770-ac3e-c53ba2bce129)
+
 
 ### 5. Build and run your project
 
