@@ -132,11 +132,98 @@ CMake Presets can be used to configure your project for Linux or Android (if the
 
 ### 5. Build and run your project
 
-TODO
+The CMake build presets can be used to build specific set of targets within VS Code
+Alternatively the CMake extension can build individual targets
 
 # Mac
 
-The Mac instructions have not yet been written but should be similar to [Linux](#linux)
+The Mac instructions are similar to [Linux](#linux)
+
+### 1. Install recommended extensions
+* C/C++ Extension Pack (by Microsoft) includes:
+    * C/C++ (by Microsoft)
+    * C/C++ Themes (by Microsoft)
+    * CMake Tools (by Microsoft)
+* CMake (by twxs)
+* CodeLLDB (by Vadim Chugunov)
+* Python (by Microsoft)
+
+### 2. Type `Command+Shift+P` and type launch.json.  
+       That will open the launch.json file which can be used to configure the C++ and python applications to launch
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Editor (cppdbg)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/Editor",
+            "args": ["--project-path=AutomatedTesting"],
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "AzCore.Tests (cppdbg)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libAzCore.Tests.dylib", "AzRunUnitTests", "--gtest_filter=*", "--gtest_repeat=1"],
+            "cwd": "${workspaceFolder}",
+            "MIMode": "lldb"
+        },
+        {
+            "name": "SerializeContextTools (cppdbg)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/SerializeContextTools",
+            "args": ["dumptypes"],
+            "cwd": "${workspaceFolder}",
+            "MIMode": "lldb"
+        },
+        {
+            "name": "Archive.Editor.Tests (cppdbg)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
+            "args": ["libArchive.Editor.Tests.dylib", "AzRunUnitTests", "--gtest_filter=*"],
+            "cwd": "${workspaceFolder}",
+            "MIMode": "lldb"
+        },
+        {
+            "type": "python",
+            "name": "Pytest: Debug Current File",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["${file}"]
+        },
+        {
+            "type": "python",
+            "name": "o3de.py: Debug Create Gem",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/o3de.py",
+            "args": ["create-gem", "-gp", "Gems/Compression", "-kl", "-f"]
+        }
+    ]
+}
+```
+
+### 3. Open your project's folder in Visual Studio Code
+
+In Visual Studio Code, use the `File > Open Folder` menu option and browse to the location of your project, and press `Select Folder`.
+
+The CMake extension may automatically detect your settings and prompt you to configure the project.
+
+On Mac, the CMake Presets supports Android, iOS and MacOS for configuring, building and testing o3de.
+<img width="597" alt="Screen Shot 2023-06-14 at 12 36 23 PM" src="https://github.com/o3de/o3de/assets/56135373/558dec68-717b-43c2-929c-028d75d3ae0b">
+
+
+### 4. Build and run your project
+
+The CMake build presets can be used to build specific set of targets within VS Code.
+Alternatively the CMake extension can build individual targets
+<img width="1680" alt="Screen Shot 2023-06-14 at 12 32 19 PM" src="https://github.com/o3de/o3de/assets/56135373/b6713e65-edd2-4d95-a44f-2d580367faae">
+
 
 # Windows
 
