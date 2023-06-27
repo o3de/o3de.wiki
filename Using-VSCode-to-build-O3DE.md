@@ -51,7 +51,7 @@ TODO
             "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/SerializeContextTools",
             "args": ["dumptypes", "--project-path=AutomatedTesting"],
             "cwd": "${workspaceFolder}",
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "type": "lldb",
@@ -163,7 +163,7 @@ The Mac instructions are similar to [Linux](#linux)
             "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/Editor",
             "args": ["--project-path=AutomatedTesting"],
             "cwd": "${workspaceFolder}",
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "AzCore.Tests (cppdbg)",
@@ -173,7 +173,7 @@ The Mac instructions are similar to [Linux](#linux)
             "args": ["libAzCore.Tests.dylib", "AzRunUnitTests", "--gtest_filter=*", "--gtest_repeat=1"],
             "cwd": "${workspaceFolder}",
             "MIMode": "lldb",
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "SerializeContextTools (cppdbg)",
@@ -183,7 +183,7 @@ The Mac instructions are similar to [Linux](#linux)
             "args": ["dumptypes"],
             "cwd": "${workspaceFolder}",
             "MIMode": "lldb",
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "Archive.Editor.Tests (cppdbg)",
@@ -193,7 +193,7 @@ The Mac instructions are similar to [Linux](#linux)
             "args": ["libArchive.Editor.Tests.dylib", "AzRunUnitTests", "--gtest_filter=*"],
             "cwd": "${workspaceFolder}",
             "MIMode": "lldb",
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "type": "python",
@@ -314,7 +314,7 @@ Create or update `<project root>/.vscode/launch.json` and customize the below se
             "type": "cppvsdbg",
             "request": "attach",
             "processId": "",
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "Python: AutomatedTesting_DynamicVegetationTest_Main_Optimized",
@@ -347,9 +347,9 @@ Create or update `<project root>/.vscode/launch.json` and customize the below se
                 "--gtest_filter=TimeTests.QueryCPUThreadTime_ReturnsNonZero"
             ],
             "stopAtEntry": false,
-            "cwd": "${workspaceRoot}",
+            "cwd": "${workspaceFolder}",
             "environment": [],
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "(Windows) Launch AzFramework.Tests",
@@ -362,9 +362,9 @@ Create or update `<project root>/.vscode/launch.json` and customize the below se
                 "--gtest_filter=*",
             ],
             "stopAtEntry": false,
-            "cwd": "${workspaceRoot}",
+            "cwd": "${workspaceFolder}",
             "environment": [],
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "(Windows) Launch AzToolsFramework.Tests",
@@ -377,9 +377,9 @@ Create or update `<project root>/.vscode/launch.json` and customize the below se
                 "--gtest_filter=*",
             ],
             "stopAtEntry": false,
-            "cwd": "${workspaceRoot}",
+            "cwd": "${workspaceFolder}",
             "environment": [],
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "(Windows) Launch AssetBundler.Tests",
@@ -391,9 +391,9 @@ Create or update `<project root>/.vscode/launch.json` and customize the below se
                 "--gtest_filter=*"
             ],
             "stopAtEntry": false,
-            "cwd": "${workspaceRoot}",
+            "cwd": "${workspaceFolder}",
             "environment": [],
-            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
+            "visualizerFile": "${workspaceFolder}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         }
     ]
 }
