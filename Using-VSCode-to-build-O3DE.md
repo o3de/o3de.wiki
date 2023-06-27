@@ -50,7 +50,8 @@ TODO
             "name": "SerializeContextTools",
             "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/SerializeContextTools",
             "args": ["dumptypes", "--project-path=AutomatedTesting"],
-            "cwd": "${workspaceFolder}"
+            "cwd": "${workspaceFolder}",
+            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "type": "lldb",
@@ -162,6 +163,7 @@ The Mac instructions are similar to [Linux](#linux)
             "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/Editor",
             "args": ["--project-path=AutomatedTesting"],
             "cwd": "${workspaceFolder}",
+            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "AzCore.Tests (cppdbg)",
@@ -170,7 +172,8 @@ The Mac instructions are similar to [Linux](#linux)
             "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
             "args": ["libAzCore.Tests.dylib", "AzRunUnitTests", "--gtest_filter=*", "--gtest_repeat=1"],
             "cwd": "${workspaceFolder}",
-            "MIMode": "lldb"
+            "MIMode": "lldb",
+            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "SerializeContextTools (cppdbg)",
@@ -179,7 +182,8 @@ The Mac instructions are similar to [Linux](#linux)
             "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/SerializeContextTools",
             "args": ["dumptypes"],
             "cwd": "${workspaceFolder}",
-            "MIMode": "lldb"
+            "MIMode": "lldb",
+            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "name": "Archive.Editor.Tests (cppdbg)",
@@ -188,7 +192,8 @@ The Mac instructions are similar to [Linux](#linux)
             "program": "${command:cmake.buildDirectory}/bin/${command:cmake.buildType}/AzTestRunner",
             "args": ["libArchive.Editor.Tests.dylib", "AzRunUnitTests", "--gtest_filter=*"],
             "cwd": "${workspaceFolder}",
-            "MIMode": "lldb"
+            "MIMode": "lldb",
+            "visualizerFile": "${workspaceRoot}/Code/Framework/AzCore/Platform/Common/VisualStudio/AzCore/Natvis/azcore.natvis"
         },
         {
             "type": "python",
