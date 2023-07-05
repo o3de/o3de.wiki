@@ -20,7 +20,30 @@ Before configuring please be sure to install O3DE and create a project by follow
 
 ### 2. Create a `.vscode/settings.json` configuration file for your project
 
-TODO
+If you use the CMake extension build commands you can customize some of the settings, for example, the build directory and path to cmake.  In this example I'm providing the path to the Snap cmake binary.
+
+```json
+{
+    "cmake.buildDirectory": "${workspaceFolder}/build/linux_ninja",
+    "cmake.cmakePath": "/snap/cmake/current/bin/cmake"
+
+}
+```
+
+If you're using the engine folder as your CMake source folder you can specify the `LY_PROJECTS` path so CMake uses the correct project and you can also provide debug args for the executable you're running/debugging like so:
+```json
+    "cmake.configureSettings": {
+        "LY_PROJECTS": "AutomatedTesting"
+    },
+    "cmake.debugConfig": {
+        "args": [
+            "--project-path=~/o3de/AutomatedTesting"
+        ],
+        "MIMode": "lldb",
+        "miDebuggerPath": "",
+        "cwd": "${workspaceFolder}"
+    }
+```
 
 ### 3. Create a `<project root>/.vscode/launch.json` configuration file for your project
 
