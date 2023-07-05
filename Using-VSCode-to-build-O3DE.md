@@ -20,13 +20,15 @@ Before configuring please be sure to install O3DE and create a project by follow
 
 ### 2. Create a `.vscode/settings.json` configuration file for your project
 
-If you use the CMake extension build commands you can customize some of the settings, for example, the build directory and path to cmake.  In this example I'm providing the path to the Snap cmake binary.
+If you use the CMake extension build commands you can customize some of the settings, for example, the build directory, and the path to use for 3rdparty packages and path to cmake.  In this example I'm providing the path to the Snap cmake binary.
 
 ```json
 {
     "cmake.buildDirectory": "${workspaceFolder}/build/linux_ninja",
-    "cmake.cmakePath": "/snap/cmake/current/bin/cmake"
-
+    "cmake.cmakePath": "/snap/cmake/current/bin/cmake",
+    "cmake.configureSettings": {
+        "LY_3RDPARTY_PATH": "~/o3de-packages"
+    }
 }
 ```
 
