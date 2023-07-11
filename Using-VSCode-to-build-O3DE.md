@@ -150,7 +150,7 @@ If you're using the engine folder as your CMake source folder you can specify th
 
 In Visual Studio Code, use the `File > Open Folder` menu option and browse to the location of your project or engine, and press `Select Folder`.
 
-Alternately, run the following command from a terminal, replacing `<project or engine path> `with the path to your project or engine.
+Alternately, run the following command from a terminal, replacing `<project or engine path>` with the path to your project or engine.
 ```bash
 code <project or engine path>
 ```
