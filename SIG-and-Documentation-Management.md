@@ -108,8 +108,8 @@ Maintaining O3DE Docs involves SIG maintainers and reviewers to review and merge
 3. Choose a PR to view its details. 
 4. In the navigation of the PR, choose **Files changed**. This lists all proposed changes.
 5. Ensure that the docs changes are technically accurate and use a consistent style. 
-* For style changes, refer to the [O3DE Style Guide](https://docs.o3de.org/docs/contributing/to-docs/style-guide/). Make suggestions and comments requesting the contributor to make those changes. 
-* For technical accuracy, refer to a subject matter expert (SME). While the contributor may be the expert, it’s best to request a review from another expert to double-check their work. Typically, this can be a member from the SIG that this PR pertains to. 
+   * For style changes, refer to the [O3DE Style Guide](https://docs.o3de.org/docs/contributing/to-docs/style-guide/). Make suggestions and comments requesting the contributor to make those changes. 
+   * For technical accuracy, refer to a subject matter expert (SME). While the contributor may be the expert, it’s best to request a review from another expert to double-check their work. Typically, this can be a member from the SIG that this PR pertains to. 
 6. When you’ve deemed the PR is ready, choose **Review changes**, select **Approve**, and choose **Submit review**. 
 
 
