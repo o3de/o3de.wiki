@@ -61,7 +61,7 @@ All SIGs are responsible for triaging issues in:
 
 If there’s a more appropriate team who can handle the issue, you can [transfer the issue to another repo](https://docs.github.com/en/issues/tracking-your-work-with-issues/transferring-an-issue-to-another-repository).
 
-**Suggestion** Add to “TRIAGE_GUIDE.md” “Proposed SIG-Network meeting agenda”
+**Suggestion:** Add to “TRIAGE_GUIDE.md” “Proposed SIG-Network meeting agenda”
 Example: https://github.com/o3de/sig-network/blob/main/TRIAGE_GUIDE.md 
 
 
