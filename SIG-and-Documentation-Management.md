@@ -55,14 +55,23 @@ SIG meetings typically occur biweekly or monthly. A SIG meeting provides a space
 
 #### SIG Issue Triage Meetings
 
-All SIGs are responsible for triaging issues in 1. their SIG repo  2. code in the o3de repo, or docs in the o3de.org repo. 
+All SIGs are responsible for triaging issues in:
+1. their SIG repo
+2. code in the o3de repo, or docs in the o3de.org repo. 
 
 If there’s a more appropriate team who can handle the issue, you can [transfer the issue to another repo](https://docs.github.com/en/issues/tracking-your-work-with-issues/transferring-an-issue-to-another-repository).
+
+**Suggestion** Add to “TRIAGE_GUIDE.md” “Proposed SIG-Network meeting agenda”
+Example: https://github.com/o3de/sig-network/blob/main/TRIAGE_GUIDE.md 
 
 
 #### TSC/SIG Meetings
 
-The TSC creates a meeting agenda, where the SIG chair from each SIG can provide an update about the SIG. The update can include 1. what the the SIG has worked on since the last meeting 2. what the SIG plans to work on next. These updates are generally high-level, pertaining to roadmap items. For example, it’s informative to know what features a SIG is working on, but it’s not necessary to list all the minor issues they resolved. 
+The TSC creates a meeting agenda, where the SIG chair from each SIG can provide an update about the SIG. The update can include:
+1. what the the SIG has worked on since the last meeting 
+2. what the SIG plans to work on next. 
+
+These updates are generally high-level, pertaining to roadmap items. For example, it’s informative to know what features a SIG is working on, but it’s not necessary to list all the minor issues they resolved. 
 
 
 #### Maintaining SIG Roadmap
