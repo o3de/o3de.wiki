@@ -6,6 +6,7 @@ Before configuring please be sure to install O3DE and create a project by follow
 * [Linux](#linux) 
 * [Mac](#mac) 
 * [Windows](#windows)
+* [Android](#android)
 
 # Linux
 
@@ -444,3 +445,89 @@ Make it `Editor`.
 
 Finally, to launch, open the `Run and Debug` panel, select the `Editor` entry from the drop down and press the `Play` button.
 
+# Android
+
+The instructions on the [Generating Android project on Windows](https://docs.o3de.org/docs/user-guide/platforms/android/generating_android_project_windows/) can be used to setup the first 3 steps below
+
+### 1. Install Android Studio and make sure the JAVA_HOME environment variable is set your installed JRE directory
+* Use the Android Studio SDK Manager to install the NDK 
+
+### 2. Install the following tools to a local location on your machine
+ * [Gradle](https://gradle.org/) - This the Android Studio build tool
+ * [Ninja](https://ninja-build.org/) - Build system used by the CMake to build the native C++ code (NDK)
+
+### 3. (Optional) Generate an Android KeyStore file to allow APK signing
+
+If on Windows local CMD variables can be setup to configure the keystore signing options
+Adjust variable setting for use with `sh` on Linux/Mac if attempting to generate an android project on those platforms
+```
+SET O3DE_ENGINE_PATH=<o3de-engine-root>
+SET O3DE_PROJECT_PATH=<your-project-root>
+SET O3DE_ANDROID_KEYSTORE_FOLDER=<persistent-folder-for-keystore-file>
+SET O3DE_ANDROID_SIGNCONFIG_FILE=%O3DE_ANDROID_KEYSTORE_FOLDER%\o3de.keystore
+SET O3DE_ANDROID_SIGNCONFIG_STORE_PASSWORD=o3de_android
+SET O3DE_ANDROID_SIGNCONFIG_KEY_ALIAS=o3de_key
+SET O3DE_ANDROID_SIGNCONFIG_KEY_PASSWORD=o3de_android
+SET O3DE_ANDROID_SIGNCONFIG_KEY_SIZE=2048
+SET O3DE_ANDROID_SIGNCONFIG_VALIDITY_DAYS=10000
+SET O3DE_ANDROID_DN="cn=atom-sample-viewer, ou=o3de, o=LF, c=US"
+```
+
+Afterwards run the Java `keytool` command to generate a KeyStore file.  
+It should be located in the `<JAVA-HOME>/bin` directory
+```
+keytool -genkey -keystore %O3DE_ANDROID_SIGNCONFIG_FILE% -storepass %O3DE_ANDROID_SIGNCONFIG_STORE_PASSWORD% -alias %O3DE_ANDROID_SIGNCONFIG_KEY_ALIAS% -keypass %O3DE_ANDROID_SIGNCONFIG_KEY_PASSWORD% -keyalg RSA -keysize %O3DE_ANDROID_SIGNCONFIG_KEY_SIZE% -validity %O3DE_ANDROID_SIGNCONFIG_VALIDITY_DAYS% -dname %O3DE_ANDROID_DN%
+```
+
+### 4. Install recommended extensions
+* Python (by Microsoft)
+
+### 5. Update the `<project root>/.vscode/launch.json` configuration file for your project
+by adding an entry that runs the `generate_android_project.py` script.  
+The "generate_android_project" script is responsible for generating a gradle project that can build native C++ code for android, but also copy the O3DE processed assets to an APK. 
+The gradle project can be opened in Android Studio
+```json
+ {
+            "name": "Python: Generate Android Project",
+            "type": "python",
+            "request": "launch",
+            "justMyCode": true,
+            "python": "${command:python.interpreterPath}",
+            "program": "${workspaceFolder}/cmake/Tools/Platform/Android/generate_android_project.py",
+            "cwd": "${workspaceFolder}",
+            "args": [
+                "--project-path=<your-project-root>",
+                "--engine-root=${workspaceFolder}",
+                "--ninja-install-path=<path-to-your-ninja-build-folder",
+                "--gradle-install-path=<path-to-your-gradle-bin-folder>",
+                "--build-dir=${workspaceFolder}/build/android_gradle",
+                "--android-sdk-path=<android-sdk-path>",
+                "--android-ndk-version=25*",
+                "--include-apk-assets",
+                "--asset-mode=<LOOSE|PAK|VFS>",
+                "--asset-type=android",
+                "--signconfig-store-file=<O3DE_ANDROID_SIGNCONFIG_FILE>",
+                "--signconfig-store-password=<O3DE_ANDROID_SIGNCONFIG_STORE_PASSWORD>",
+                "--signconfig-key-alias=<O3DE_ANDROID_SIGNCONFIG_KEY_ALIAS>",
+                "--signconfig-key-password=<O3DE_ANDROID_SIGNCONFIG_KEY_PASSWORD>"
+            ]
+        }
+```
+
+### 6. Run the "Python: Generate Android Project" command through VS Code
+
+The "Python: Generate Android Project" should complete successfully and generate folder containing a `build.gradle` in it that can be used to build O3DE for Android
+
+## Building an APK for Android
+
+To build an APK for android the steps listed in the [Generating Android Project on Windows](https://docs.o3de.org/docs/user-guide/platforms/android/generating_android_project_windows/#generating-android-projects-on-windows) page can followed
+
+In short to build an APK for the O3DE supported build configuations can be done as follows
+```bash
+cd ${workspaceFolder}/build/android_gradle
+### To build profile config, run the followinng
+gradlew assembleProfile
+### To build debug config, run the following
+gradlew assembleDebug
+### To build release config, run the following
+gradlew assembleRelease
