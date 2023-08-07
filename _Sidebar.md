@@ -1,5 +1,6 @@
 ## Community Processes
 * [How To: SIG and Documentation Management](https://github.com/o3de/o3de/wiki/SIG-and-Documentation-Management)
+* [How To: Maintaining O3DE Roadmap](https://github.com/o3de/o3de/wiki/Maintaining-O3DE-Roadmap)
 
 ## O3DE Objects Info
 * [O3DE Standard repo formats](https://github.com/o3de/o3de/wiki/O3DE-Standard-repo-formats)
