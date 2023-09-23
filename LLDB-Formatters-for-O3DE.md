@@ -6,7 +6,8 @@ It tends to deal with memory issues with loading the o3de debug symbols better t
 The [LLDB Python Scripting API](https://lldb.llvm.org/use/python.html) has been used to create formatters for several types provided with O3DE, mostly around the "AZStd" library.
 
 ## Download
-The attached zip file contains the O3DE formatters for that can be used with O3DE: [lldb.zip](https://github.com/o3de/o3de/files/12705241/lldb.zip).
+The attached zip file contains the O3DE formatters for that can be used with O3DE.  
+[lldb.zip](https://github.com/o3de/o3de/files/12705256/lldb.zip)
 
 ## Implemented formatters
 The following types have implemented formatters and the files where their implementations are found 
