@@ -3,7 +3,10 @@
 When debugging O3DE on non-Windows platforms, the [LLDB](https://lldb.llvm.org/) debugger can be used to debug O3DE code.  
 It tends to deal with memory issues with loading the o3de debug symbols better than GDB and is a lot faster at loading those debug systems.  
 
-The [LLDB Python Scripting API](https://lldb.llvm.org/use/python.html) has been used to create formmaters for several types provided with O3DE, mostly around the "AZStd" library.
+The [LLDB Python Scripting API](https://lldb.llvm.org/use/python.html) has been used to create formatters for several types provided with O3DE, mostly around the "AZStd" library.
+
+## Download
+The attached zip file contains the O3DE formatters for that can be used with O3DE: [lldb.zip](https://github.com/o3de/o3de/files/12705241/lldb.zip).
 
 ## Implemented formatters
 The following types have implemented formatters and the files where their implementations are found 
@@ -24,8 +27,9 @@ The following types have implemented formatters and the files where their implem
 
 ## How to use
 
-This page contains contains an `lldb/.lldbinit` file which can be used to source the o3de lldb python scripts to allow for a user's environment.
-It also contains the python scripts that uses the [LLDB Python Scripting API](https://lldb.llvm.org/use/python-reference.html) to add support for O3DE specific classes.
+Download and uncompress the lldb zip file attached to the [Download](#Download) section above.  
+The directory contains a `lldb/.lldbinit` file which can be used to source the o3de lldb python scripts to allow for a user's environment.
+Underneath the `.lldb` in are the  python scripts that accesses the [LLDB Python Scripting API](https://lldb.llvm.org/use/python-reference.html) to add support for O3DE specific classes.
 
 In order to use the LLDB formatters, they need to be sourced into the LLDB debugger.  
 This can be done in multiple multiple ways.  
