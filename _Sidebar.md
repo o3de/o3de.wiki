@@ -18,6 +18,7 @@
 
 ## IDE Setup
 * [Visual Studio Code](https://github.com/o3de/o3de/wiki/Using-VSCode-to-build-O3DE)
+* [LLDB Formatters](https://github.com/o3de/o3de/wiki/LLDB-Formatters-for-O3DE)
 
 ## Lua Scripting in O3DE
 
