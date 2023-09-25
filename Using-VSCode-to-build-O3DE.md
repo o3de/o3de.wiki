@@ -7,6 +7,7 @@ Before configuring please be sure to install O3DE and create a project by follow
 * [Mac](#mac) 
 * [Windows](#windows)
 * [Android](#android)
+* [Troubleshooting](#troubleshooting)
 
 # Linux
 
@@ -531,3 +532,34 @@ gradlew assembleProfile
 gradlew assembleDebug
 ### To build release config, run the following
 gradlew assembleRelease
+```
+# Troubleshooting
+
+
+**Issue**: Memory runs out on Linux when attempting to run the with or without Debugging.
+O3DE debug symbols are quite large. This is due to linking in the AzCore/AzFramework to most Client Gem modules, along with AzToolsFramework in most Tool and Builder Gem modules.
+On Linux the debug symbols have been detaced from the DSO `lib<name>.so` file that builds into a `lib<name>.so.dbg` file.  
+
+Furthermore this issue is exacerbated by a limitation in VS Code, that even when using the "Run-> Run Without Debugging" option, it still launches the debugger and attempts to load the debug symbols.  
+![image](https://github.com/o3de/o3de/assets/56135373/7e11182a-8ca2-4e7e-afa0-8f4da35879b8)  
+See the VSCode C++ tools extension Github Issue at https://github.com/microsoft/vscode-cpptools/issues/1201 for more information.
+
+**Workaround**: Because O3DE detaches the debug symbols from the shared libraries and executable files on Linux into `<lib-or-exe-name>.dbg` files, the debug symbols for libraries files can be skipped from loading by renaming those files.  
+
+![image](https://github.com/o3de/o3de/assets/56135373/8a9c3f82-50fa-44c2-828e-f34ca3483442)  
+For example renaming or moving `libO3DEKernel.so.dbg` to a name such as `libO3DEKernel.so.dbg.bak` will prevent the lldb/gdb debugger from attempting to load those debug symbols when the `libO3DEKernel.so` file is loaded by those debuggers.
+
+This can be used to reduce the memory footprint of the debugger and allow O3DE applications such as the Editor, AssetProcessor, GameLaunchers, etc... to be debugged without running out of OS memory.
+
+Below is a quick GNU `find` command that can be adjusted for users needs to rename the Debug symbol `.dbg` files that the user desires to NOT debug
+
+### Ex. Backup all `.dbg` files except for the EditorLib and ROS2 Gems debug symbols
+This allows only loading the debyg symbols for the `libEditorLib.so` and `libROS2.Editor.so` DSOs which reduces the memory footprint
+```bash
+find . -name "*.dbg" -not -name "libROS2*.so.dbg" -and -not -name "libEditorLib.so.dbg" -exec bash -c 'bak=${0}; bak+=.bak; mv ${0} ${bak}' {} \;
+```
+
+To rename the `.dbg.bak` files back to their original location, the following GNU find command can be used.
+```bash
+find . -name "*.dbg.bak" -exec bash -c 'orig=${0//.bak}; mv ${0} ${orig}' {} \;
+```
