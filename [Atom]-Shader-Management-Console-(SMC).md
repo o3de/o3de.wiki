@@ -1,4 +1,4 @@
-Open 3D Engine (O3DE) includes a tool called Shader Management Console (SMC) that aims to help the user configure and manage a game project's set of shader variants, to find an optimal balance between runtime performance and developer iteration time. This tool and its design is a work in progress. In this document, we'll try to capture the background for SMC, some history, design ideas, and plans for moving forward. It's a mechanism for the community learn what's been done so far and work together to steer toward a solution for the challenging problem of shader variant management.
+Open 3D Engine (O3DE) includes a tool called Shader Management Console (SMC) that aims to help the user configure and manage a game project's set of shader variants, to find an optimal balance between runtime performance and developer iteration time. This tool and its design is a work in progress. In this document, we'll try to capture the background for SMC, some history, design ideas, and plans for moving forward. A way for the community to learn what's been done so far and work together to steer toward a solution for the challenging problem of shader variant management.
 
 # Overview
 
@@ -81,7 +81,7 @@ Quite a bit of work has gone into the underlying UI systems to share a common ro
 
 The table of variants and options can be edited now, with undo/redo, but needs some improvement to be a smooth experience.
 
-Somewhere along the way, the original python script workflow was somewhat lost, the material scan was moved into C++, and it's run automatically whenever you open a .shader file. Consequently it's unclear what's going on when you open a .shader file, and there is no way to customize the scan. We'll need to improve this.
+new variant lists can be created from a blank state, or using the material crawl python script that will prepopulate with option values found in the materials.
 
 ![image](https://user-images.githubusercontent.com/55155825/180096040-78e86b0b-6421-42d0-a8a4-633eb9be37ec.png)
 
