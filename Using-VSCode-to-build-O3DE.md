@@ -535,8 +535,7 @@ gradlew assembleRelease
 ```
 # Troubleshooting
 
-
-**Issue**: Memory runs out on Linux when attempting to run the with or without Debugging.
+## **Issue**: Memory runs out on Linux when attempting to run the with or without Debugging.
 O3DE debug symbols are quite large. This is due to linking in the AzCore/AzFramework to most Client Gem modules, along with AzToolsFramework in most Tool and Builder Gem modules.
 On Linux the debug symbols have been detaced from the DSO `lib<name>.so` file that builds into a `lib<name>.so.dbg` file.  
 
@@ -563,3 +562,9 @@ To rename the `.dbg.bak` files back to their original location, the following GN
 ```bash
 find . -name "*.dbg.bak" -exec bash -c 'orig=${0//.bak}; mv ${0} ${orig}' {} \;
 ```
+
+## **Issue**: When using the `cppvsdbg` type for debugging using the MSVC debugger, long string values are truncated in the debugger.  
+There is a currently an Open issue with the [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools/issues/1786) about strings being truncated when outputing to the debug console/variables window with no mitigation for the problem.  
+There is currently no reliable workaround at the time.
+
+**Workaround**: None yet
