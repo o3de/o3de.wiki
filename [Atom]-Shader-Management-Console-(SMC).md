@@ -89,6 +89,24 @@ new variant lists can be created from a blank state, or using the material crawl
 
 [Dedicated page on historical evolutions and comments toward goals](https://github.com/o3de/o3de/wiki/%5BSMC%5D-development-goals-evolution)
 
+"left to do" taken from the page
+
+3.  Do not automatically do this process when a .shader file is opened. Instead, prompt the user with a list of available Shader Actions:  
+  1.  If a corresponding .shadervariantlist already exists, they could opt to open that file.  
+  2.  The user may opt to run one of the available python scripts.
+
+- [ ] arguments to scripts are not configurable, a way to specify i.e. @documentid@
+
+IV.3.  Undo/redo is slow
+
+- [ ] save location is still free if using some "create from"
+
+V.2. Remove Save As Child
+
+- [ ] verify that the recompacting system isn't creating false-negatives to the rebuild-economy system
+
+VII.  Users can inspect which shader variant is being used in the runtime.
+
 # Long-term goals and ideas
 
 One aspect of the shader variant fallback mechanism is that the shader variants are logically organized into a tree. At runtime, if a requested shader variant doesn't exist, this tree is used to fall back to a close match that has as many high-priority shader options pre-baked as possible, rather than immediately going to the root variant. We could organize the shader variant list display into a tree that corresponds to this fallback tree. Since the tree is organized according to the relative priority of each shader option, this could give a helpful way of visualizing the data. We could then give users a way to prune entire subtrees of low-priority shader options. Imagine they right-click on a node, select Always-Prune, and now that subtree will never show up again in the list, even if some automated process tries to add it again.
