@@ -87,7 +87,7 @@ new variant lists can be created from a blank state, or using the material crawl
 
 # Near-term goals
 
-[Dedicated page on historical evolutions and comments toward goals]([SMC] development goals evolution)
+[Dedicated page on historical evolutions and comments toward goals](https://github.com/o3de/o3de/wiki/%5BSMC%5D-development-goals-evolution)
 
 # Long-term goals and ideas
 
