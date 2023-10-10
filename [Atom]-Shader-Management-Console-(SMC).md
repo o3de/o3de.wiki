@@ -146,7 +146,7 @@ Note that the first line with all dynamic options is already present in the base
 
 ### display ordering:
 
-Using the combo box on top of the document you can also chose a display mode for the columns, the default is the cost impact analysis reflected by azslc.
+Using the combo box on top of the document you can also chose a display mode for the columns, the default is the cost impact analysis reflected by azslc.  
 ![image](https://github.com/o3de/o3de/assets/25970839/23a820e8-aa90-4ec8-8e20-385596807ffc)
 
 # Near-term goals
