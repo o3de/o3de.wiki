@@ -55,10 +55,10 @@
 
 - [x] Now implemented.
 - [ ] To verify that the recompacting system isn't creating false-negatives on rebuild judgements.
-> VII.  Users can inspect which shader variant is being used in the runtime. This isn't actually part of the Shader Management Console but is worth mentioning here. This is needed for debugging the shader variant system and the user's shader variant list configuration.
-    1.  The tool can be used in O3DE Editor, Material Editor, and Material Canvas.
-    2.  Show the list of all shaders in the material, and indicate which ones are active.
-    3.  For each active shader, show the shader option values that were requested, and which shader options are baked in the active variant.
+> VII.  Users can inspect which shader variant is being used in the runtime. This isn't actually part of the Shader Management Console but is worth mentioning here. This is needed for debugging the shader variant system and the user's shader variant list configuration.  
+    1.  The tool can be used in O3DE Editor, Material Editor, and Material Canvas.  
+    2.  Show the list of all shaders in the material, and indicate which ones are active.  
+    3.  For each active shader, show the shader option values that were requested, and which shader options are baked in the active variant.  
     4.  (Note we already have something like this in AtomSampleViewer, but it is implemented in ImGui and we'll need it to use O3DE's QT system)  
         ![image](https://user-images.githubusercontent.com/55155825/180096076-7cbc1dd2-7757-42b6-a84e-a7c8fae25f82.png)
 
