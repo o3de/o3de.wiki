@@ -10,16 +10,17 @@ This guide provides examples on how to inherit an O3DE Allocator and order to tr
 
 ### Piggybacking off of an Existing allocator
 
-To piggyback off of an existing allocator, The base allocator class can be inherited from using C++.  
-The derived class should add the `AZ_RTTI` macro which allows providing a user readable name for the allocator itself
+To piggyback off of an existing allocator, The base allocator class can be wrapped in the `AZ::ChildAllocatorSchema` template.  
+An inherited class should then be added that implements the `AZ_RTTI` macro which allows providing a user readable name for the new allocator itself
 
 #### Ex. Create an allocator for the PrefabSystem that uses the SystemAllocator for it's allocation
 ```c++
 class PrefabSystemAllocator final
-    : public AZ::SystemAllocator
+    : public AZ::ChildAllocatorSchema<AZ::SystemAllocator>
 {
+    using Base = AZ::ChildAllocatorSchema<AZ::SystemAllocator>;
     public:
-        AZ_RTTI(PrefabSystemAllocator, "{CD8443AE-BC56-4C46-AF3A-6633C2C0E694}", AZ::SystemAllocator);
+        AZ_RTTI(PrefabSystemAllocator, "{CD8443AE-BC56-4C46-AF3A-6633C2C0E694}", Base);
     };
 
     using PrefabSystemStdAllocator = AZ::AZStdAlloc<AZ::PrefabSystemAllocator>;
