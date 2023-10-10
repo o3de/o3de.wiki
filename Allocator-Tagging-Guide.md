@@ -64,7 +64,7 @@ AZ_COMPONENT_BASE_IMPL(PrefabSystemComponent);
 
 ### Checking the allocator memory at runtime
 
-The [sys_DumpAllocator](https://github.com/o3de/o3de/pull/16864) Console Variable can be used via the Console system to dump the memory allocations of any active allocations.
+The [sys_DumpAllocator](https://github.com/o3de/o3de/pull/16864) Console Command can be used via the AZ Console system to dump the memory allocations of any active allocations.
 
 Sample output could look as follows
 ```
