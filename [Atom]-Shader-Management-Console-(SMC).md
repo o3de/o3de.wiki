@@ -103,7 +103,42 @@ new variant lists can be created from a blank state, or using the material crawl
 
 # Long-term goals and ideas
 
-One aspect of the shader variant fallback mechanism is that the shader variants are logically organized into a tree. At runtime, if a requested shader variant doesn't exist, this tree is used to fall back to a close match that has as many high-priority shader options pre-baked as possible, rather than immediately going to the root variant. We could organize the shader variant list display into a tree that corresponds to this fallback tree. Since the tree is organized according to the relative priority of each shader option, this could give a helpful way of visualizing the data. We could then give users a way to prune entire subtrees of low-priority shader options. Imagine they right-click on a node, select Always-Prune, and now that subtree will never show up again in the list, even if some automated process tries to add it again.
+One aspect of the shader variant fallback mechanism is that the shader variants are logically organized into a tree. At runtime, if a requested shader variant doesn't exist, this tree is used to fall back to a close match that has as many high-priority shader options pre-baked as possible, rather than immediately going to the root variant.
+
+## It's a DAG
+
+Visual explanation of the DAG walk system for variant picking
+
+![image](https://github.com/o3de/o3de/assets/25970839/ff3093dd-f21b-4e45-a4c0-9aca8455df8e)
+
+That's an example of a variant tree, with 2 options. greyed options are set on "runtime" (unspecified value).  
+Not every variant exist, only the one saved as assets. Materialized by lines in the SMC table view.  
+For the sake of the mathematics of selection, inexistent variants can be considered as virtual, but the walk system might start there, and be forced to pick the next candidate, repeat if don't exist, until the root.
+
+In this image, there is a suggestion of cost per node, but it is based on the option value so it is not robust and must not be considered for implementation. The idea presented above is that unspecified options have half their associated analyzed cost. OFF options have 0 and ON options have full cost. But since shader code may use complex logics and integer values, ON and OFF is not identifiable. The current method for picking is based on rank and number of specified (hard) options.
+
+### Example
+
+![image](https://github.com/o3de/o3de/assets/25970839/e5f056bf-7561-4648-912a-c7627eaf60b2)
+If you query for "fog on" there are 2 candidates that are valid in any case. 3 candidates that will depend on final option value decisions before rendering. If that decision is never made, the `shadow` option MUST be unset so only the hard candidates can be used. Among those 2, the one with the most hard options is selected. Here: the leftmost variant.
+
+Same with off:  
+![image](https://github.com/o3de/o3de/assets/25970839/151da46c-6d5b-464b-b688-6eb3dc8f7422)
+
+Full set of options specified in the query:  
+![image](https://github.com/o3de/o3de/assets/25970839/e0022c90-b392-4d61-8b9f-93b24d5dabc4)
+In that case, the lowermost variant is selected but it isn't without actually walking the DAG before.
+
+In the case that a virtual variant is implicated:  
+![image](https://github.com/o3de/o3de/assets/25970839/19b1d808-21c0-4abe-a385-e51645cf6fb5)
+In this case, we have an ambiguity, two candidates have equal estimated "cost" based on number of hard options.  
+The current system strives at prioritizing based on secondary criterion: rank. (rank can be based on declaration order or static cost impact analysis).
+
+This mechanism is in the `ShaderVariantTreeAsset::FindVariantStableId` method.
+
+## SMC GUI proposition
+
+We could organize the shader variant list display into a tree that corresponds to this fallback tree. Since the tree is organized according to the relative priority of each shader option, this could give a helpful way of visualizing the data. We could then give users a way to prune entire subtrees of low-priority shader options. Imagine they right-click on a node, select Always-Prune, and now that subtree will never show up again in the list, even if some automated process tries to add it again.
 
 Make the SMC and variant list file record the user's manual edits, so they can permanently exclude/include certain variants and preserve this setting even if they re-run an auto-populate script.
 
