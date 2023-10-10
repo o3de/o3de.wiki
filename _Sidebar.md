@@ -15,6 +15,7 @@
 * [Faster Shader Iteration](https://github.com/o3de/o3de/wiki/Faster-Shader-Iteration)
 * [Commit sign off](https://github.com/o3de/o3de/wiki/Commit-Sign-Offs)
 * [PerformanceCollector API](https://github.com/o3de/o3de/wiki/How-To-Use-The-PerformanceCollector-API-To-Instrument-Key-Performance-Metrics)
+* [Allocator Tagging Guide](https://github.com/o3de/o3de/wiki/Allocator-Tagging-Guide)
 
 ## IDE Setup
 * [Visual Studio Code](https://github.com/o3de/o3de/wiki/Using-VSCode-to-build-O3DE)
