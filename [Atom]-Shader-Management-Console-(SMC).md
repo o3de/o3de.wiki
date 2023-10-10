@@ -87,6 +87,8 @@ new variant lists can be created from a blank state, or using the material crawl
 
 # Near-term goals
 
+[History status]
+
 We need to get the Shader Management Console to a reasonable MVP (Minimum Viable Product) state. It's somewhat open for discussion what exactly MVP would look like, and we can certainly iterate on this plan as we gather experience, but for now let's consider MVP to mean the following...
 
 1.  Users can auto-populate the shader variant list for a material shader by scanning all materials in the project.
