@@ -85,6 +85,70 @@ new variant lists can be created from a blank state, or using the material crawl
 
 ![image](https://user-images.githubusercontent.com/55155825/180096040-78e86b0b-6421-42d0-a8a4-633eb9be37ec.png)
 
+## Further features from [PR16358 (smc evolutions)](https://github.com/o3de/o3de/pull/16358)
+
+### filtering of assets
+
+Filters have been revamped to let all shader related files display. Also the cache folder now accessible allows to get .shader from pipeline templates.
+
+![image](https://github.com/o3de/o3de/assets/25970839/be2b2c5d-e070-42b9-aed1-c75aa68749c8)
+
+### Create empty
+
+We now have the choice to create an empty variant list asset at startup, for a .shader. Use the context menu in the asset browser as such:
+![image](https://github.com/o3de/o3de/assets/25970839/21e93ea7-55be-47cf-b5fd-f217459dbce2)
+
+You can also prepopulate with discovered material property values using Python scripts context submenu, and call `GenerateShaderVariantListForMaterials.py`.
+
+### Tabe view context menu
+
+You can now right click on empty space in a document and get the opportunity to add a new variant, which will present itself as a row.
+
+step 1
+![image](https://github.com/o3de/o3de/assets/25970839/b0d7ae90-1a90-4277-ab83-521e0e0a4426)
+result
+![image](https://github.com/o3de/o3de/assets/25970839/16a8f2bc-3863-42c3-a2ec-0fcb67938509)
+
+### Partial combinatorial enumeration
+
+There is now a script that will expand selected options with a full list of possible values.  
+Access through the context menu of the document too:  
+![image](https://github.com/o3de/o3de/assets/25970839/70882e3e-6484-4725-bd47-659c5d80ca7b)
+
+It presents itself like this:
+![image](https://github.com/o3de/o3de/assets/25970839/2eefecc9-a316-4eb8-a5b0-54d7c406ee1e)
+
+On the left you have the available options of the shader file, and on the right, the selected options that will participate to the full enumeration. The preselected number of variants to generate as a target is 32, from that number, you can use the button "generate auto selection" and it will slide options from the left panel to the right panel to prepare them to participate in the expansion. In case of boolean options, it will select 5 options.  
+
+As such:
+![image](https://github.com/o3de/o3de/assets/25970839/69b78f01-660a-4df6-b8fd-1b988bd1d96a)
+
+Then click "generate variant list" to send the result to the document that originated the opening of the script.  
+When you exit, the SMC will start to append the result to the current list of variants.
+
+Result:
+![image](https://github.com/o3de/o3de/assets/25970839/ce9293f6-3d99-49ad-8532-a958f4a134c7)
+
+### Recompaction
+
+It could add variants that already existed and became redundant, to remediate, there is now a recompaction button.
+
+Let's take the example of a starting variant count of 3, as such:
+![image](https://github.com/o3de/o3de/assets/25970839/d40d22b0-1375-4644-9c34-92479a454d07)
+
+Appending an expansion will result in this:
+![image](https://github.com/o3de/o3de/assets/25970839/4f9f22fc-1fae-4d26-8f57-93d333996b9a)
+
+You can call the recompaction, and the result will be unique variants only:
+![image](https://github.com/o3de/o3de/assets/25970839/83ee515c-3847-4efe-a0b2-eda8af879d13)
+
+Note that the first line with all dynamic options is already present in the base shader asset, it is the root. This might be part of this recompaction button to make sure that variant is not present after recompaction.
+
+### display ordering:
+
+Using the combo box on top of the document you can also chose a display mode for the columns, the default is the cost impact analysis reflected by azslc.
+![image](https://github.com/o3de/o3de/assets/25970839/23a820e8-aa90-4ec8-8e20-385596807ffc)
+
 # Near-term goals
 
 [Dedicated page on historical evolutions and comments toward goals](https://github.com/o3de/o3de/wiki/%5BSMC%5D-development-goals-evolution)
