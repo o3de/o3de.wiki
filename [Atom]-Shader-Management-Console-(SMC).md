@@ -122,13 +122,15 @@ In this image, there is a suggestion of cost per node, but it is based on the op
 ![image](https://github.com/o3de/o3de/assets/25970839/e5f056bf-7561-4648-912a-c7627eaf60b2)
 If you query for "fog on" there are 2 candidates that are valid in any case. 3 candidates that will depend on final option value decisions before rendering. If that decision is never made, the `shadow` option MUST be unset so only the hard candidates can be used. Among those 2, the one with the most hard options is selected. Here: the leftmost variant.
 
+***
 Same with off:  
 ![image](https://github.com/o3de/o3de/assets/25970839/151da46c-6d5b-464b-b688-6eb3dc8f7422)
 
+***
 Full set of options specified in the query:  
 ![image](https://github.com/o3de/o3de/assets/25970839/e0022c90-b392-4d61-8b9f-93b24d5dabc4)
 In that case, the lowermost variant is selected but it isn't without actually walking the DAG before.
-
+***
 In the case that a virtual variant is implicated:  
 ![image](https://github.com/o3de/o3de/assets/25970839/19b1d808-21c0-4abe-a385-e51645cf6fb5)
 In this case, we have an ambiguity, two candidates have equal estimated "cost" based on number of hard options.  
