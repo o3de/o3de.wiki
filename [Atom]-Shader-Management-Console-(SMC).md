@@ -188,7 +188,7 @@ If you query for "fog on" there are 2 candidates that are valid in any case. 3 c
 
 ***
 Same with off:  
-![image](https://github.com/o3de/o3de/assets/25970839/5096ba9e-6491-4537-8edf-57588848a005)
+![image](https://github.com/o3de/o3de/assets/25970839/21612f36-c271-40c4-8152-26132a2a23c4)
 
 ***
 Full set of options specified in the query:  
