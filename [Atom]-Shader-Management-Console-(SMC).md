@@ -165,13 +165,13 @@ Using the combo box on top of the document you can also chose a display mode for
 - [ ] verify that the recompacting system isn't creating false-negatives to the rebuild-economy system
 - [ ] VII.  Users can inspect which shader variant is being used in the runtime.
 
-# Long-term goals and ideas
+# Variant pickup strategy
 
 One aspect of the shader variant fallback mechanism is that the shader variants are logically organized into a tree. At runtime, if a requested shader variant doesn't exist, this tree is used to fall back to a close match that has as many high-priority shader options pre-baked as possible, rather than immediately going to the root variant.
 
 ## It's a DAG
 
-Visual explanation of the DAG walk system for variant picking
+In reality, it's more a directed acyclic graph because of the diamond relations that are possible between leaf variants and the root variant. Multiple choices are possible and the selection algorithm will walk them.
 
 ![image](https://github.com/o3de/o3de/assets/25970839/ff3093dd-f21b-4e45-a4c0-9aca8455df8e)
 
@@ -188,7 +188,7 @@ If you query for "fog on" there are 2 candidates that are valid in any case. 3 c
 
 ***
 Same with off:  
-![image](https://github.com/o3de/o3de/assets/25970839/151da46c-6d5b-464b-b688-6eb3dc8f7422)
+![image](https://github.com/o3de/o3de/assets/25970839/5096ba9e-6491-4537-8edf-57588848a005)
 
 ***
 Full set of options specified in the query:  
@@ -201,6 +201,8 @@ In this case, we have an ambiguity, two candidates have equal estimated "cost" b
 The current system strives at prioritizing based on secondary criterion: rank. (rank can be based on declaration order or static cost impact analysis).
 
 This mechanism is in the `ShaderVariantTreeAsset::FindVariantStableId` method.
+
+# Long-term goals and ideas
 
 ## SMC GUI proposition
 
