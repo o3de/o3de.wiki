@@ -176,6 +176,7 @@ In reality, it's more a directed acyclic graph because of the diamond relations 
 ![image](https://github.com/o3de/o3de/assets/25970839/ff3093dd-f21b-4e45-a4c0-9aca8455df8e)
 
 That's an example of a variant tree, with 2 options. greyed options are set on "runtime" (unspecified value).  
+Arrows represent fallbacks, and blocks represent unique bytecode.  
 Not every variant exist, only the one saved as assets. Materialized by lines in the SMC table view.  
 For the sake of the mathematics of selection, inexistent variants can be considered as virtual, but the walk system might start there, and be forced to pick the next candidate, repeat if don't exist, until the root.
 
