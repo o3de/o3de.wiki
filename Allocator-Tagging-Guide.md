@@ -26,7 +26,16 @@ class PrefabSystemAllocator final
     using PrefabSystemStdAllocator = AZ::AZStdAlloc<AZ::PrefabSystemAllocator>;
 ```
 
-The above allocator can be used with a class via specifying the `AZ_CLASS_ALLOCATOR` macro or used with an AZStd container such as an `AZStd::vector, AZStd::basic_string, AZStd::unordered_map, etc...` by using the `AZ::AZStdAlloc` template to convert the O3DE Allocator into a standard allocator
+The above allocator can be used with a class via specifying the `AZ_CLASS_ALLOCATOR` macro or used with an AZStd container such as an `AZStd::vector, AZStd::basic_string, AZStd::unordered_map, etc...` by using the `AZ::AZStdAlloc` template to convert the O3DE Allocator into a standard allocator.
+
+Side Note: A random UUID should be generated for the new allocator.
+This can be done on Windows using the Create GUID tool which is available in the Visual Studio Tools -> Create Guid menu.  
+![image](https://github.com/o3de/o3de/assets/56135373/b02d6a62-535c-46e3-ba17-e6cfc42d25a7)
+
+Alternatively a random UUID can be created using the Python [UUID](https://docs.python.org/3/library/uuid.html#command-line-usage) module using the  following one liner
+```bash
+python -c "import uuid; print(f'{{{str(uuid.uuid4()).upper()}}}');"
+```
 
 ### Using the PrefabSystemAllocator for prefab classes/structures
 
@@ -36,7 +45,7 @@ class PrefabLoader final
     : public PrefabLoaderInterface
 {
     public:
-        AZ_TYPE_INFO_WITH_NAME_DECL(PrefabLoader );
+        AZ_TYPE_INFO_WITH_NAME_DECL(PrefabLoader);
         AZ_RTTI_NO_TYPE_INFO_DECL();
         AZ_CLASS_ALLOCATOR_DECL;
 };
@@ -57,10 +66,7 @@ AZ_TYPE_INFO_WITH_NAME_IMPL(PrefabLoader, "PrefabLoader", "{A302B072-4DC4-4B7E-9
 AZ_RTTI_NO_TYPE_INFO_IMPL(PrefabLoader, PrefabLoaderInterface);
 AZ_CLASS_ALLOCATOR_IMPL(PrefabLoader, PrefabSystemAllocator)
 
-AZ_TYPE_INFO_WITH_NAME_IMPL(PrefabSystemComponent, "PrefabSystemComponent", "{27203AE6-A398-4614-881B-4EEB5E9B34E9}");
-AZ_RTTI_NO_TYPE_INFO_IMPL(PrefabSystemComponent, AZ::Component);
-AZ_CLASS_ALLOCATOR_IMPL(PrefabSystemComponent, PrefabSystemAllocator);
-AZ_COMPONENT_BASE_IMPL(PrefabSystemComponent);
+AZ_COMPONENT_IMPL_WITH_ALLOCATOR(PrefabSystemComponent, "{27203AE6-A398-4614-881B-4EEB5E9B34E9}", PrefabSystemAllocator);
 ```
 
 ### Checking the allocator memory at runtime
@@ -76,3 +82,4 @@ Sample output could look as follows
 (mem) - 1,SystemAllocator,331737.88,2097152.00,2097152.00
 (mem) - 2,PrefabSystemAllocator,50000.62,2097152.00,2097152.00
 ```
+
