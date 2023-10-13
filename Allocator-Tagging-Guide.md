@@ -21,9 +21,9 @@ class PrefabSystemAllocator final
     using Base = AZ::ChildAllocatorSchema<AZ::SystemAllocator>;
     public:
         AZ_RTTI(PrefabSystemAllocator, "{CD8443AE-BC56-4C46-AF3A-6633C2C0E694}", Base);
-    };
+};
 
-    using PrefabSystemStdAllocator = AZ::AZStdAlloc<AZ::PrefabSystemAllocator>;
+using PrefabSystemStdAllocator = AZ::AZStdAlloc<AZ::PrefabSystemAllocator>;
 ```
 
 The above allocator can be used with a class via specifying the `AZ_CLASS_ALLOCATOR` macro or used with an AZStd container such as an `AZStd::vector, AZStd::basic_string, AZStd::unordered_map, etc...` by using the `AZ::AZStdAlloc` template to convert the O3DE Allocator into a standard allocator.
