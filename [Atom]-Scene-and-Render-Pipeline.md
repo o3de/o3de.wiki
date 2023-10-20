@@ -16,7 +16,7 @@ Another way to enable feature processors is to use EnableAllFeatureProcessors ri
 
 After a scene is created and feature processors are enabled, it need to be activated and registered to RPISystem, otherwise it won't be updated or rendered properly. 
 
-```
+```cpp
 // Create a scene with all available feature processors
 RPI::SceneDescriptor sceneDesc;
 m_scene = RPI::Scene::CreateScene(sceneDesc);
@@ -45,7 +45,7 @@ Note, if the graphics content you are trying to render are not from components b
 
 For existing AzFramework scene, such as the default scene created by Lumberyard which used for its level, you can get the scene and associate it with newly create RPI scene with this code:
 
-```
+```cpp
 AZ::RPI::ScenePtr m_scene;
 
 // Get all created AzFramework::Scenes
@@ -61,7 +61,7 @@ Sometime you may want to create a new AzFramework scene to create a separate wor
 To create such a AzFramework scene, you need to create a AzFramework entity context (AzFrameWork::EntityContext) first and make the newly created AzFramework scene to use this EntityContext. Then any entity created with this entity context belongs to this scene.
 
 This is showing how to create a AzFramework scene from scratch:
-```
+```cpp
 AZ::RPI::ScenePtr m_scene;
 AzFramework::Scene* m_frameworkScene;
 AZStd::unique_ptr<AzFramework::EntityContext> m_entityContext;
@@ -94,7 +94,7 @@ A render pipeline defines how to render a scene. And you can add more than one r
 One common case of one scene has multiple render pipelines is a level editor has different viewports showing which to render a level with different cameras at same time such as perspective, top, front and left. This can be fairly easy to setup with Atom's RPI. 
 
 The following code setup two render pipelines with two different methods and add them to the scene. Each of the render pipeline renders to a different window.
-```
+```cpp
 AZStd::m_defaultPipelineAssetPath; // The azasset's path in cache
 AZ::RPI::WindowContext* m_windowContext1; // The window context for a native window 1
 AZ::RPI::WindowContext* m_windowContext2; // The window context for a native window 2
@@ -126,7 +126,7 @@ Switching the render pipeline which renders to a viewport is simple operation. S
 All you need to do it to remove the old render pipeline from the scene add the new render pipeline to the scene. You can also save the create render pipelines and switch between them freely without creating them repeatedly. 
 
 The following code removes the original render pipeline and saves it ( for recovery) and switch to use another render pipeline for the same viewport (m_windowContext)
-```
+```cpp
 // save original render pipeline first and remove it from the scene
 AZ::RPI::ScenePtr defaultScene = AZ::RPI::RPISystemInterface::Get()->GetDefaultScene();
 m_originalPipeline = defaultScene->GetDefaultRenderPipeline();
