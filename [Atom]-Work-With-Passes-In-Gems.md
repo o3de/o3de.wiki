@@ -9,7 +9,7 @@ For gems which have their own pass template assets, they could create their own 
 The pass template mappings files should be loaded before the RenderPipelines which may use their pass templates are created. To load the pass template mappings at earliest time when it's possible, a RPI::PassSystemInterface::OnReadyLoadTemplatesEvent::Handler can be added to the gem's system component.
 
 For example, the Atom Feature Common gem adds a  m_loadTemplatesHandler in its CommonSystemComponent.
-```
+```Cpp
 // Gems\Atom\Feature\Common\Code\Source\CommonSystemComponent.h
 RPI::PassSystemInterface::OnReadyLoadTemplatesEvent::Handler m_loadTemplatesHandler;
 
@@ -49,7 +49,7 @@ The FeatureProcessor provide a virtual function AddRenderPasses() which is calle
 
 In O3DE, this method is used by few gems such as LyShine(UI) Gem, AtomHair Gem and Terrain Gem which all need inject new passes to default render pipeline.
 For example, this is the code in LyShine gem which inserts a LyShineParent pass to main render pipeline. 
-```
+```Cpp
     void LyShineFeatureProcessor::AddRenderPasses(AZ::RPI::RenderPipeline* renderPipeline)
     {
         // Get the pass request to create LyShine parent pass from the asset
@@ -94,7 +94,7 @@ For example, this is the code in LyShine gem which inserts a LyShineParent pass 
     }
 ```
 The pass request which is used to create the LyShineParentPass is also save in a data file LyShinePassRequest.azasset. And this is how it looks
-```
+```JSON
 {
     "Type": "JsonSerialization",
     "Version": 1,
