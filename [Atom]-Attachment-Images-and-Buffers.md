@@ -9,7 +9,7 @@ The import attachment step is to tell the frame graph that this resource will be
 Assume in the rendering pipeline, it needs to render a depth image first and this depth image will used as input for other passes such as light culling pass and forward pass in the same frame. Although, this depth image doesn't need to be preserved after this frame which make it a transient attachment.
 For such an image, we only need to declare it in pass template's ImageAttachments data. The following data block is part of the .pass file for a pass template. The pass created with this pass template will create a transient image and import it into the frame as well as declare using it for the scope.
 
-```
+```JSON
                "ImageAttachments": [
                 {
                     "Name": "DepthStencil",
@@ -42,7 +42,7 @@ The creation of the resource objects are usually happened in feature's implement
 For example, a buffer which saves luminance values of history frames is needed for eye adaption feature with both write and read operations. Since the values are calculated and saved on GPU and required to be saved across multiple frames, this buffer needs to be a persistent attachment buffer. 
 
 The following block shows how the buffer is created and used for pass and related shader. 
-```
+```HLSL
 // EyeAdaptaion.azsl, where the buffer is written to
  struct EyeAdaptation
 {
@@ -69,8 +69,8 @@ void MainCS(uint3 dispatch_id : SV_DispatchThreadID)
 	PassSrg::m_eyeAdaptationData[0].m_luminanceHistory[currentBufferIndex].y = smoothedPhysicalLuminance;
 	...
 }
-
-
+```
+```jsonc
 // EyeAdaption.pass pass template where define the input/output slot to attach this buffer to
 		"Slots": [
 			...
@@ -82,7 +82,8 @@ void MainCS(uint3 dispatch_id : SV_DispatchThreadID)
             }
         ],
 
-
+```
+```Cpp
 // EyeAdaptationPass.cpp, the customized pass for EyeAdaptation which creates the buffer and attach the buffer
 void EyeAdaptationPass::InitBuffer()
 {
@@ -115,7 +116,7 @@ void EyeAdaptationPass::BuildAttachmentsInternal()
 AttachmentImage can be created via asset (.attimage file) as well, with one asset to one instance relationship. And the asset can be referenced in pass template's image attachment. 
 
 One use case in Atom's samples is the usage of brdf lookup image. Similar to transient image's declaration, this persistent attachment image is managed by pass if the pass attachment in pass template is using the following data. 
-```
+```JSON
 	  "ImageAttachments": [
                 {
                     "Name": "BRDFTexture",
