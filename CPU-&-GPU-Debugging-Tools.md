@@ -1,7 +1,7 @@
 Link to a video that contains demo for various tools - https://youtu.be/WIUhaVXFDkc
 
 _NOTE: The contents of this page pertain to the `development` branch, not the `main` branch or any particular release.
-## Shader PDBs (D3D12 only)
+## Shader Debug Symbols
 
 For shaders you wish to debug, you may add the following compiler options to the `.shader` file.
 
