@@ -2,11 +2,22 @@ O3DE Allocators are setup to allow using a hierarchy structure for tagging memor
 
 The main base allocators of O3DE are
 1. The [OS Allocator](https://github.com/o3de/o3de/blob/fc7f51a5748612eb069ec4623908311e2af99915/Code/Framework/AzCore/AzCore/Memory/OSAllocator.h#L19-L25) which delegates to the operating System `malloc` call.
-1. The [System Allocator](https://github.com/o3de/o3de/blob/development/Code/Framework/AzCore/AzCore/Memory/SystemAllocator.h#L17-L25) which uses the memory [High Performance Allocator Schema](https://github.com/o3de/o3de/blob/fc7f51a5748612eb069ec4623908311e2af99915/Code/Framework/AzCore/AzCore/Memory/HphaAllocator.h#L16-L28) under the hood for allocating memory.
+1. The [System Allocator](https://github.com/o3de/o3de/blob/212d3c4d32cfcca4d960654b82d68de3d3b5f924/Code/Framework/AzCore/AzCore/Memory/SystemAllocator.h#L17-L25) which uses the memory [High Performance Allocator Schema](https://github.com/o3de/o3de/blob/fc7f51a5748612eb069ec4623908311e2af99915/Code/Framework/AzCore/AzCore/Memory/HphaAllocator.h#L16-L28) under the hood for allocating memory.
 1. The [Pool Allocator](https://github.com/o3de/o3de/blob/fc7f51a5748612eb069ec4623908311e2af99915/Code/Framework/AzCore/AzCore/Memory/PoolAllocator.h#L196-L202) which uses a pool of memory for allocating specific block sizes of memory in O(1)
-1. The [Thread Pool Allocator](https://github.com/o3de/o3de/blob/development/Code/Framework/AzCore/AzCore/Memory/PoolAllocator.h#L225-L228) which is a thread safe implementation of the pool allocator, where separate pools are allocated on different threads.
+1. The [Thread Pool Allocator](https://github.com/o3de/o3de/blob/212d3c4d32cfcca4d960654b82d68de3d3b5f924/Code/Framework/AzCore/AzCore/Memory/PoolAllocator.h#L221-L226) which is a thread safe implementation of the pool allocator, where separate pools are allocated on different threads.
 
 This guide provides examples on how to inherit an O3DE Allocator and order to track memory for a specific system(such as Animation or Prefabs)
+
+#### Neccessary commits
+The guide mentioned here requires the following commits to be integrated into the users branch.
+|commit link | reason it is needed |
+|----|----|
+|https://github.com/o3de/o3de/commit/eb3887215998f300a9e700b8294db99ac539c135 | adds support for the `sys_DumpAllocators` command.|
+https://github.com/o3de/o3de/commit/60e195e001e4cd40881ac1140ef851bfeb066336 | dependent commit for 903936edc736ef3a0ba8ea1d7668a01c185d3841 |
+|https://github.com/o3de/o3de/commit/903936edc736ef3a0ba8ea1d7668a01c185d3841 | dependent commit for 212d3c4d32cfcca4d960654b82d68de3d3b5f924|
+|https://github.com/o3de/o3de/commit/67763caae64d05b2effa0ec5f7173dc93c98e329 | dependent commit for 212d3c4d32cfcca4d960654b82d68de3d3b5f924|
+|https://github.com/o3de/o3de/commit/212d3c4d32cfcca4d960654b82d68de3d3b5f924 | adds support for the startup configuration file, new `sys_DumpAllocationRecords*` console commands and accurate memory tracking of child allocators.|
+
 
 ### Piggybacking off of an Existing allocator
 
@@ -115,7 +126,7 @@ Index,Name,Used KiB,Reserved KiB,Consumed KiB,Parent Allocator
 
 In O3DE Allocator have support for recording the address, size and callstack of each allocation that occurs when using a specific allocator.  
 This can be done by turning on allocation record tracking as well as profiling for the allocator itself.  
-By default this is only enabled by default in the C++ Unit Test framework when using the [LeakDectionFixture](https://github.com/o3de/o3de/blob/development/Code/Framework/AzCore/AzCore/UnitTest/TestTypes.h#L109-L115) for Googletest fixtures.  
+By default this is only enabled by default in the C++ Unit Test framework when using the [LeakDectionFixture](https://github.com/o3de/o3de/blob/212d3c4d32cfcca4d960654b82d68de3d3b5f924/Code/Framework/AzCore/AzCore/UnitTest/TestTypes.h#L109-L115) for Googletest fixtures.  
 
 In order to enable allocator recording in other runtime applications such as the GameLauncher and Editor, support for a startup configuration file has been added to O3DE that can read a Windows-style INI file that specifies the name of allocator that is registered with the Allocation system and a value for level of allocation recording that should occur.
 
@@ -125,17 +136,17 @@ By default the startup config file would only be loaded in `debug` and `profile`
 ### Startup config file search locations
 
 The path to the startup config file is searched in the following locations:  
-1. ~/.o3de/Registry/startup.cfg (`~` stands for the user home directory. i.e `/home/<user>` on Linux, `C:/Users/<user>` on Windows, `/Users/<user>` on MacOS
-1. <executable-directory>/Registry/startup.cfg
-1. The value of the `O3DE_STARTUP_CFG_FILE` environment variable if set
-1. The value of the `--startup-cfg-file` command line argument
+1. ~/.o3de/Registry/startup.cfg (`~` stands for the user home directory. i.e `/home/<user>` on Linux, `C:/Users/<user>` on Windows, `/Users/<user>` on MacOS.
+1. <executable-directory>/Registry/startup.cfg.
+1. The value of the `O3DE_STARTUP_CFG_FILE` environment variable if set.
+1. The value of the `--startup-cfg-file` command line argument.
 
 ### Allocator record tracking settings
 
 The specifics of enabling allocation tracking for an allocator involves adding a setting to the startup configuration file of the form:  
 `allocator_tracking_<allocator-name> = <AllocationRecordMode>`  
 
-The "\<AllocationRecordMode> value must be match one of the options of the [AllocationRecordMode](https://github.com/o3de/o3de/blob/development/Code/Framework/AzCore/AzCore/Memory/AllocationRecords.h#L89-L92) enum.
+The "\<AllocationRecordMode> value must be match one of the options of the [AllocationRecordMode](https://github.com/o3de/o3de/blob/212d3c4d32cfcca4d960654b82d68de3d3b5f924/Code/Framework/AzCore/AzCore/Memory/AllocationRecords.h#L89-L92) enum.
 
 When the value of the `allocator_tracking_<allocator-name>` key is set to a value above the `RECORD_NO_RECORDS` enum, allocation record tracking becomes enabled.
 
