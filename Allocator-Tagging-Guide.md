@@ -122,6 +122,8 @@ Index,Name,Used KiB,Reserved KiB,Consumed KiB,Parent Allocator
 33 allocators active
 ```
 
+**NOTE: There is currently a max limit of [100 registered allocators](https://github.com/o3de/o3de/blob/212d3c4d32cfcca4d960654b82d68de3d3b5f924/Code/Framework/AzCore/AzCore/Memory/AllocatorManager.h#L155-L156)**.
+
 ## How to add allocation record tracking for allocators
 
 In O3DE Allocator have support for recording the address, size and callstack of each allocation that occurs when using a specific allocator.  
