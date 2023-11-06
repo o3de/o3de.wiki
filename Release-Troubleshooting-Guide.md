@@ -15,9 +15,9 @@ Stepping through a release build's code in an IDE is often necessary when the re
 
 1. Set the startup project to `<project-name>.GameLauncher`
 1. Right click on `<project-name>.GameLauncher` and select `Properties` to open the Project Properties window.
-1. Make sure the active configuration is `Active(release)`, then select `Configuration Properties` > `Debugging` and modify the `Command Arguments` to provide a project path that is the absolute path to where the binaries will go.
+1. Make sure the active configuration is `Active(release)`, then select `Configuration Properties` > `Debugging` and modify the `Command Arguments` to provide a project path that is the absolute path to where the binaries will go.  Optionally, set a `sys_pakPriority=2` to make sure only `.pak` files are loaded. 
     ```
-    --project-path="$(TargetDir)" -sys_pakPriority
+    --project-path="$(TargetDir)" --sys_pakPriority=2
     ```
     This will ensure that the engine will look in this folder (and `build/windows_mono/release/bin/release/Cache/pc`) for your game .pak files and won't use the `Cache` folder in your project's directory.
 1. Copy your `.pak` files into `build/windows_mono/release/bin/release/Cache/pc`
