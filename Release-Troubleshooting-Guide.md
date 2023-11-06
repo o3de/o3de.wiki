@@ -7,7 +7,7 @@ Stepping through a release build's code in an IDE is often necessary when the re
 # Debugging a release game launcher (Windows + Visual Studio)
 1. Configure your monolithic release build with the `O3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE` flag on so debug symbols are generated.
     ```
-    cmake -S . -B build/windows_mono -DO3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE=1
+    cmake -S . -B build/windows_mono -DO3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE=1 -DLY_MONOLITHIC_GAME=1
     ```
 1. Open the generated solution file in `build/windows_mono` in Visual Studio, and ensure the `release` build configuration is selected.
 
