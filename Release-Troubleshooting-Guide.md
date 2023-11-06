@@ -6,9 +6,9 @@ Stepping through a release build's code in an IDE is often necessary when the re
 
 # Debugging a release game launcher (Windows + Visual Studio)
 1. Configure your monolithic release build with the `O3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE` flag on so debug symbols are generated.
-```
-cmake -S . -B build/windows_mono -DO3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE=1
-```
+    ```
+    cmake -S . -B build/windows_mono -DO3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE=1
+    ```
 1. Open the generated solution file in `build/windows_mono` in Visual Studio, and ensure the `release` build configuration is selected.
 
     ![image](https://github.com/o3de/o3de/assets/26804013/a00952cb-9706-49cb-9b95-68088f901d00)
@@ -16,13 +16,13 @@ cmake -S . -B build/windows_mono -DO3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE=1
 1. Set the startup project to `<project-name>.GameLauncher`
 1. Right click on `<project-name>.GameLauncher` and select `Properties` to open the Project Properties window.
 1. Make sure the active configuration is `Active(release)`, then select `Configuration Properties` > `Debugging` and modify the `Command Arguments` to provide a project path that is the absolute path to where the binaries will go.
-```
---project-path="$(TargetDir)" -sys_pakPriority
-```
-This will ensure that the engine will look in this folder (and `build/windows_mono/release/bin/release/Cache/pc`) for your game .pak files and won't use the `Cache` folder in your project's directory.
+    ```
+    --project-path="$(TargetDir)" -sys_pakPriority
+    ```
+    This will ensure that the engine will look in this folder (and `build/windows_mono/release/bin/release/Cache/pc`) for your game .pak files and won't use the `Cache` folder in your project's directory.
 1. Copy your `.pak` files into `build/windows_mono/release/bin/release/Cache/pc`
 
-Now you're ready to build, run and attach the debugger to your game launcher.  If you want to set breakpoints in the code you can do that now, or just run the launcher and pause the program at any time to debug the code.
+Now you're ready to build, run and attach the debugger to your game launcher.  If you want to set breakpoints in the code you can do that now, or just run the launcher from Visual Studio and pause the program at any time to debug the code.
 
 Use the `Local Windows Debugger` button or `F5` to build and run your game launcher.
 
