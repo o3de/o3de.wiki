@@ -11,7 +11,7 @@ cmake -S . -B build/windows_mono -DO3DE_BUILD_WITH_DEBUG_SYMBOLS_RELEASE=1
 ```
 1. Open the generated solution file in `build/windows_mono` in Visual Studio, and ensure the `release` build configuration is selected.
 
-![image](https://github.com/o3de/o3de/assets/26804013/a00952cb-9706-49cb-9b95-68088f901d00)
+    ![image](https://github.com/o3de/o3de/assets/26804013/a00952cb-9706-49cb-9b95-68088f901d00)
 
 1. Set the startup project to `<project-name>.GameLauncher`
 1. Right click on `<project-name>.GameLauncher` and select `Properties` to open the Project Properties window.
