@@ -148,7 +148,7 @@ The path to the startup config file is searched in the following locations:
 The specifics of enabling allocation tracking for an allocator involves adding a setting to the startup configuration file of the form:  
 `allocator_tracking_<allocator-name> = <AllocationRecordMode>`  
 
-The "\<AllocationRecordMode> value must be match one of the options of the [AllocationRecordMode](https://github.com/o3de/o3de/blob/212d3c4d32cfcca4d960654b82d68de3d3b5f924/Code/Framework/AzCore/AzCore/Memory/AllocationRecords.h#L89-L92) enum.
+The "\<AllocationRecordMode>" value must be match one of the options of the [AllocationRecordMode](https://github.com/o3de/o3de/blob/212d3c4d32cfcca4d960654b82d68de3d3b5f924/Code/Framework/AzCore/AzCore/Memory/AllocationRecords.h#L89-L92) enum.
 
 When the value of the `allocator_tracking_<allocator-name>` key is set to a value above the `RECORD_NO_RECORDS` enum, allocation record tracking becomes enabled.
 
