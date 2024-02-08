@@ -16,6 +16,7 @@
 * [Commit sign off](https://github.com/o3de/o3de/wiki/Commit-Sign-Offs)
 * [PerformanceCollector API](https://github.com/o3de/o3de/wiki/How-To-Use-The-PerformanceCollector-API-To-Instrument-Key-Performance-Metrics)
 * [Allocator Tagging Guide](https://github.com/o3de/o3de/wiki/Allocator-Tagging-Guide)
+* [What happens when entering/exiting Game mode?](https://github.com/o3de/o3de/wiki/What-Happens-When-The-Editor-Enters-And-Exits-Game-Mode%3F)
 
 ## IDE Setup
 * [Visual Studio Code](https://github.com/o3de/o3de/wiki/Using-VSCode-to-build-O3DE)
