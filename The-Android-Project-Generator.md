@@ -1,8 +1,8 @@
 The Android Project Generator (APG, for short) is a convenient tool that simplifies the generation of an Android project.
 
 The APG is available via the Project Manager (aka _bin/profile/o3de.exe_) as a menu option for all **registered** projects:  
-![image](https://github.com/o3de/o3de/assets/66021303/5509c44d-0d03-4acb-b9f2-c085aa9e0de4)  
-  
+<img src="https://github.com/o3de/o3de/assets/66021303/5509c44d-0d03-4acb-b9f2-c085aa9e0de4" alt="alt text" width="300" height="300">  
+
 
 
 
