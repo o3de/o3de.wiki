@@ -139,7 +139,7 @@ By default the startup config file would only be loaded in `debug` and `profile`
 
 The path to the startup config file is searched in the following locations:  
 1. ~/.o3de/Registry/startup.cfg (`~` stands for the user home directory. i.e `/home/<user>` on Linux, `C:/Users/<user>` on Windows, `/Users/<user>` on MacOS.
-1. <executable-directory>/Registry/startup.cfg.
+1. `<executable-directory>/Registry/startup.cfg`.
 1. The value of the `O3DE_STARTUP_CFG_FILE` environment variable if set.
 1. The value of the `--startup-cfg-file` command line argument.
 
