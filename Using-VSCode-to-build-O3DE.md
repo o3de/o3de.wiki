@@ -553,7 +553,7 @@ This can be used to reduce the memory footprint of the debugger and allow O3DE a
 Below is a quick GNU `find` command that can be adjusted for users needs to rename the Debug symbol `.dbg` files that the user desires to NOT debug
 
 ### Ex. Backup all `.dbg` files except for the EditorLib and ROS2 Gems debug symbols
-This allows only loading the debyg symbols for the `libEditorLib.so` and `libROS2.Editor.so` DSOs which reduces the memory footprint
+This allows only loading the debug symbols for the `libEditorLib.so` and `libROS2.Editor.so` DSOs which reduces the memory footprint
 ```bash
 find . -name "*.dbg" -not -name "libROS2*.so.dbg" -and -not -name "libEditorLib.so.dbg" -exec bash -c 'bak=${0}; bak+=.bak; mv ${0} ${bak}' {} \;
 ```
