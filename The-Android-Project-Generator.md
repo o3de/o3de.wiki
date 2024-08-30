@@ -4,7 +4,8 @@ The APG is available via the Project Manager (aka _bin/profile/o3de.exe_) as a m
 <img src="https://github.com/o3de/o3de/assets/66021303/5509c44d-0d03-4acb-b9f2-c085aa9e0de4" alt="alt text" width="300" height="300">  
 
 And this is how the APG UI looks like:  
-![image](https://github.com/o3de/o3de/assets/66021303/d0656f1b-adb0-4abd-9b2a-e3ea40502b38)
+![android_project_generator](https://github.com/user-attachments/assets/08d058b3-b4d0-4994-848b-156ae26af2d1)
+
 
 A `README.md` file was added to explains how to use the tool:  
 [README.md for APG](https://github.com/o3de/o3de/tree/development/Code/Tools/Android/ProjectGenerator#readme)
