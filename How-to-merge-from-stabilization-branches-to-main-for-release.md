@@ -91,9 +91,11 @@ This will open a clickable URL to merge it, but you can also manually create one
 ## How someone else can verify it
 
 1.  Open the created merge PR in github and note its repository source and name near the top
-2.  Go to the github compare tool ** for the repo that the PR is targetted against, eg, **
+2.  Go to the github compare tool ** for the repo that the PR is targetted against**, for example
+
 https://github.com/o3de/o3de/compare/ for the o3de repo
-https://github.com/o3de/o3de-extras/ for the o3de-extras repo, etc.
+
+https://github.com/o3de/o3de-extras/compare/ for the o3de-extras repo, etc.
 
 3. click "compare across forks"
 
