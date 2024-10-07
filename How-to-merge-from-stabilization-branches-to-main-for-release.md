@@ -106,12 +106,9 @@ git fetch nick-l-o3de
 git switch -d nick-l-o3de/merge_stabilization_2409_to_main
 ```
 
-now I can do a 
+now you can do this, to check if its absolutely identical to stabilization.  no diffs should be reported.
 ```
 git diff upstream/stabilization/2409
-```
-
-to ensure that there is no difference between this proposed PR and stabilization/2409
 ```
 
 ## Release day
