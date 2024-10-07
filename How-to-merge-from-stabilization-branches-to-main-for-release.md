@@ -107,7 +107,9 @@ https://github.com/o3de/o3de-extras/compare/ for the o3de-extras repo, etc.
 You should see that 0 files are going to be changed, meaning that if we commit the PR, its results are identical to stabilization/2409
 
 ## Release day
+
 On release day, someone with access to the repos, will need to accept the PR, by merging it by clicking the merge button.
-Note that building the PR or running it thru DCO/AR is not relevant to this process, as the stabilization branch already only contains known-good code that is already covered by AR and DCO.
+
+It is preferred to run the PR through the AR process, so that no backdoors/break glass red buttons have to pushed to force it through.  You will probably have to get a DCO pass though.
 
 
