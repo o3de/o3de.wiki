@@ -90,26 +90,19 @@ This will open a clickable URL to merge it, but you can also manually create one
 
 ## How someone else can verify it
 
-1.  Open the created merge PR in github
-2.  Note the incoming source user fork it comes from
-3.  Go into your own git folder (it can be your own personal fork or your clone of the real one, just any clone of the repo)
-4.  Make sure your remotes are set up correctly.  See step 2 of the previous section.  
-The only difference here, is that you will need an additional remote - the remote of the user that uploaded the PR.
-For example, my user is nick-l-o3de and the PR looks like this:
-![image](https://github.com/user-attachments/assets/b83104ab-2ccb-46d5-bfb4-0bd52ab9a791)
-You can click on the nick-l-o3de to see that it comes from https://github.com/nick-l-o3de/o3de.git (in the green `code` button).
-This means to get access to it, I'd need to go to my o3de git folder and do this, which adds a new remote called `nick-l-o3de` and fetches the data from it, then switches to view that branch in the remote.
+1.  Open the created merge PR in github and note its repository source and name near the top
+2.  Go to the github compare tool ** for the repo that the PR is targetted against, eg, **
+https://github.com/o3de/o3de/compare/ for the o3de repo
+https://github.com/o3de/o3de-extras/ for the o3de-extras repo, etc.
 
-```
-git remote add nick-l-o3de https://github.com/nick-l-o3de/o3de.git
-git fetch nick-l-o3de
-git switch -d nick-l-o3de/merge_stabilization_2409_to_main
-```
+3. click "compare across forks"
 
-now you can do this, to check if its absolutely identical to stabilization.  no diffs should be reported.
-```
-git diff upstream/stabilization/2409
-```
+4. on the left hand side, choose the base repo 'stabilization branch' so for example o3de's stabilization/2409 branch
+5. on the right side, choose the PR that will be committed that contains the changes, see below
+
+![image](https://github.com/user-attachments/assets/26923eaa-e31d-4265-b146-d05301bd7264)
+
+You should see that 0 files are going to be changed, meaning that if we commit the PR, its results are identical to stabilization/2409
 
 ## Release day
 On release day, someone with access to the repos, will need to accept the PR, by merging it by clicking the merge button.
