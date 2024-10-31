@@ -39,7 +39,7 @@ git fetch origin
 
 4.  Switch to a new branch from `main`.   Name it appropriately.
 ```
-git switch -c merging_stabilization_2409_to_main main
+git switch -c merging_stabilization_2409_to_main upstream/main
 ```
 
 5.  Merge stabilization into main tentatively.   Change the source branch (last parameter) as appropriate
