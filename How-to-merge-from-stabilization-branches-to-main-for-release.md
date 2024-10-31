@@ -106,6 +106,9 @@ https://github.com/o3de/o3de-extras/compare/ for the o3de-extras repo, etc.
 
 You should see that 0 files are going to be changed, meaning that if we commit the PR, its results are identical to stabilization/2409
 
+## How to update the existing merge PR
+If more commits appear after you make it, you can issue the same commands over the top of your existing merge, starting from the "get latest" step.  it will update the existing merge and roll it forward.
+
 ## Release day
 
 On release day, someone with access to the repos, will need to accept the PR, by merging it by clicking the merge button.
@@ -114,6 +117,9 @@ It is preferred to run the PR through the AR process, so that no backdoors/break
 
 ## Merging from Point Release to main
 
-Its the same process, except you should try first by removing the `--no-ff` flag.  This flag prevents it from doing a fast-forward.  However, when it comes to a point release, the point release will be identical to the previous main release, except with a few commits on top of it that do not branch or anything.  So a FF is fine here.
- 
+Its the same process, except when you do the `git merge` command, instead you should try first by removing the `--no-ff` flag.  This flag prevents it from doing a fast-forward.  However, when it comes to a point release, the point release will be identical to the previous main release, except with a few commits on top of it that do not branch or anything.  So a FF is fine here.
+
+If it doesn't allow a FF due to branch problems, then use the `--no-ff` flag exactly as the original steps above.
+
+Updating the merge in case new PRs appear is the same process - get latest, issue another merge command (without `--no-ff`) and keep rolling.
 
