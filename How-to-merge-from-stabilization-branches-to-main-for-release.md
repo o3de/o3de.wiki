@@ -112,4 +112,8 @@ On release day, someone with access to the repos, will need to accept the PR, by
 
 It is preferred to run the PR through the AR process, so that no backdoors/break glass red buttons have to pushed to force it through.  You will probably have to get a DCO pass though.
 
+## Merging from Point Release to main
+
+Its the same process, except you should try first by removing the `--no-ff` flag.  This flag prevents it from doing a fast-forward.  However, when it comes to a point release, the point release will be identical to the previous main release, except with a few commits on top of it that do not branch or anything.  So a FF is fine here.
+ 
 
