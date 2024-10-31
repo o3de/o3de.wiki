@@ -3,9 +3,9 @@
 * [The Goal](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#the-goal)
 * [Making the PR Itself](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#making-the-pr-itself)
 * [How someone else can verify it](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#how-someone-else-can-verify-it)
+* [How to update the existing merge PR](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#how-to-update-the-existing-merge-pr)
 * [Release day](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#release-day)
-* [Merging from Point Release to main](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#rmerging-from-point-release-to-main)
-
+* [Merging from Point Release to main](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#merging-from-point-release-to-main)
 
 ## When to execute
 
