@@ -1,3 +1,12 @@
+## Table of Contents
+* [When to execute](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#when-to-execute)
+* [The Goal](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#the-goal)
+* [Making the PR Itself](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#making-the-pr-itself)
+* [How someone else can verify it](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#how-someone-else-can-verify-it)
+* [Release day](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#release-day)
+* [Merging from Point Release to main](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#rmerging-from-point-release-to-main)
+
+
 ## When to execute
 
 This outline steps through a process which should only be done during a release phase, and CAN only be done with someone with permissions to merge branches into main, which is going to be people primarily involved in release.
