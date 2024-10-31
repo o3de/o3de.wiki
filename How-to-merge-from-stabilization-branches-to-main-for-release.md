@@ -1,3 +1,6 @@
+This document helps the maintainer that is tasked with preparing a PR that will merge stabilization or point release into the `main` branch for a release.
+The goal is to prepare a PR which, if submitted, makes the resulting `main` branch, identical to the stabilization of point release branch, on release day.
+
 ## Table of Contents
 * [When to execute](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#when-to-execute)
 * [The Goal](https://github.com/o3de/o3de/wiki/How-to-merge-from-stabilization-branches-to-main-for-release#the-goal)
@@ -9,7 +12,7 @@
 
 ## When to execute
 
-This outline steps through a process which should only be done during a release phase, and CAN only be done with someone with permissions to merge branches into main, which is going to be people primarily involved in release.
+This outline steps through a process which should only be done during a release phase, and CAN only be done with someone with permissions to merge branches into main, which is going to be people primarily involved in release.  Creating the PR should happen as far ahead of time as possible, and the PR should be tested and AR'd.  You may need a DCO punch thru from someone who has permission.
 
 To be more specific, anyone with any role can make the PR, but it takes a release maintainer to actually push the merge button and accept it.  So the task of creating the PR can be delegated, but not the task of final submission.
 
