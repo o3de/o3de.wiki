@@ -15,8 +15,8 @@ The O3DE documentation does go over this here: https://www.docs.o3de.org/docs/us
 * O3DE's plugin system is driven by "Gems".  A Gem is a plugin for O3DE.  A gem is defined literally as any folder containing a `gem.json` at its root (which gives it a `name` among other properties), as well as `CMakeLists.txt` which declares its contents via the CMake language.
 * Each game project (such as the ones you create by clicking 'create project' in the project manager) has a list of which Gems are active for that project, in its root `project.json` file, as well as an optional list of additional directories to scan for Gems in.  Only when building that project, does O3DE look in those extra project-specific folders.  When you are using the Project Manager GUI to activate / deactivate Gems, the Project Manager GUI is modifying `project.json` on your behalf.
 * A single Gem can contain multiple individual binary modules (that is, `.dll` files, `.so` on linux) meant for different parts of O3DE.  For example, a hypothetical 'Weather' simulation Gem might contain a module meant only for the Editor, which adds components to visualize clouds, so that you can click on them and drag them around while in edit mode... and that same Gem might contain a *different* dynamic library meant for only for the game runtime which simulates cloud evolution as the game runs, but does not contain any 'edit' stuff like draggable gizmos, to keep the runtime small and lean.  The `CMakeLists.txt` file controls what different modules are inside the Gem, what they are called, and which tools load which ones.  The project only decides whether to turn on or off a Gem.  When the Gem is active for a project, the project will follow the instructions in the gem's CMakeLists.txt to make sure the appropriate modules are loaded into the appropriate tools.
+* The actual internal architecture of a gem (in terms of static libraries that share code, APIs, how many modules there are for different tools, etc.) are all up to the person implementing that gem, and can be whatever achieves their goals, but following existing patterns (Like all of the Gems inside the engine/Gems folder) is probably recommended.  
 * Each game project `project.json` file also lists any optional additional directories to search for Gems (which are in addition to the Gems that are in the engine, as well as any additional hand-registered gem in the global O3DE configuration file, usually in your home folder, in the `.o3de` subfolder.
-
 
 So to summarize:
 * Projects list which Gems are active for them as well as folders to search for more gems specific to the project itself in `project.json`
@@ -25,5 +25,20 @@ So to summarize:
 
 ## Step 1 - "Design" the component
 For the sake of getting into this walk-through quickly, I will place the components inside a project.  
+Projects created by the O3DE Project Manager include a project-specific Gem inside their `Gem` folder.  
 
-Projects created by the O3DE Project Manager.
+Given the Background Information above, you can understand how this works via the below exercise:
+
+### Exercise
+
+1. create a project based on the Default Template.  You don't have to build it to follow the next steps, it is enough to just create it.
+2. look at that project's `project.json` file
+3. Notice that `project.json` will have a gem in its 'active gems' list **named the same** as the project.
+4. Notice that `project.json` will have a subfolder called 'Gem' listed as an additional subdirectory to scan for gems.  These paths are relative to the project, so its talking about the `project folder/Gem` subdirectory.
+5. Notice that the project does indeed have a `Gem` subfolder.  That folder has a `gem.json` and a `CMakeLists.txt` in it, which means its a valid Gem.
+6. Notice that the `gem.json` in the Gem subfolder gives the gem the same name as the project.
+
+This all means that when building the project, o3de will read `project.json` and add the `Gem` subfolder of the project to the list of all the places it looks for gems.  It will then step through the list of Gems active for the project, and try to find each one by name, in all the places it looks for gems.   It will find a Gem that matches this name in that subfolder, so it will activate the `CMakeLists.txt` in that folder as part of the build process.
+
+
+
