@@ -1,5 +1,7 @@
 In this document, I create a set of c++ components step by step, and integrate it with O3DE, as a tutorial for others to follow and learn.
 
+This document is not just to give the TLDR bare minimum steps to follow without understanding anything, but instead to guide the person following along with it, with an understanding of how it actually works so that they can make choices for their game and plugins that make sense.
+
 ## End Goal
 * A C++ component which is 'full featured' enough to give someone the basics of common interaction with the engine and tools
 * Somewhat useful component if possible, not a hello world
@@ -27,9 +29,7 @@ So to summarize:
 For the sake of getting into this walk-through quickly, I will place the components inside a project.  
 Projects created by the O3DE Project Manager include a project-specific Gem inside their `Gem` folder.  
 
-Given the Background Information above, you can understand how this works via the below exercise:
-
-### Exercise
+Given the Background Information above, you can understand how this works via the below exercise which is the first step in this walk through:
 
 1. create a project based on the Default Template.  You don't have to build it to follow the next steps, it is enough to just create it.
 2. look at that project's `project.json` file
@@ -40,5 +40,5 @@ Given the Background Information above, you can understand how this works via th
 
 This all means that when building the project, o3de will read `project.json` and add the `Gem` subfolder of the project to the list of all the places it looks for gems.  It will then step through the list of Gems active for the project, and try to find each one by name, in all the places it looks for gems.   It will find a Gem that matches this name in that subfolder, so it will activate the `CMakeLists.txt` in that folder as part of the build process.
 
-
+Projects can contain more than one gem, or zero gems.  
 
