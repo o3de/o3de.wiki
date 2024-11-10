@@ -42,5 +42,19 @@ This all means that when building the project, o3de will read `project.json` and
 Projects can contain more than one gem, or zero gems.  
 
 ### Step 2 - 'Architect' your new component
-In our case, 
+Specifying the basics what you need for your component before you begin can help plan it out.
+
+In our case, I went with a simple component that is theoretically useful and reusable but not particularly complicated - something which has an API, and when triggered, will cause the attached entity to 'flash'.  To be more specific, it will animate a material parameter of the attached entity, when triggered by an EBUS event.
+
+I'll plan for it to take the following parameters
+* Color
+* Material Parameter Name
+* Duration of effect (from activation to it being faded completely)
+
+In order to keep this simple I'm not going to offer options like pulsing/repeating/etc but it would not be hard to do that.
+
+If that was the only effect I wanted, I would not need an editor component.  It doens't technically need to do anything in the editor to function, except offer the above properties.  It can flash in game when triggered.
+
+But, for the purposes of this walkthrough, and for easy tweaking, I want to add a "preview it" option that makes it actually show its effect in the editor.
+
 
