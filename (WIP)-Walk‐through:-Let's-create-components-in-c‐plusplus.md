@@ -2,13 +2,13 @@ In this document, I create a set of c++ components step by step, and integrate i
 
 This document is not just to give the TLDR bare minimum steps to follow without understanding anything, but instead to guide the person following along with it, with an understanding of how it actually works so that they can make choices for their game and plugins that make sense.
 
-## End Goal
+# End Goal
 * A C++ component which is 'full featured' enough to give someone the basics of common interaction with the engine and tools
 * Somewhat useful component if possible, not a hello world
 * Exposed to scripting, ebus, etc.
-* Tools and Game component that does something in the editor when not in "Run in editor" mode.
+* Tools and Game component, so that it does something in the editor when not in "Run in editor" CTRL+G mode.
 
-## Background information before we begin
+## Background Info: Gems, Components, Modules
 
 Components are the primary way to add new functionality to O3DE.  It doesn't matter if what you're making is a new always-on system (Such as an audio backend or service that is globally available) or a single piece of functionality you want to put on a single entity somewhere in a single level, it always starts with a component.   
 
