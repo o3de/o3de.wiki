@@ -10,7 +10,7 @@ This document is not just to give the TLDR bare minimum steps to follow without 
 
 ## Background Info: Gems, Components, Modules
 
-You can skip this section if you understand how O3DE Gems relate to O3DE projects, and how the CMakeLists.txt files work in a Gem.
+You can skip this section if you understand how O3DE Gems relate to O3DE projects, and how the CMakeLists.txt files work in a Gem.  Just create a project to follow along with, and skip straight to `Step 2`.
 
 Components are the primary way to add new functionality to O3DE.  It doesn't matter if what you're making is a new always-on system (Such as an audio backend or service that is globally available) or a single piece of functionality you want to put on a single entity somewhere in a single level, that functionality ends up being in a component, or at least the life cycle of the system is managed by a component.
 
@@ -105,12 +105,12 @@ ly_add_target(
 
 To ease understanding, I'm going to use the example of the Gem I called `ExampleFlash`, so `${Gem_Name}` will resolve to `ExampleFlash` 
 
-The above section declares a `STATIC` library.  On windows this will result in `ExampleFlash.Private.Object.lib`.  On others operating systems, it may end with the `.a` extension instead of `.lib`.  
+The above section declares a `STATIC` library.  On windows this will result in `ExampleFlash.Private.Object.lib`.  On others operating systems, it may end with the `.a` extension instead of `.lib`.  In CMake, things generally avoid mentioning their operating specific file names and prefer to refer to each other by their target name.
 
-It puts it in the `Gem` namespace so this target will be referred to elsewhere (things that depend on it) by its full name `Gem::ExampleFlash.Private.Object`.  
+In this case, it puts it in the `Gem` namespace so this target will be referred to elsewhere (things that depend on it) by its full name `Gem::ExampleFlash.Private.Object`, even though under the hood, on Windows, this will generate a `ExampleFlash.Private.Object.lib` file in the build folder.
 
 The `FILES_CMAKE` section contains `exampleflash_files.cmake` which it will read to get the list of c++ files to compile into this library.
-This file is just a simple list of cpp/h files to compile into that static library
+This file is just a simple list of cpp/h files to compile into that static library.
 
 ```cmake
 set(FILES
@@ -121,9 +121,11 @@ set(FILES
 )
 ```
 
-The `INCLUDE_DIRECTORIES` section lists what include directories are to be declared for this static library.  They are relative to the `CMakeLists.txt` file.  So it specifying just the string `Include` really refers to the folder `Include` in the same folder that the CMakeLists.txt file is in.
+Note that it lists one cpp file to be compiled - `Source/ExampleFlashSystemComponent.cpp` - the rest of them are headers.  For the purpose of compiling things, the header files don't need to be listed here.  But since this is also used to generate Visual Studio or other projects, the header files are included so that they can show up in the project explorer of the IDE for easy access.  Only the CPP file is actually compiled.
 
-The `BUILD_DEPENDENCIES` section lists what other targets to depend on, by the target name.   So this one will depend on `AZ::AzGameFramework` which is a target declared by the engine itself, as well as `Gem::Atom_AtomBridge.Static` which is a gem inside the engine folder.
+The `INCLUDE_DIRECTORIES` section lists what include directories are to be declared for this static library while it is being compiled.  They are relative to the `CMakeLists.txt` file.  So it specifying just the string `Include` really refers to the folder `Include` in the same folder that the CMakeLists.txt file is in.
+
+The `BUILD_DEPENDENCIES` section lists what other targets to depend on, by the target name.   So this one will depend on `AZ::AzGameFramework` which is a target declared by the engine itself, as well as `Gem::Atom_AtomBridge.Static` which is a target inside the Atom gem from the engine folder.  When you specify build dependencies to CMake, the build system figures out what needs to be done to support the build dependency, based on what that target declares itself as.  You merely need to list the dependency by name.
 
 `INCLUDE_DIRECTORIES` and `BUILD_DEPENDENCIES` as well as some other properties that are available declare the visibility (PRIVATE, INTERFACE, or PUBLIC) of the include directory or dependency.  `PRIVATE` means that it applies only to this target being compiled.  `PUBLIC` means that it applies to this target, and also, anything else that depends on this target too (recursively applied).  `INTERFACE` means it only applies to things which use this target, but not the target itself.  In this case, its saying that the `Include` directory is `PUBLIC` and the `BUILD_DEPENDENCIES` are `PRIVATE`.  There can be a mixture.
 
@@ -191,7 +193,7 @@ So the above block is *aliasing* `ExampleFlash.Tools` to the one `ExampleFlash.d
 
 This section is vital, as it is the section that allows the creation of Editor-specific, or Server- or Client- specific dlls containing C++ code just for those executables.  Using Aliases in this manner is also what allows you to re-use the same target (as in, the same `.dll`) for multiple different cases.  In this default project case, it only produces one module, and thus re-uses it for every application.  It is also a `TARGETS` list (so it can list multiple targets, in case the gem splits its functionality into a set of smaller DLLs and they don't all apply in all circumstances.
 
-### End of exercise summary
+### End-of-exercise summary
 
 The default gem we generate when we create a default project:
 * Contains 2 targets
