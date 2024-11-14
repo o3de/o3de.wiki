@@ -10,20 +10,26 @@ This document is not just to give the TLDR bare minimum steps to follow without 
 
 ## Background Info: Gems, Components, Modules
 
-Components are the primary way to add new functionality to O3DE.  It doesn't matter if what you're making is a new always-on system (Such as an audio backend or service that is globally available) or a single piece of functionality you want to put on a single entity somewhere in a single level, it always starts with a component.   
+Components are the primary way to add new functionality to O3DE.  It doesn't matter if what you're making is a new always-on system (Such as an audio backend or service that is globally available) or a single piece of functionality you want to put on a single entity somewhere in a single level, that functionality ends up being in a component, or at least the life cycle of the system is managed by a component.
 
 The O3DE documentation does go over this here: https://www.docs.o3de.org/docs/user-guide/programming/gems/overview/ but I will try to simplify and summarize:
 
-* O3DE's plugin system is driven by "Gems".  A Gem is a plugin for O3DE.  A gem is defined literally as any folder containing a `gem.json` at its root (which gives it a `gem_name` among other properties), as well as `CMakeLists.txt` which declares its contents via the CMake language.
-* Each game project (such as the ones you create by clicking 'create project' in the project manager) has a list of which Gems are active for that project, based on the in its root `project.json` file.  When you are using the Project Manager GUI to activate / deactivate Gems, the Project Manager GUI is modifying `project.json` on your behalf and adding/removing gems from the same list.
-* A single Gem can contain multiple individual binary modules (that is, `.dll` files, `.so` on linux) meant for different parts of O3DE.  For example, a hypothetical 'Weather' simulation Gem might contain a module (`.dll`file ) meant only for the Editor, which adds components to visualize clouds, so that you can click on them and drag them around while in edit mode... and that same Gem might contain a *different* module meant only for the game runtime which simulates cloud evolution as the game runs, but does not contain any 'editor' stuff like mouse click, draggable gizmos.  The `CMakeLists.txt` file controls what different modules are inside the Gem, what they are called, and also which executables (Like the Editor, the Server, Game Runtime, AssetProcessor, etc) loads which ones.  
-* The `project.json` file only specifies the list of Gems to activate for the project, by name.  When the Gem is active for a project, the project will follow the instructions in the gem's `CMakeLists.txt` to make sure the appropriate modules are loaded into the appropriate tools.
-* Each game project `project.json` file also lists any optional additional directories to search for Gems (which are in addition to the Gems that are in the engine, as well as any additional hand-registered gem in the global O3DE configuration file, usually in your home folder, in the `.o3de` subfolder.
+* O3DE's calls its plugins "Gems".  
+* A Gem is defined literally as any folder containing a valid `gem.json` and `CMakeLists.txt` at its root.
+  * The `gem.json` file gives it simple properties like its `gem_name`, simple description, author, license, etc.
+  * The `CMakeLists.txt` file tells the build system how to use it.  Most of the time, this file recurses into additional `CMakeLists.txt` in subfolders.  It does not have to contain build system instructions to build binaries.  
+     * For example, a Gem that only contains art assets and no C++ code might have a very simple `CMakeLists.txt` that just notifies the Asset system that the assets in the gem should be made available to the asset system, and no build system instructions related to compiling C++.
+     * On the other hand, a really complicated Gem's `CMakeLists.txt` might specify several static libraries, dynamic libraries (.so or .dll), and even standalone executables, and also how and when the O3DE ecosystem of applications should load them, and which ones should be loaded where.  The architecture of the internals of the Gem and what it contains is up to the author of the Gem.
 
-So to summarize the above,
-* Projects list which Gems are active for them as well as folders to search for more gems specific to the project itself in `project.json`
-* Gems declare what modules (`.dlls`) exist inside them in their `CMakeLists.txt` scripts.  The same script files declare which parts of O3DE load each module in the Gem (for example, specifying that `Weather.dll` loads in the game runtime while `Weather.Editor.dll` loads in tools).
-* Component C++ code will be compiled into in one or more of those module in the gem.
+* To make a project in O3DE you must create a game project using the Project Manager application, or its CLI.
+* To O3DE, a game project is any folder containing a valid `project.json` and a `CMakeLists.txt` at its root.
+  * The `project.json` file gives it simple properties like its `name`, simple description, author, license, etc.
+  * `project.json` also includes a list *by name* of which Gems should be active for this project.
+  * `project.json` also includes a list *by relative path* of folders containing additional Gems that are project-specific.
+
+* When you tell a project to build, the build system will search for any matching gems that the project wants, in all the known folders where gems are found, including any that are listed in `project.json`.  When it finds a match, it executes that Gem's `CMakeLists.txt` build script as part of building the project.
+* The Gem's `CMakeLists.txt` describes which c++ files (if any) are to be compiled into which libraries (`.dll`, `.so` files), and which libraries should be loaded into which programs that are part of O3DE.  
+  * For example, a 'Weather' gem might inform the build system that `Weather.dll` must load into the game runtime, but `Weather.Tools.dll` must load into the Editor and Material Editor instead.
 
 Given the Background Information above, you can understand how this works via the below exercise which is the first step in this walk through:
 
@@ -32,14 +38,67 @@ Given the Background Information above, you can understand how this works via th
 You can skip this the first step below if you already have an example project you have created using the Project Manager. 
 1. create a project based on the Default Template.  You don't have to build it to follow the next steps, it is enough to just create it.
 2. look at that project's `project.json` file
-3. Notice that `project.json` will have a gem in its 'active gems' list **named the same** as the project.
-4. Notice that `project.json` will have a subfolder called 'Gem' listed as an additional subdirectory to scan for gems.  These paths are relative to the project, so its talking about the `project folder/Gem` subdirectory.
+
+(example below, with `...` ellipsis to skip parts we don't currently care about)
+
+```json
+{
+    "project_name": "ExampleFlash",
+    "version": "1.0.0",
+    ...
+    "external_subdirectories": [
+        "Gem"
+    ],
+    ...
+    "gem_names": [
+        "ExampleFlash",
+        "Atom",
+        "AudioSystem",
+        "CameraFramework",
+        ...
+    ],
+    ...
+}
+```
+
+3. Notice that `project.json` will have a gem in its `gem_names` list **named the same** as the project, `ExampleFlash` in the above snippet.
+4. Notice that `project.json` will have a subfolder called 'Gem' listed in `external_subdirectories` - this is the extra folders for the build system to scan for gems that are project specific.  These paths are relative to the project, so `"Gem"` means its talking about the `project folder/Gem` subdirectory.
 5. Notice that the project does indeed have a `Gem` subfolder.  That folder has a `gem.json` and a `CMakeLists.txt` in it, which means its a valid Gem.
 6. Notice that the `gem.json` in the Gem subfolder gives the gem the same name as the project.
 
-This all means that when building the project, o3de will read `project.json` and add the `Gem` subfolder of the project to the list of all the places it looks for gems.  It will then step through the list of Gems active for the project, and try to find each one by name, in all the places it looks for gems.   It will find a Gem that matches this name in that subfolder, so it will activate the `CMakeLists.txt` in that folder as part of the build process.
+```json
+{
+    "gem_name": "ExampleFlash",
+    ...
+}
+```
 
-Projects can contain more than one gem, or zero gems.  
+This all means that when building the project, o3de will read `project.json` and add the `Gem` subfolder of the project to the list of all the places it looks for gems.  It will then step through the list of Gems active for the project (`gem_names` property) and try to find each one by name, in all the places it looks for gems.   It will find a Gem with the matching name as expected, so it will activate the `CMakeLists.txt` in that folder as part of the build process.
+
+Note that this gem could have been called anything.  It did not have to be named the same as the project, and it did not have to be in a folder called `Gem`.  
+
+Projects can also contain more than one gem, or even zero gems.
+
+7. Now let's look at the `CMakeLists.txt` for the gem for curiosity's sake.  The important lines are where it declares `targets`.  Targets are how CMake declares things like executables, `dll` or `so` files, or `lib` or `.a` static libraries.  
+
+```cmake
+# The ${gem_name}.Private.Object target is an internal target
+# It should not be used outside of this CMakeLists.txt
+ly_add_target(
+    NAME ${gem_name}.Private.Object STATIC
+    NAMESPACE Gem
+    FILES_CMAKE
+        exampleflash_files.cmake
+        ${pal_dir}/exampleflash_${PAL_PLATFORM_NAME_LOWERCASE}_files.cmake
+    INCLUDE_DIRECTORIES
+        PUBLIC
+            Include
+    BUILD_DEPENDENCIES
+        PRIVATE
+            AZ::AzGameFramework
+            Gem::Atom_AtomBridge.Static
+)
+```
 
 ### Step 2 - 'Architect' your new component
 Specifying the basics what you need for your component before you begin can help plan it out.
