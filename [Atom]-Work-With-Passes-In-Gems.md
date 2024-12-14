@@ -1,12 +1,19 @@
-TL;DR gems can have their own pass templates mappings which contains their own pass templates but they also response to load them; gems can use override FeatureProcessor::AddRenderPasses() (~~FeatureProcessor::ApplyRenderPipelineChange()~~) function to make modifications to main (default) render pipeline.
+**Gems** and **Game Projects** can have their own Passes and Render Pipelines by providing their own Pass Template Mappings(s) assets. Pass Template Mapping assets must have extension `*.azasset`.  
+There are two mechanisms to load Pass Template Mappings:  
+1- Data-Driven (No C++): By creating asset-cache relative files with the following naming convention:  
+1.1- For Gems: <GEM ROOT PATH>/Assets/Passes/<GemName>/AutoLoadPassTemplates.azasset  
+1.2- For Game Projects: <PROJECT ROOT PATH>/Assets/Passes/<ProjectName>/AutoLoadPassTemplates.azasset  
+1.3- For Game Projects: <PROJECT ROOT PATH>/Passes/<ProjectName>/AutoLoadPassTemplates.azasset  
+  
+2- With C++: By having your own System Component, which creates its own instance of `RPI::PassSystemInterface::OnReadyLoadTemplatesEvent::Handler` and during `SystemComponent::OnActivate()` registers the event handler with `RPI::PassSystemInterface::Get()->ConnectEvent(handler)`.  
+  
+Additionally if your Gem or Game Project wants to inject custom Passes into other Render Pipelines, for example, the Main Render Pipeline, then it most do so with C++. Your `FeatureProcessor` most override the `AddRenderPasses()` method.
 
-# Load Pass Template Mappings
+# Details About Loading Pass Template Mappings With C++ (Optional).
+  
+The Pass System needs to have a Pass Template (*.pass asset) for each Pass before being able to instantiate a Pass. All Pass Templates must have a unique name (a string) to avoid name collision. Pass Template Mappings are assets with extension (*.azasset), which connect  the names to Pass Template (*.pass) assets.
 
-The Pass System need to have pass template data for a specified pass template name to create a pass from the pass template. The names to pass template assets mapping information is from loading a pass template mappings asset (azasset).
-
-For gems which have their own pass template assets, they could create their own pass template mappings file(s). And they should be responded to load these files.
-
-The pass template mappings files should be loaded before the RenderPipelines which may use their pass templates are created. To load the pass template mappings at earliest time when it's possible, a RPI::PassSystemInterface::OnReadyLoadTemplatesEvent::Handler can be added to the gem's system component.
+The Pass Template Mapping(s) files should be loaded before the RenderPipelines. The best way is to have your own SystemComponent::OnActivate() do the registration. The SystemComponent should creates its own instance of `RPI::PassSystemInterface::OnReadyLoadTemplatesEvent::Handler` and during `SystemComponent::OnActivate()` registers the event handler with `RPI::PassSystemInterface::Get()->ConnectEvent(handler)`.
 
 For example, the Atom Feature Common gem adds a  m_loadTemplatesHandler in its CommonSystemComponent.
 ```Cpp
