@@ -2,7 +2,7 @@
   
 There are two mechanisms to load Pass Template Mappings:    
 1- Data-Driven (No C++): By creating asset-cache relative files with the following naming convention:  
-1.1- For Gems: <GEM ROOT PATH>/Assets/Passes/<GemName>/AutoLoadPassTemplates.azasset  
+1.1- For Gems: \<GEM ROOT PATH\>/Assets/Passes/\<GemName\>/AutoLoadPassTemplates.azasset  
 1.2- For Game Projects: <PROJECT ROOT PATH>/Assets/Passes/<ProjectName>/AutoLoadPassTemplates.azasset  
 1.3- For Game Projects: <PROJECT ROOT PATH>/Passes/<ProjectName>/AutoLoadPassTemplates.azasset  
   
