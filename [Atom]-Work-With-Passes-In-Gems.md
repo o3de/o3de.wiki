@@ -1,5 +1,6 @@
 **Gems** and **Game Projects** can have their own Passes and Render Pipelines by providing their own Pass Template Mappings(s) assets. Pass Template Mapping assets must have extension `*.azasset`.  
-There are two mechanisms to load Pass Template Mappings:  
+  
+There are two mechanisms to load Pass Template Mappings:    
 1- Data-Driven (No C++): By creating asset-cache relative files with the following naming convention:  
 1.1- For Gems: <GEM ROOT PATH>/Assets/Passes/<GemName>/AutoLoadPassTemplates.azasset  
 1.2- For Game Projects: <PROJECT ROOT PATH>/Assets/Passes/<ProjectName>/AutoLoadPassTemplates.azasset  
