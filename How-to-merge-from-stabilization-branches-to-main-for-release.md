@@ -90,6 +90,12 @@ git checkout upstream/stabilization/2409 -- <full path to file that showed up in
 You can continue to issue `git diff --staged upstream/stabilization/2409` periodically until no diffs show up
 Having this show no output literally means that someone grabbing this PR or merging it would have no differences between stabilization, which is the goal here.
 
+Once ready, you can make your commit.
+```
+git commit --signoff
+```
+Use an appropriate commit message
+
 8. Upload the commit to your fork.
 ```
 git push origin
