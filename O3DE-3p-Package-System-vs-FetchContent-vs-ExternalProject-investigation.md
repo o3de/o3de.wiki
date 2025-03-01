@@ -63,7 +63,7 @@ This blows ASAN up in a number of ways -
 
 It is notable that of all the libraries used in O3DE, only OpenMesh is used in such a manner that triggers such an ASAN problem.  Nobody else actually uses the STL in such a way as vector or string code is called in VS2019 STL in one usage and VS2022 in another.  However, its a legit usage of the OpenMesh library - its designed to templatize in such a manner, and because of this, some of the code has to be generated in your own module, such as constructors, of these novel compound types and so on.  But methods on the baseclasses will be invoked in the library itself, especially inlines.  
 
-This infers that usage of OpenMesh has to be made safe in terms of STL usage and compiler flags, and there's basically 3 ways to do this
+This infers that usage of OpenMesh has to be made safe in terms of STL usage and compiler flags, and there's basically 4-ish ways to do this
 A) Make the entire engine use the same compile options and flags that OpenMesh uses
 B) Make OpenMesh use the same compile options and flags that the Engine uses
 C) Make a custom wrapper library around openmesh that does not allow any leakage of STL usage between modules, which is compiled with the same flags as OpenMesh, and then make sure all its reachable interfaces are not templatized, do not generate code, etc.   An example of C) would be to create a special O3DE-OpenMesh library that does all that template stuff, declares all the types and so on, but has a public API that uses concrete finalized "O3DEMesh" types or something, wrapping every possible OpenMesh api.
@@ -74,4 +74,6 @@ There is a global flag that can be set to make it so that ASAN does not add any 
 
 However, this flag would only allow VS2022- STL compiled without ASAN to be loaded and used in a VS2022 module that did have ASAN enabled, without it throwing a linker error about the 2 different STLs having different flags.  It does not solve the problem of VS2019 STL being used mixed with VS2022 STL.  And similar for linux different versions of STL for different clangs and gccs.
 
-C) Is, frankly, just too much work
+C) Is, frankly, just too much work, and defeats the purpose of using an actual 3p library whos primary superpower is that it lets you have flexible custom Vertex, Face, Edge, halfEdge and other structures kept in your own native format so there is no conversion.  instead of option C), if you're going down that path, you may as well discard OpenMesh and switch to another 3rd party library that uses a pure C api, or uses a fixed, internal "Vertex", "Face", "edge" type and you just copy the data out of those structures back and forth.  Of course, OpenMesh was chosen because the use case in WhiteBox is a fully dynamic mesh situation where the mesh is being deformed, moved, faces are being added, edges reworked, etc.  
+
+That leaves B).
