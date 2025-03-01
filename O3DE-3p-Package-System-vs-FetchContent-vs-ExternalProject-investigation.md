@@ -96,3 +96,29 @@ If we really wanted this to work, we'd have to have a seperate 3p package for ev
 This quickly becomes infeasable due to permutation spam.
 
 ### FetchContent for OpenMesh
+I successfully implemented a FetchContent approach for OpenMesh, but there are a lot of edge cases to consider.  I still think for OpenMesh in particular, FetchContent is probably the correct approach here, purely due to the STL issue.  If it wasn't for that, I would stick with 3p packages.
+
+The main issue is that when using fetchcontent, unless you are willing to rewrite the entire build script for a target, you have to run their own build scripts, inline with your build scripts, as if it were your own, just being "included", and everything in there will execute... now, cmake is designed for this, and a well-behaved build script will do things like check if they are an embedded project and not do certain things if they are.  OpenMesh is such a fairly well behaved script, but there are edge cases.
+
+Most notably, the following edge cases had to be dealt with for fetchcontent in OpenMesh:
+* OpenMesh does not compile at warning level 4 + warnings as errors.  In the 3p package, of course, its built in isolation and warnings are not turned to level 4.  In fetchcontent, it embeds it in the project, so it uses the same everything that O3DE does.  Which includes warnings as errors, W4.
+    * Solved by calling `target_compile_options` on the OpenMesh targets, turning off warnings, etc.
+* OpenMesh assumes `-fvisibility=default`.  O3DE changes it to `hidden`, which makes it export nothing into its library.
+    * Solved by calling `target_compile_options` on the OpenMesh targets, turning it to default just for them.
+* OpenMesh uses exceptions.  O3DE turns them off.
+    * Same solution.  Turned it on to use exceptions, and did so in a way that modules using it would also get exceptions recursively.  Only WhiteBox.Editor module uses it, so it does not spread far, and certainly not into the runtime.
+* OpenMesh's own CMake scripts had a number of issues on them in our version (8.1) which required an upgrade to 11.0, which fixed most of them.
+    * Solved via implementing a special patch function that can detect if a patch is already applied and upgrading to 11.0.
+* OpenMesh uses its own special build system which is known as VCI https://gitlab.vci.rwth-aachen.de:9000/cmake/cmake-library which tends to print things out in the console, which we don't want.
+    * Solved via `set(CMAKE_WARN_DEPRECATED OFF CACHE BOOL "" FORCE)`  as well as `set(CMAKE_MESSAGE_LOG_LEVEL ERROR)` scoped around the block that fetches and runs it (restored again after)
+* OpenMesh's VCI build system only obeys "Build static libraries only" on win32.  Even setting `OPENMESH_BUILD_SHARED=OFF`, all usage of that variable inside thier build scripts are encased in a `if (WIN32)` block.  This means on linux, it always makes a shared library called OpenMeshCore AND a static library called OpenMeshCoreStatic.  But on windows, since we pass that flag, it doesn't make an OpenMeshCoreStatic library, only a OpenMeshCore library.  We want the static library.
+    * Solved by checking for a `OpenMeshCoreStatic` library, and if present, making sure that our `3rdParty::OpenMesh` target was an alias of that one instead of `OpenMeshCore`
+* For some reason, they invoke install() only on `OpenMeshCore` - which means the static library if present is never copied to the install tree.  This may be a bug in their cmake scripts or intentional, either way...
+    * Solved by calling ly_install if the static target is present.
+
+Ultimately, not too much work, but it does highlight the strengths and weaknesses of using FetchContent.
+* You have to understand and know exactly what the foreign build files are doing.  You must essentially read and understand their own build system.  For every package.
+* Any command that the foreign build files do, you can't avoid calling them unless the foreign build scripts are nice enough to define a configuration variable like "DONT_DO_THING_X".  Many do - but not always.  For example, on linux, OpenMesh unconditionally calls `install(OpenMeshCore)` which is a shared library.  This results in `OpenMeshCore.so` unconditionally ending up in install/lib in an o3de installer.  we don't need it.  Its not wrong to ship it, but there's no way to turn it off because the build script doesn't provide the option to do so.  Note that we could patch the build script.  But is it worth it?
+* Patching and testing patches IS a lot easier with fetchcontent.
+* It builds as normal targets in your own source, so you can browse the source, put breakpoints, etc.  It does cost you compile time though.
+* It will always have the same compile flags - sort of.  Its still running their CMake, and their cmake can still do whatever it wants.  For example, the OpenMesh build system doesn't understand Ninja Multi-Config, or any multi-config, really, so it assumes its release.  However, because we set specific compiler flags based on config at a global level, it still works as intended.
