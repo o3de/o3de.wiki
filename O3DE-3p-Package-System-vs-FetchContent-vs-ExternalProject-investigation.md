@@ -65,8 +65,8 @@ It is notable that of all the libraries used in O3DE, only OpenMesh is used in s
 
 This infers that usage of OpenMesh has to be made safe in terms of STL usage and compiler flags, and there's basically 4-ish ways to do this
 A) Make the entire engine use the same compile options and flags that OpenMesh uses
-B) Make OpenMesh use the same compile options and flags that the Engine uses
-C) Make a custom wrapper library around openmesh that does not allow any leakage of STL usage between modules, which is compiled with the same flags as OpenMesh, and then make sure all its reachable interfaces are not templatized, do not generate code, etc.   An example of C) would be to create a special O3DE-OpenMesh library that does all that template stuff, declares all the types and so on, but has a public API that uses concrete finalized "O3DEMesh" types or something, wrapping every possible OpenMesh api.
+B) Make a custom wrapper library around openmesh that does not allow any leakage of STL usage between modules, which is compiled with the same flags as OpenMesh, and then make sure all its reachable interfaces are not templatized, do not generate code, etc.   An example of C) would be to create a special O3DE-OpenMesh library that does all that template stuff, declares all the types and so on, but has a public API that uses concrete finalized "O3DEMesh" types or something, wrapping every possible OpenMesh api.
+C) Make OpenMesh use the same compile options and flags that the Engine uses
 
 A) is infeasable.   Sort of.
 
@@ -74,6 +74,25 @@ There is a global flag that can be set to make it so that ASAN does not add any 
 
 However, this flag would only allow VS2022- STL compiled without ASAN to be loaded and used in a VS2022 module that did have ASAN enabled, without it throwing a linker error about the 2 different STLs having different flags.  It does not solve the problem of VS2019 STL being used mixed with VS2022 STL.  And similar for linux different versions of STL for different clangs and gccs.
 
-C) Is, frankly, just too much work, and defeats the purpose of using an actual 3p library whos primary superpower is that it lets you have flexible custom Vertex, Face, Edge, halfEdge and other structures kept in your own native format so there is no conversion.  instead of option C), if you're going down that path, you may as well discard OpenMesh and switch to another 3rd party library that uses a pure C api, or uses a fixed, internal "Vertex", "Face", "edge" type and you just copy the data out of those structures back and forth.  Of course, OpenMesh was chosen because the use case in WhiteBox is a fully dynamic mesh situation where the mesh is being deformed, moved, faces are being added, edges reworked, etc.  
+B) Is, frankly, just too much work, and defeats the purpose of using an actual 3p library whos primary superpower is that it lets you have flexible custom Vertex, Face, Edge, halfEdge and other structures kept in your own native format so there is no conversion.  instead of option B), if you're going down that path, you may as well discard OpenMesh and switch to another 3rd party library that uses a pure C api, or uses a fixed, internal "Vertex", "Face", "edge" type and you just copy the data out of those structures back and forth.  Of course, OpenMesh was chosen because the use case in WhiteBox is a fully dynamic mesh situation where the mesh is being deformed, moved, faces are being added, edges reworked, etc.  
 
-That leaves B).
+So what about C), making sure that the OpenMesh library matches the environment you're using.
+
+We have three ways to do that (FetchContent, 3p Package System, and ExternalProject), as listed above.  How can each be approached
+
+### ExternalProject for OpenMesh
+Doesn't really make sense, if the goal is to use the same compiler flags.  By definition, ExternalProject sub-shells with a completely blank environment, to build in isolation, for the purpose of NOT polluting the sub-target with parent environment flags.  Doing it with ExternalProject could at least guarintee the same compiler, but there is a lot of extra complexity with ExternalProject dependencies in general.
+
+For something like this, we actually prefer if it used as much of the engine's compile architecture and compile flags as possible.  One way to achieve this would be to ExternalProject it, and manually copy as much of the compiler flags as possible across.  This is essentially like creating a whole new build system for the external project that duplicates a lot of what O3DE does in its normal build system set up to sync the two.
+
+Theoretically, for packages that are NOT OpenMesh, that do benefit from an isolation build (ie, don't matter to have exactly the same sanitizer flags and stuff), especially standalone C packages, the ExternalProject setup might be ideal - that is, we could probably just copy the build script from the https://github.com/o3de/3p-package-source repo into O3DE, and use it in an isolated ExternalProject to construct the package locally.  At least then the compiler would likely be the same.  
+
+### 3p System for OpenMesh
+If we really wanted this to work, we'd have to have a seperate 3p package for every STL version with every compiler flag permutation.  This would mean at least having
+* VS2019 (Debug, Release)
+* VS2022 (Debug, Release, ASAN debug, ASAN release)
+* Linux and mac, every version of every stl for each of GCC/clang with and without ASAN.
+
+This quickly becomes infeasable due to permutation spam.
+
+### FetchContent for OpenMesh
