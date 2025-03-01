@@ -29,12 +29,49 @@ The way O3DE uses these packages is that when it realizes it needs a package, it
 
 ## FetchContent
 
-FetchContent is another 
+FetchContent is another normal part of cmake https://cmake.org/cmake/help/latest/module/FetchContent.html not an invention by O3DE.
 
-During this, though a few interesting cases fell out, and one is the case of OpenMesh, as in https://www.graphics.rwth-aachen.de/software/openmesh/
+When you invoke the FetchContent_xxxx commands, it is very similar to the steps for making a 3p - you give them the git url to fetch the source code from, you give it any patch you'd like to apply, and you have a chance to set any defines and so on before/during/after.
 
-OpenMesh is used privately by the WhiteBox gem, which is a gem that lets you sculpt meshes via moving verts, splitting faces, extruding, and so on, directly in O3DE.  Its an impressive library, but one of the things that most makes it stand out is that its a c++ interface that allows you to deeply customize its internal data structures to use YOUR types.  So for example, you can tell it that the vertices are AZ::Vector3 vertices, and via template magic, that is what happens internally.
+The difference though, is that FetchContent on source code will cause the source code to be pulled into your project during configure, and built during compile.  The targets inside the 3p library will appear as if they are targets in your project, ie, alongside your own targets, you will see theirs, and they will compile as part of your compilation tree.  Essentially, CMake is downloading the 3rd party source code, patching it, and then executing the CMakeLists.txt (or a different script of your choosing, should you supply it) to generate targets, which then get embedded in your normal compile step.  Specifically, the building of these targets happens during your build phase, amongst your other built targets, not during configure.
 
-The way O3DE uses OpenMesh is via the 3p System, which allows the download of pre-built 3p libraries (so in .so, .lib, .a, binaries already compiled) in a xz (xzip) package.  It is your typical package system, where a file in the root of the package describes it, its license, and so on, and also each package always contains a CMake `FindXXXXX.cmake` file, which allows cmake to just call `find_package(XXXXX)` (so like `find_package(OpenMesh)`) to declare all the dependencies and targets.
+## ExternalProject
 
-OpenMesh is interesting here in that its nature (you can use your
+Externalproject is another normal part of cmake, https://cmake.org/cmake/help/latest/module/ExternalProject.html
+
+Unlike FetchContent, which generates targets in your build tree with the same compile options and linker options as the rest of your code, FetchContent is isolated in its own build and compile.  Its very similar to FetchContent in that you can specify a github repo to download and patch, and a build script to execute (or just let it use cmake), and so on, but the build is isolated entirely.  
+
+Note that the build still happens during the build phase - so you still have to (in windows) go into visual studio and trigger a build, for these ExternalProject compiles to happen, but when they do, they are executed by **custom commands** that launch a new shell instance, and run a new CMake or whatever script you supply, to build in complete isolation.  None of your project's compile flags and other things are necessarily transferred over, and its essentially like just manually downloading the 3p library source, and compiling it separately.  You then have to figure out how to use it, ie, make Find files, or declare targets, or do whatever to import it, depending on how its built.
+
+## Enter OpenMesh
+
+OpenMesh, as in https://www.graphics.rwth-aachen.de/software/openmesh/
+
+OpenMesh is used privately by the WhiteBox gem, which is a gem that lets you sculpt meshes via moving verts, splitting faces, extruding, and so on, directly in O3DE.  Its an impressive library, but one of the things that most makes it stand out is that its a c++ interface that allows you to deeply customize its internal data structures to use YOUR types.  So for example, you can tell it that the vertices are AZ::Vector3 vertices, and via template magic, that is what happens internally, so there's no "converting from non-native to native" data structures.  You can use your own Vector<> your own unordered_set, your own index and vertex and face types, etc.
+
+OpenMesh currently uses the classic 3p system in O3DE, so its a zip package prebuilt.  OpenMesh was compiled using the lowest supported VC that we have, VS2019 I believe, for maximum compatibility with older toolchains and studios.
+
+This works fine, right up until you try to use Address Sanitizer on it.  The problem is, Address Sanitizer is a compiler flag.  You build your code (especially on windows) with Address Sanitizer enabled, and it changes a bunch of defines, adds hooks in, to intercept malloc and so on.  Especially in the case of the STL, special additional things are done inside <vector> and <string> to detect common problems.
+
+OpenMesh uses heavy template code gen to support its dynamic typing system (the Mesh class is defined by the user, and mostly exists via template manipulation so that you can substitute your own Vertex / Face / Edge classes in), which essentially results in leaking STL object manuipulation, notably, vector<int> option flags, straddling partially across its code and user code in the other module.  
+
+This means that your heavily templated object runs *some* of STL code from YOUR version (vs2022) of STL with Address Sanitizer enabled, and *some* STL baked deeply inlined into the OpenMesh library, from VS2019, without Asan, on the same STL structures.
+
+This blows ASAN up in a number of ways - 
+* its probably just straight up memory corruption for real, as the sizeof some microsoft STL structures between VS2019 "with nothing" and VS2022 "with Asan" are not the same size, and notably vector and string specifically contain new asan-related tracking structures and things in vs2022.
+* The STL library itself is probably not the same between vs2019 and vs2022.  The standard controls what happens when you call certain functions like push_back and so on, but it doesn't control how the STL implementation actually achieves it internally, allowing for different actual object layout and such.  
+
+It is notable that of all the libraries used in O3DE, only OpenMesh is used in such a manner that triggers such an ASAN problem.  Nobody else actually uses the STL in such a way as vector or string code is called in VS2019 STL in one usage and VS2022 in another.  However, its a legit usage of the OpenMesh library - its designed to templatize in such a manner, and because of this, some of the code has to be generated in your own module, such as constructors, of these novel compound types and so on.  But methods on the baseclasses will be invoked in the library itself, especially inlines.  
+
+This infers that usage of OpenMesh has to be made safe in terms of STL usage and compiler flags, and there's basically 3 ways to do this
+A) Make the entire engine use the same compile options and flags that OpenMesh uses
+B) Make OpenMesh use the same compile options and flags that the Engine uses
+C) Make a custom wrapper library around openmesh that does not allow any leakage of STL usage between modules, which is compiled with the same flags as OpenMesh, and then make sure all its reachable interfaces are not templatized, do not generate code, etc.   An example of C) would be to create a special O3DE-OpenMesh library that does all that template stuff, declares all the types and so on, but has a public API that uses concrete finalized "O3DEMesh" types or something, wrapping every possible OpenMesh api.
+
+A) is infeasable.   Sort of.
+
+There is a global flag that can be set to make it so that ASAN does not add any extra housekeeping to the microsoft STL <string> and <vector> classes (and only those!).  That housekeeping seems to mainly be used to help get more information when a problem does occur.  Turning this flag on would prevent <string> and <vector> from having that extra housekeeping and make it slightly harder if a problem does occur, to pinpoint it.  But it still keeps iterator debugging, overflow detection, all the rest.  You don't lose, as far as I can tell, the ability to detect problems, just to narrow what caused them easier, if and only if, <string> and <vector> are involved.  Which, in O3DE, they are not.  We use a custom AzStd::string and vector class.  So setting this flag would actually impact very little in O3DE.
+
+However, this flag would only allow VS2022- STL compiled without ASAN to be loaded and used in a VS2022 module that did have ASAN enabled, without it throwing a linker error about the 2 different STLs having different flags.  It does not solve the problem of VS2019 STL being used mixed with VS2022 STL.  And similar for linux different versions of STL for different clangs and gccs.
+
+C) Is, frankly, just too much work
