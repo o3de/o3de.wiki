@@ -43,7 +43,7 @@ Unlike FetchContent, which generates targets in your build tree with the same co
 
 Note that the build still happens during the build phase - so you still have to (in windows) go into visual studio and trigger a build, for these ExternalProject compiles to happen, but when they do, they are executed by **custom commands** that launch a new shell instance, and run a new CMake or whatever script you supply, to build in complete isolation.  None of your project's compile flags and other things are necessarily transferred over, and its essentially like just manually downloading the 3p library source, and compiling it separately.  You then have to figure out how to use it, ie, make Find files, or declare targets, or do whatever to import it, depending on how its built.
 
-## Enter OpenMesh
+## Case study: OpenMesh library.
 
 OpenMesh, as in https://www.graphics.rwth-aachen.de/software/openmesh/
 
@@ -122,3 +122,108 @@ Ultimately, not too much work, but it does highlight the strengths and weaknesse
 * Patching and testing patches IS a lot easier with fetchcontent.
 * It builds as normal targets in your own source, so you can browse the source, put breakpoints, etc.  It does cost you compile time though.
 * It will always have the same compile flags - sort of.  Its still running their CMake, and their cmake can still do whatever it wants.  For example, the OpenMesh build system doesn't understand Ninja Multi-Config, or any multi-config, really, so it assumes its release.  However, because we set specific compiler flags based on config at a global level, it still works as intended.
+
+## Comparison of each approach (Conclusions)
+
+This document is not actually arguing for any given approach.  I think all three have their place in the O3DE ecosystem.  But some are better tools for specific jobs.  Below I will only be listing the things that *differ* between the approaches.
+
+### 3p Package System
+* Binaries are pre-built, users of O3DE, even those compiling from code, never build these
+   * Pro:  Build Times for those compiling from code are diminished.  For most packages, this is just a few seconds, and only once.  But for big packages like Qt, or Python, it can shave hours off.
+   * Pro:  Companies can host their own 3p binary blobs and add their own server(s) to pull from, like Cesium did.  This might especially be useful in circumstances where the company intends NOT to release source.
+   * Con:  Its a bit mysterious - these are 'blobs of binaries' you have to trust from a CDN.  This can rub some the wrong way, mitigated by the fact that the sources to generate them are public and they can build their own.
+   * Con:  You have to pre-build every permutation for every circumstance.  Windows Debug, Windows Release, Linux Debug, Linux Release, Mac Debug, Mac Release, etc.  You have to have the knowledge and ability to craft build scripts for all of those.  In cases where there are too many permutations due to compile flags, it can become overwhelming.
+   * Con:  Debugging through these, managing the sources, symbols, etc, can be difficult.  For example, MCPP does not come with any debug symbols, so when it crashes, its a mystery crash, that cannot be stepped into.
+   * Con:  Working on a new platform or architecture (like mac aarch64 or a console or something) means making new packages for every single third party dependency.
+   * Con:  Adds one more point of failure - ie, being able to install the installer, but having the CDN fail or something.
+
+* Builds are isolated
+   * Pro:  Even a really badly misbehaving weird build system that only knows how to build itself with some obscure build tool can be used, even if it means just running the build tool, seeing what it outputs and where, and then writing a custom script to copy files into the structure you want.  Each build is isolated, can be hosted in Docker or something, and won't affect O3DE's build environment.
+   * Con:  Permutation explosion for build flags.
+   * Con:  If we need to globally update something in O3DE's build options which is incompatible, all 3p binaries would have to be rev'd.
+
+* The process is somewhat disconnected, with many barriers to pass thru
+   * Pro:  This helps prevent mistakes as a maintainer has to sign off on numerous steps and helps put the brakes on things like new 3ps creeping in.
+   * Con:  The many steps do make it a lot more onerous to make simple upgrades to existing 3p libraries such as incrementing their revision.
+   * Con:  Testing your changes as you work on a 3p is kind of a pain, as you have to essentially constantly rebuild the package, deploy it somewhere, and then go to o3de, update it to point at the package, fetch it again, only to find a mistake and start over.
+   * Con:  All a maintainer sees in o3de's repo when a 3p does change is a change in a hash to a version to grab.  Its actually difficult to verify whats in there.  A one line change in O3DE PR with not a lot of "whats going on behind it" except for the explanation in the PR text.
+
+* Parts of the 3p system are inventions by O3DE.
+   * Con:  This is "yet another package system" syndrome.  Although the implementation of it is as lightweight as possible (it literally just makes a zip file with a manifest file at the root) and the usage of it on the o3de side is lightweight (just downloads the package using cmake's built in download and unzip facility) it can still be a barrier to entry to contributors who know cmake to have to learn "Yet another package system".
+
+Ideal for large libraries that take a long time to compile, or are very complicated to compile or need very special custom treatment or post-compile steps to assemble them, as well as small but fundamental libraries (Zlib for example) that you want to use to compile all the other big ones in the package system, with the same exact settings and flags. 
+
+### ExternalProject
+* Builds as a custom build step during project build
+   * Pro:  Isolated build also, so there's no way the engine can affect it nor can it affect the engine except in ways you manually choose to do.
+   * Con:  Pretty much all the downsides of in-code build, but without the benefits of a prebuilt 3p package in terms of avoiding the time.
+   * Con:  Most example usages involve making your own project an Externalproject too, which depends on the other Externalprojects, so its kind of an architectural change that O3DE isn't suited for.
+   * You have to essentially do the same work that the 3p package build script has to do in terms of, after the project finishes building in its isolated environment, setting up targets, creating/running Find scripts, and so on.  
+   * Pro:  There's a chance that it works on new platforms, with little or no change, since a lot of the architecture settings come from examining the platform its building on.
+
+Ideal: Unknown.  I can't really think of a library that would work better as Externalproject than 3p or FetchContent in the context of O3DE.
+
+### FetchContent
+
+* Runs the cmake scripts directly inside the project they're in, as if they are part of the project with the same build flags and settings as the project
+  * Pro:  They inherit all the compiler flags of the surrounding project, settings, architecture, toolchain, build type, everything, so tools like Address Sanitizer can be toggled on and off and code will rebuild as appropriate.
+  * Pro:  Overhead is minimal, and its often faster to download sourcecode than binary since source is so much smaller
+  * Pro:  source can be gotten from the original author, and verified
+  * Pro:  Updating to a new version of an existing library is a PR that shows the changes involved (new git version, tag, etc) and any changes to any patches or o3de code required, in one change, easy to cherry pick or merge.
+  * Pro:  Libraries can Just Work on unknown or new platforms or architecture, since they compile with the same flags as the rest of the code.  Nobody has to make a special new build script.  the same one might work for all platforms, which can result in far less maintennence cost.
+  * Pro:  Does not actually affect the installer version - that is, they still ship with the prebuilt libraries, just as part of the installer, instead of fetched separately from CDN.
+  * Pro:  Since the source is right there, symbols are available in all situations where engine source symbols are available for stepping and debugging.
+  * Con:  Some of the compile flags for your project might not be compatible with the 3p library and you may need to tweak it
+  * Con:  the library builds as part of your project, that means increased build times (by however long it takes!) on clean builds.  Use only for small libraries!
+  * Con:  The build script of the library in question is run inside your own build script.  If it is written poorly (modifying global flags and so on), it can cause side effects.  If it doesn't come with a lot of options to turn things off, it might make too many targets, or targets you don't want, like tests.
+  
+* Fetchcontent is fairly well understood and widely used in CMake, its not an invention of O3DE.
+  * Pro: Lots of examples and such out there.  Cmake people seeing it will understand it and there's no hidden magic package system.
+
+Perfect for:  header-only libraries, which remove all of the cons!
+
+Ideal for:  Smaller, quicker compiling libraries whos cmake scripts are fairly standard.
+
+Required for: Libraries coded in ways that mean that the library MUST have the same version of the compiler / STL / compiler flags as the engine using it.
+
+I'd recommend we move the following libraries to fetchcontent over time:
+* assimp (may be too large)
+* cityhash
+* freetype
+* googlebenchmark
+* libsamplerate
+* mcpp (or use something else)
+* mikkelsen (if still used?)
+* Open mesh (In progress)
+* RapidJson
+* RapidXML
+* xxhash
+* astc-encoder
+* Squish-CCR (still used???)
+* vulkan-validationlayers
+
+The following would be nice but other 3p that will not be moving to fetchcontent depend on them:
+* zlib
+* lz4
+* png
+* expat
+* freetype
+* poly2tri (is still useD?)
+* pybind11
+* SQLITE
+* tiff
+* OpenEXR
+* OpenSSL
+
+The following take too long and/or are too complicaed to compile to use them inline
+* AZSLC (?) is it?
+* DirectXShaderCompilerDxc
+* ISPCTexComp
+* Lua
+* NvCloth
+* OpenImageIO
+* PhysX4 and Physx5
+* Python
+* Qt
+* SPIRVCross
+* V-hacd
