@@ -227,3 +227,41 @@ The following take too long and/or are too complicaed to compile to use them inl
 * Qt
 * SPIRVCross
 * V-hacd
+
+## Installer peculiarities
+
+The usage of a 3rd party package in code does not necessarily mean that the 3rd party library needs to be downloaded or used when a user builds using a pre-built installer of O3DE.
+
+For example, suppose you had a 3rd Party Library consisting of
+* 3rdParty/MyStuff/Code/MyStuff.cpp
+* 3rdParty/MyStuff/include/MyStuff/MyStuff.h (API)
+
+And you write a gem which uses it.
+
+Assuming your gem has the standard gem structure, ie,
+* A private static library which is used by all modules
+* A public API library (which itself could be header-only or static)
+* A Gem DLL (Which uses the private static)
+
+Then the 3rd party library only needs to be accessible by installer users if it is "visible" to them, ie, if the public API library, which is the only thing they are supposed to link to or use includes from, itself uses the 3rd party library.
+
+If all usage of the 3rd party library is from a private header (Which is not shipped) or from a private cpp file (which is not shipped, since its turned into a shipped dll), then the 3rd party library does not need to be included in the installer.
+
+Recommended structure (tenative)
+```
+* YourGem (root)
+    CMakeLists.txt (root)
+    * 3rdParty (folder)
+          * FindMyStuff.cmake    <--- goes into the built-from-code engine
+          * Installer (Folder)
+               * FindMyStuff.cmake    <--- goes into the installer
+
+     * Code (folder)
+          * CMakeLists.txt <-- the normal cmakelists file for the code
+```
+
+In cases where the actual library and headers are not needed in the Installer, its still potentially useful for the FindMyStuff.cmake in 3rdParty/Installer to include a message indicating that the 3p is still present (inside the gem dll), for disclosure reasons, and to declare empty interface targets so that nothing complains.  
+
+In cases where the actual library and headers ARE needed in the installer, you can choose then to either pull them via fetchcontent similar to the code version, or fetch them from the installer `lib` folder (FindMySTuff.cmake in the normal code version would have to export the libs and headers and whatnot).
+
+
