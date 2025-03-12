@@ -196,6 +196,6 @@ git diff > (Full absolute path to your 3rdParty folder in your gem where the Fin
 If its the first time, add 
 `PATCH_COMMAND cmake -P "${LY_ROOT_FOLDER}/cmake/PatchIfNotAlreadyPatched.cmake" o3de-XXXX.patch` to the `FetchContent_Declare` block to make it use the patch.
 
-And then re-run the O3DE configure and build as normal.  Repeat as necessary.
+And then re-run the O3DE configure and build as normal.  Repeat as necessary.  If the patch is new, make sure to include it in the shipped version with `ly_install` to make sure everyone understands what they're getting into, and disclose it in your `message(STATUS "` block like openmesh example does.
 
 
