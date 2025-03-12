@@ -66,7 +66,7 @@ This is like an include guard but it also lets users substitute their own 3rdPar
 Tell it where to get the source, or the zip file, or whatever.  It works with git repos, zip files, etc.
 Always pin it to a specific tag or hash.
 
-If you need to make a patch, or use a patch, use `PATCH_COMMAND cmake -P "${LY_ROOT_FOLDER}/cmake/PatchIfNotAlreadyPatched.cmake" ${OPENMESH_GIT_PATCH}` because CMake tends to try to re-patch already patched things and fail.
+If you need to make a patch, or use a patch, use `PATCH_COMMAND cmake -P "${LY_ROOT_FOLDER}/cmake/PatchIfNotAlreadyPatched.cmake" o3de-XXXX.patch` because CMake tends to try to re-patch already patched things and fail.
 
 Do not use CMAKE_ARGS here, they don't work.  FetchContent does not start a new instance of cmake, so command line arguments are not re-parsed.
 
@@ -77,7 +77,9 @@ Since it is not starting a new instance of CMake to do a subbuld, setting CMAKE_
 
 Once `FetchContent_MakeAvailable` returns, the CMakeLists.txt in the downloaded source has run, and it has added any targets it has declared into the O3DE environment.  Those targets will have the same flags as any other O3DE target, such as having debug flags in debug mode, etc. 
 
-Ideally you disable the auto-installation of targets if possible, since we want to carefully control when/how things get installed.  Most 3p libraries have an option to turn off installation.  If all else fails, you can use 
+Ideally you disable the auto-installation of targets if possible, since we want to carefully control when/how things get installed.  Most 3p libraries have an option to turn off installation.  Built in installation files often do things like generate cmake stuff or make .pc files, which we don't need.  
+
+If all else fails, you can either patch their code, or write your own simpler CMakeLists.txt using the `SOURCE_SUBDIR` variable.
 
 ### Phase 3:  Adapt the targets to O3DE (compiler settings, linker settings, install, etc)
 This is your chance to change any compiler settings on the targets from the 3rd Party.
@@ -148,10 +150,52 @@ set_target_properties(TARGETS XXXX
 ```
 and you would add the include paths as usual, depending on where you installed.  Use ${LY_ROOT_FOLDER} as the project itself might be running out of a different project folder.
 
-
 ## Testing the installer
+Configure O3DE **WITHOUT** a project configured.  For now, turn test modules off, too.
+```
+windows:
+cmake -S . -B build/windows -ULY_PROJECTS -DBUILD_TESTING=OFF -DLY_DISABLE_TEST_MODULES=ON -DO3DE_INSTALL_ENGINE_NAME=o3de-installer
+cmake --build build/windows --config debug --target install -- /m
+cmake --build build/windows --config profile --target install -- /m
 
+linux
+cmake -S . -B build/linux -ULY_PROJECTS -DBUILD_TESTING=OFF -DLY_DISABLE_TEST_MODULES=ON -G"Ninja Multi-Config" -DO3DE_INSTALL_ENGINE_NAME=o3de-installer
+cmake --build build/linux --config debug --target install
+cmake --build build/linux --config profile --target install
+```
+This will make an installer **called** o3de-installer in the `install` subfolder of the current directory and then build debug and profile libraries into it (you can omit one of those if you just want a quick test with just profile or just debug).  Every different permutation you build additively puts those libraries in there.
 
+Once you have made the installer you can go register it
+```
+windows:
 
+cd install
+python\get_python
+scripts\o3de register --this-engine
+
+linux:
+
+cd install
+./python/get_python.sh
+./scripts/o3de.sh register --this-engine
+```
+
+You can then run o3de from the bin folder of install and make projects to test it with.  Test it with those projects, make sure they build with your library.
+
+## Iterating on patch files.
+
+Sometimes you have to patch a library.  Doing this with fetch content makes it super easy.
+The libraries are downloaded into (buildfolder/_deps/XXXX_src) so after you do your initial fetchcontent (let it run and fail) you can cd into that folder like:
+`cd build\windows\_deps\XXXX_src` and you will be in a git repo for the software.  Use your favorite IDE to make whatever change you want.
+
+Once you've made the changes, create/update the patch file.  From the XXXX_src folder:
+```
+git diff > (Full absolute path to your 3rdParty folder in your gem where the FindXXXX.cmake file lives)\o3de-XXXX.patch
+```
+
+If its the first time, add 
+`PATCH_COMMAND cmake -P "${LY_ROOT_FOLDER}/cmake/PatchIfNotAlreadyPatched.cmake" o3de-XXXX.patch` to the `FetchContent_Declare` block to make it use the patch.
+
+And then re-run the O3DE configure and build as normal.  Repeat as necessary.
 
 
