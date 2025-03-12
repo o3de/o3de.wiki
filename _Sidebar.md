@@ -4,6 +4,7 @@
 
 ## O3DE Objects Info
 * [O3DE Standard repo formats](https://github.com/o3de/o3de/wiki/O3DE-Standard-repo-formats)
+* [Converting a 3p package from a prebuilt to a built‐inline package](https://github.com/o3de/o3de/wiki/Converting-a-3p-package-from-a-prebuilt-to-a-built-inline-package)
 
 ## Engine Programming Info
 
