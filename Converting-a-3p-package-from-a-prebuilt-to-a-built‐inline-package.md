@@ -107,12 +107,13 @@ add_library(3rdParty::XXXX ALIAS XXXX)
 For more complicated ones, you may need to do a bit more work, looping over all their targets, and calling add_library as appropriate.
 
 Avoid calling `ly_create_alias` unless you're confident.  
-`ly_create_alias(NAMESPACE 3rdParty NAME XXXX TARGETS XXXX) This function does 3 things
-1. creates an alias called `XXXX`.  This will fail if XXXX already is declared by the 3p library.
-2. creates an alias called `3rdParty::XXXX`
+`ly_create_alias(NAMESPACE 3rdParty NAME XXXX TARGETS YYYY) This function does 3 things
+1. creates an INTERFACE library called `XXXX` which is O3DE's name, that depends on `YYYY`, the internal 3p's name for itself.
+2. creates an alias called `3rdParty::XXXX` to `XXXX`
 3. Registers `3rdParty::XXXX` with the installer autogeneration system that will generate fake import targets for you.
 
-1 might fail
+Point 1 above might fail if XXXX` already exists, ie, if the 3rd party CMake script for package `zlib` already makes a target called `zlib`.  So don't use ly_create_alias in that situation.  O3DE does this because often the build scripts ask for something like `3rdParty::OpenMesh` but the actual 3rd Party library defines something like `openmesh::core`, `openmesh::tools` etc.  This allows the `3rdParty::XXXX` as well as just `XXXX` to be chosen as the primary target (or even a target that links all the other ones).
+  
 3 Is probably not desired.  It *might* work, since the autogeneration looks at what include files and lib files which are generated, and if it does, in your testing, you don't need to make the 3rdParty/Installer/FetchContent.   
 
 #### Installation
