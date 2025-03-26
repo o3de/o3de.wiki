@@ -123,6 +123,8 @@ set(FILES
 
 Note that it lists one cpp file to be compiled - `Source/ExampleFlashSystemComponent.cpp` - the rest of them are headers.  For the purpose of compiling things, the header files don't need to be listed here.  But since this is also used to generate Visual Studio or other projects, the header files are included so that they can show up in the project explorer of the IDE for easy access.  Only the CPP file is actually compiled.
 
+There is also a file list for `${pal_dir}/exampleflash_${PAL_PLATFORM_NAME_LOWERCASE}_files.cmake`.  O3DE has a PAL (Platform Abstraction Layer) which allows you to put different code for different platforms in your gem.  Platform names are like "Linux", "Windows", "Mac", "Android" and so on, and the "Pal_dir" will be a directory called `Platform/...` in your gem.  This is only necessary if you need to write platform-specific code, which is not the case most of the time.
+ 
 The `INCLUDE_DIRECTORIES` section lists what include directories are to be declared for this static library while it is being compiled.  They are relative to the `CMakeLists.txt` file.  So it specifying just the string `Include` really refers to the folder `Include` in the same folder that the CMakeLists.txt file is in.
 
 The `BUILD_DEPENDENCIES` section lists what other targets to depend on, by the target name.   So this one will depend on `AZ::AzGameFramework` which is a target declared by the engine itself, as well as `Gem::Atom_AtomBridge.Static` which is a target inside the Atom gem from the engine folder.  When you specify build dependencies to CMake, the build system figures out what needs to be done to support the build dependency, based on what that target declares itself as.  You merely need to list the dependency by name.
