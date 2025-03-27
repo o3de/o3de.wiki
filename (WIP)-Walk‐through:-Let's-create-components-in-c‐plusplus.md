@@ -221,7 +221,7 @@ If that was the only effect I wanted, I would not need an editor component.  It 
 
 But, for the purposes of this walkthrough, and for easy tweaking, I want to add a "preview it" option that makes it actually show its effect in the editor.
 
-## Exercise 3 - Create the component C++ scaffolding
+## Exercise 3 - Create the component C++ scaffolding and hook it into the project
 
 We could type it all manually, but o3de comes with a template system (Not C++ templates in this case, but example files that it can copy into your project and find n' replace tokens in them to skip boilerplate work.)  
 
@@ -266,5 +266,37 @@ The result is the following added files in our project
           * MaterialColorFlashInterface.h
      * Source
        * MaterialColorFlashComponent.cpp
-       * MateiralCOlorFlashComponent.h
+       * MaterialColorFlashComponent.h
 
+Now we need to actually hook those new files into our CMake system so they compile, and we need to register this component with the engine
+
+### Adding the files to the build system
+If we think back to the first exercise, we are going to have a static private library that contains all our components, and then a shared (dll) that just has the entry point, and then an API library that others can use to talk to our things.
+
+This means that
+* The interface (header) should go into some sort of API library for other systems to use it and represents your public API
+* The cpp and h from Source are private, and should go into the private static library.
+
+First, let's take care of the cpp and h.  If you open the CMakeLists.txt file in (Project)/Gem you can find it  declare
+```cmake
+ly_add_target(
+    NAME ${gem_name}.Private.Object STATIC
+```
+And its using `(gemname)_files.cmake` as the list of cpp/h to include in that static library.
+So add the file to that `_files` file:
+
+Modified `Gem/exampleflash_files.cmake`
+```cmake
+
+set(FILES
+    Include/ExampleFlash/ExampleFlashBus.h
+    Include/ExampleFlash/ExampleFlashTypeIds.h
+    Source/ExampleFlashSystemComponent.cpp
+    Source/ExampleFlashSystemComponent.h
+    Include/ExampleFlash/MaterialColorFlashInterface.h   # new file added here
+    Source/MaterialColorFlashComponent.h        # New file added here
+    Source/MaterialColorFlashComponent.cpp      # new file added here
+)
+```
+
+The default project template does not have an API library
