@@ -353,4 +353,42 @@ You can at this point compile and run the code, it will update and the new compo
 
 ## Exercise 4 - Writing the functionality in the new component
 
+For our component to work, its going to need to have a Material component on it that it can talk to, so that it can apply that flash of color to some property on it.
+
+Components can require other components be present for them to function correctly.  If you declare this in your component, it automatically makes the user add such a component to the entity with your component before the component activates.  It means you can *assume* that the other component is present and it also causes the editor to sort the component activation order such that the one you depend on will be activated before yours.  You don't have to do this, but if you don't you will have to make sure to check for the other component before using it, or write your code defensively so that it doesn't cause problems if the other component is missing.
+
+### Add a dependency in your component on the Material component.
+
+The way components define what components they depend on is
+
+Component A declares that it "provides a service" and gives that service an arbitrary name.  
+Component B declares that it "requires a service" and uses that same arbitrary name in its list of required service.
+
+Note that the service names are arbitrary - any component can list any number of services it provides with arbitrary names. "I provide foo".   And another component says "I need any component which provides foo".   This is how you can have multiple different components that are compatible with one that needs a specific service.  An example of this is a component that needs some sort of defined volume to operate on can accept a SphereShape component, but also a AABBShape component, BoxShapeComponent, etc.  Those all "provide" a named service.  
+
+To declare that you need a service, you overload your `GetRequiredServices` function, in your component, and then specify the name of a service that some other component returns in its overridden `GetProvidedServices` function. 
+
+You need to know what the name of the services are, and this usually requires the source code, since its not clearly documented.   You can browse the o3de source code, but you'll find it in this case, in `Gems\AtomLyIntegration\CommonFeatures\Code\Source\Material\MaterialComponentController.cpp` 
+```cpp
+ void MaterialComponentController::GetProvidedServices(AZ::ComponentDescriptor::DependencyArrayType& provided)
+        {
+            provided.push_back(AZ_CRC_CE("MaterialProviderService"));
+        }
+```
+
+The "Material Component" (which derives from the MaterialComponentController, overrides `GetProvidedServices` function and returns the name `AZ_CRC_CE("MaterialProviderService")`
+
+So we update our MaterialColorFlashComponent's `GetRequiredServices` function in its cpp file:
+
+```cpp
+void MaterialColorFlashComponent::GetRequiredServices(AZ::ComponentDescriptor::DependencyArrayType& required)
+    {
+        required.push_back(AZ_CRC_CE("MaterialProviderService"));
+    }
+```
+
+Now if we run the editor and add this component to an entity, it shows up as disabled, until we add something which provides this service.  It even includes a helpful button that lets us browse all the components that provide it:
+
+
+
 WIP
