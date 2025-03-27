@@ -3,9 +3,10 @@ In this document, I create a set of c++ components step by step, and integrate i
 This document is not just to give the TLDR bare minimum steps to follow without understanding anything, but instead to guide the person following along with it, with an understanding of how it actually works so that they can make choices for their game and plugins that make sense.
 
 Table of contents
- * [End Goal](https://github.com/o3de/o3de/wiki/(WIP)-Walk%E2%80%90through:-Let's-create-components-in-c%E2%80%90plusplus#end-goal)
- * [Exercise 1 - Create a project and inspect it](https://github.com/o3de/o3de/wiki/(WIP)-Walk%E2%80%90through:-Let's-create-components-in-c%E2%80%90plusplus#end-goal)  
-
+ * [End Goal](#end-goal)
+ * [Exercise 1 - Create a project and inspect it](#exercise-1---create-a-new-project-for-this-walk-through-and-inspect-it)
+ * [Exercise 2 - Architect the new component](#exercise-2---architect-your-new-component)
+ * [Exercise 3 - Create component c++ Scaffolding and hook it up](#exercise-3---create-the-component-c-scaffolding-and-hook-it-into-the-project)
 
 ## End Goal
 * A C++ component which is 'full featured' enough to give someone the basics of common interaction with the engine and tools
