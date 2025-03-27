@@ -327,4 +327,29 @@ You will also have to put
 near the top of the file so that the `MaterialColorFlashComponent` class is in the current compile unit scope for you to be able to call CreateDescriptor on.
 
 ### What does the above do?
+We now have a CPP file that represents the private code internals of the new component (`MaterialColorFlashComponent.cpp`) and a corresponding header file (`MaterialColorFlashComponent.h`).  This is a standard c++ header and implementation pair.  The header is not strictly necessary, since everything in both is considered private.  The only reason the header even exists is so that the module.cpp can include it and call CreateDescriptor.    You could in fact use `extern` to forward declare a function that returns descriptor and implement it in your cpp and not have to have a header at all.
 
+We also have an interface header, which is what everything else will actually talk to the component using, it is basically your API header.  IF you were shipping a gem for others to use, the gem would contain this api header in a `GemName.API` target in the CMake file, and that API target would be the only thing that other gems would see and would use to talk to your component.  In this case, we are just using this internally for now, so we just add it to the rest.  It is this API header that we'll bind to the script context, etc, not the component itself.
+
+Then we have hooked it up into the module.cpp.  If you think back to [Exercise 1](#exercise-1---create-a-new-project-for-this-walk-through-and-inspect-it) (optional if you already have a project), O3DE dynamically loads gems by loading their module dll during startup.  Diving a bit deeper into this, it specifically 
+1. Loads the module dll file dynamically
+2. Searches for an dll-exported entry point declared by the `AZ_DECLARE_MODULE_CLASS` macro, which you will find at the bottom of your module.cpp
+3. Invokes that entry point function, which essentially just invokes `return new YourModuleClass` (where YourModuleClass is the class in that cpp file derived from AZ::Module).   That calls the constructor for the module class, which adds all the descriptors of the components to the `m_descriptors` member of the module class.
+4. Loops over all of the `ComponentDescriptor` classes added to `m_descriptors` and uses that information to register them in the system so the engine knows about them.
+
+A `Module Descriptor` is a class that is generated from the `AZ_COMPONENT_IMPL` / `AZ_COMPONENT_DECL` macros in your component.  (Or just `AZ_COMPONENT` if you manually wrote it and only want the one macro).  That macro makes a class called `${ComponentName}Descriptor` which knows how to 
+ * Create new instances of the component (usually just `return new X`)
+ * Destroy them (`delete X`)
+ * Invoke some static functions on the component class to do with what services they provide and require
+ * Invoke the static reflect function on the component class so it can declare itself to the serialization / edit systems
+ * Provide some misc functions that for example, return a string name of the component, or a UUID of its type, and so on.
+
+So having its component descriptor in the list allows O3DE to basically know about it, initialize it, etc.
+
+### Compile and run
+
+You can at this point compile and run the code, it will update and the new component will appear in the Add/Remove components menu on an entity in the editor.  CTRL+G will cause it to call its Activate() function, and ESC in ctrl+G mode will cause it to Deactivate()
+
+## Exercise 4 - Writing the functionality in the new component
+
+WIP
