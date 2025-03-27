@@ -255,11 +255,11 @@ scripts\o3de.cmd create-from-template -dp C:\o3de-projects\ExampleFlash\Gem -tn 
 
 you can always add `--help` to the command line of o3de.cmd or o3de.sh (linux) to see your options.  
 Things of note:
-* `${Name}` is special, we are telling it to replace `${Name}` with `MaterialColorFlash` using the `-dn` (Destination Name) option.
-* `${GemName}` is being explicitly replaced using `-r "${GemName}" ExampleFlash"`.  The other templates are for projects or gems, and would infer that value from the -gp or --gem-path command line option.  But since this template is not for an entire gem, just a piece of one, we need to specify it.
+ * `${Name}` is special, we are telling it to replace `${Name}` with `MaterialColorFlash` using the `-dn` (Destination Name) option.
+ * `${GemName}` is being explicitly replaced using `-r "${GemName}" ExampleFlash`.  The other templates are for projects or gems, and would infer that value from the -gp or --gem-path command line option.  But since this template is not for an entire gem, just a piece of one, we need to specify it.
 
 The result is the following added files in our project
-* (ProjectRoot)
+ * (ProjectRoot)
   * Gem
     * Include
       * ExampleFlash (the gem name)
