@@ -215,8 +215,56 @@ I'll plan for it to take the following parameters
 
 In order to keep this simple I'm not going to offer options like pulsing/repeating/etc but it would not be hard to do that.
 
+`MaterialColorFlash` seems like a good name for it.
+
 If that was the only effect I wanted, I would not need an editor component.  It doens't technically need to do anything in the editor to function, except offer the above properties.  It can flash in game when triggered.
 
 But, for the purposes of this walkthrough, and for easy tweaking, I want to add a "preview it" option that makes it actually show its effect in the editor.
 
+## Exercise 3 - Create the component C++ scaffolding
+
+We could type it all manually, but o3de comes with a template system (Not C++ templates in this case, but example files that it can copy into your project and find n' replace tokens in them to skip boilerplate work.)  
+
+See https://www.docs.o3de.org/docs/user-guide/build/templates/ for information about what templates are available.
+
+In this case I'll be using DefaultComponent template ( https://www.docs.o3de.org/docs/user-guide/build/templates/#defaultcomponent )
+
+All that using o3de's template system actually does is copy files out of the Templates folder into the target folder and do a find and replace operation.  You can browse the templates in the engine's install folder in the Templates subfolder.
+
+To use it, we open a command prompt from the o3de engine folder (wherever you cloned or installed the engine) and use the CLI.
+
+If we take a look at the template before using it, we can see what its going to do:
+![image](https://github.com/user-attachments/assets/425c5d51-66e7-4e30-b044-eedfd2daee77)
+
+Its going to add a file called `Include\${GemName}\${Name}Interface.h`
+Its going to add a file called `Source\${Name}Component.cpp`
+Its going to add a file called `Source\${Name}Component.h`
+
+If we look at our current game project it has
+`Gem\Include\GemName`
+and 
+`Gem\Source` folders already.  So it seems that we'd want the destination of this template to be that `Gem` folder.
+We also want it to substitute `${GemName}` for `ExampleFlash` (the name of our gem) so the include paths line up.
+For `${Name}` we probably want the name of our component, so `MaterialColorFlash`  should be `${Name}`
+
+So we go into the engine folder and we instantiate the template
+
+```
+scripts\o3de.cmd create-from-template -dp C:\o3de-projects\ExampleFlash\Gem -tn DefaultComponent -r "${GemName}" ExampleFlash -dn MaterialColorFlash --force
+```
+
+you can always add `--help` to the command line of o3de.cmd or o3de.sh (linux) to see your options.  
+Things of note:
+* `${Name}` is special, we are telling it to replace `${Name}` with `MaterialColorFlash` using the `-dn` (Destination Name) option.
+* `${GemName}` is being explicitly replaced using `-r "${GemName}" ExampleFlash"`.  The other templates are for projects or gems, and would infer that value from the -gp or --gem-path command line option.  But since this template is not for an entire gem, just a piece of one, we need to specify it.
+
+The result is the following added files in our project
+* (ProjectRoot)
+  * Gem
+    * Include
+      * ExampleFlash (the gem name)
+         * MaterialColorFlashInterface.h
+    * Source
+      * MaterialColorFlashComponent.cpp
+      * MateiralCOlorFlashComponent.h
 
