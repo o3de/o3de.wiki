@@ -4,10 +4,10 @@ This document is not just to give the TLDR bare minimum steps to follow without 
 
 Table of contents
  * [End Goal](https://github.com/o3de/o3de/wiki/(WIP)-Walk%E2%80%90through:-Let's-create-components-in-c%E2%80%90plusplus#end-goal)
-   
+ * [Exercise 1 - Create a project and inspect it](https://github.com/o3de/o3de/wiki/(WIP)-Walk%E2%80%90through:-Let's-create-components-in-c%E2%80%90plusplus#end-goal)  
 
 
-# End Goal
+## End Goal
 * A C++ component which is 'full featured' enough to give someone the basics of common interaction with the engine and tools
 * Somewhat useful component if possible, not a hello world
 * Exposed to scripting, ebus, etc.
