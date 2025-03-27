@@ -387,7 +387,13 @@ void MaterialColorFlashComponent::GetRequiredServices(AZ::ComponentDescriptor::D
     }
 ```
 
-Now if we run the editor and add this component to an entity, it shows up as disabled, until we add something which provides this service.  It even includes a helpful button that lets us browse all the components that provide it:
+Now if we run the editor and add this component to an entity, it shows up as disabled, until we add something which provides this service.  It even includes a helpful button that lets us browse all the components that provide it:  
+
+![image](https://github.com/user-attachments/assets/30a615b5-5f43-4cef-84b4-4bb2f5e0fd24)  
+
+![image](https://github.com/user-attachments/assets/feeeeb61-468e-4a0d-aad0-34b0c7ad54d6)
+
+
 
 
 
