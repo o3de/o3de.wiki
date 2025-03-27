@@ -260,11 +260,11 @@ Things of note:
 
 The result is the following added files in our project
  * (ProjectRoot)
-  * Gem
-    * Include
-      * ExampleFlash (the gem name)
-         * MaterialColorFlashInterface.h
-    * Source
-      * MaterialColorFlashComponent.cpp
-      * MateiralCOlorFlashComponent.h
+   * Gem
+     * Include
+       * ExampleFlash (the gem name)
+          * MaterialColorFlashInterface.h
+     * Source
+       * MaterialColorFlashComponent.cpp
+       * MateiralCOlorFlashComponent.h
 
