@@ -271,11 +271,13 @@ The result is the following added files in our project
 Now we need to actually hook those new files into our CMake system so they compile, and we need to register this component with the engine
 
 ### Adding the files to the build system
-If we think back to the first exercise, we are going to have a static private library that contains all our components, and then a shared (dll) that just has the entry point, and then an API library that others can use to talk to our things.
+If we think back to the first exercise, we are going to have a static private library that contains all our components, and then a shared (dll) that just has the entry point and is there to register things.
 
 This means that
 * The interface (header) should go into some sort of API library for other systems to use it and represents your public API
 * The cpp and h from Source are private, and should go into the private static library.
+
+The DefaultProject's gem isn't really meant for sharing with others though, its `Gem` therefore doesn't have a declared API library for public API.  So for now, we'll put all of the files in the same place, the private static object.
 
 First, let's take care of the cpp and h.  If you open the CMakeLists.txt file in (Project)/Gem you can find it  declare
 ```cmake
@@ -299,4 +301,24 @@ set(FILES
 )
 ```
 
-The default project template does not have an API library
+The only thing left is to 'register' the component on startup.  This prevents it from being deadstripped in the static library since nothing refers to it.
+Open up (GemName)Module.cpp (for example, `ExampleFlashModule.cpp`) which is the one cpp file in the `gemname_shared_files.cmake` (the files that go into the shared library, the module DLL file).
+
+Theres a special section in this file `// Push results of [MyComponent]::CreateDescriptor() into m_descriptors here.`
+Follow the pattern:
+```cpp
+ // Push results of [MyComponent]::CreateDescriptor() into m_descriptors here.
+            m_descriptors.insert(m_descriptors.end(), {
+                ExampleFlashSystemComponent::CreateDescriptor(),
+                MaterialColorFlashComponent::CreateDescriptor(),  // <--- add this new line
+            });
+```
+
+You will also have to put
+```cpp
+#include "MaterialColorFlashComponent.h"
+```
+near the top of the file so that the `MaterialColorFlashComponent` class is in the current compile unit scope for you to be able to call CreateDescriptor on.
+
+### What does the above do?
+
