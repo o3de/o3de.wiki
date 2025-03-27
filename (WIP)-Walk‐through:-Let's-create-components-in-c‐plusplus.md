@@ -4,7 +4,7 @@ This document is not just to give the TLDR bare minimum steps to follow without 
 
 Table of contents
  * [End Goal](#end-goal)
- * [Exercise 1 - Create a project and inspect it](#exercise-1---create-a-new-project-for-this-walk-through-and-inspect-it)
+ * [Exercise 1 - Create a project and inspect it](#exercise-1---create-a-new-project-for-this-walk-through-and-inspect-it) (optional if you already have a project)
  * [Exercise 2 - Architect the new component](#exercise-2---architect-your-new-component)
  * [Exercise 3 - Create component c++ Scaffolding and hook it up](#exercise-3---create-the-component-c-scaffolding-and-hook-it-into-the-project)
 
