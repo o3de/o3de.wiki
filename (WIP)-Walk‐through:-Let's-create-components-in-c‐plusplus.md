@@ -215,10 +215,20 @@ Specifying the basics what you need for your component before you begin can help
 
 In our case, I went with a simple component that is theoretically useful and reusable but not particularly complicated - something which has an API, and when triggered, will cause the attached entity to 'flash'.  To be more specific, it will animate a material parameter of the attached entity, when triggered by an EBUS event.
 
+To find out how it will flash and to do it as simply as possible for the purposes of this tutorial the best way to do it would be to open the editor and mess around, so I create a new level based on the default (with the shader ball) and then open the material editor to play around with material properties to see if I can make one that flashes or overrides the color. 
+
+In the end, there are many ways to do this - writing a custom shader, using material canvas to make a new shader with an extra "additive" color channel on top, etc.  But in the interest of the least possible complexity here, I'm going to go with using the `emissive` channel on a material, and using the material editor, you can test it out by clicking sliders and stuff.  Looks like I'm going to need a way to toggle emissive on, and change color and intensity.  
+
+![image](https://github.com/user-attachments/assets/e3992fdc-05ab-48ad-84f7-38ed8d0bc713)
+
+Hovering over properties, even gives the "script name" of the property:
+
+![image](https://github.com/user-attachments/assets/d8c15cb9-5497-4948-8b8a-d3aa05a9fb0d)
+
 I'll plan for it to take the following parameters
 * Color
-* Material Parameter Name
-* Duration of effect (from activation to it being faded completely)
+* Intensity
+* Duration (In Milliseconds)
 
 In order to keep this simple I'm not going to offer options like pulsing/repeating/etc but it would not be hard to do that.
 
