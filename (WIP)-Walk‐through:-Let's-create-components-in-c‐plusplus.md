@@ -418,10 +418,16 @@ First, let's add the properties to the component header (MaterialColorFlashCompo
 In the `private:` section, we add
 ```cpp
 // Properties displayed in the editor.
-AZ::Color m_color{ 1.0f, 1.0f, 1.0f, 1.0f };
-float m_fIntensity = 5.0f;
-float m_fDurationMilliseconds = 1000.0f;
+AZ::Color m_color = { 1.0f, 1.0f, 1.0f, 1.0f };
+float m_intensity = 5.0f;
+float m_durationMilliseconds = 1000.0f;
 bool m_activateImmediately = false;
+
+// properties not serialized or displayed in the editor since they track immediate state
+float m_fTickTimeRemaining = 0.0f; // milliseconds left in the effect
+bool m_initialEmissiveState = false; // was material emissive turned on before we activated?
+AZ::Color m_originalEmissiveColor = {1.0f, 1.0f, 1.0f, 1.0f }; // original color since we overwrite it
+float m_originalEmissiveIntensity = 0.0f;
 ```
 
 I've added "m_activateImmediately" just so that if we want to test this thing right now, we can see it without having to trigger it via script or anything.
@@ -549,11 +555,26 @@ The first parameter of a DataElement is the preferred UI to use, you can leave i
 
 With this, its enough that if you run the editor, you see these options, and they are persisted in the data of the entity.
 
-### Make it actually flash
+### Add the "DoFlash" API
+
+We want this component to have a scriptable message that triggers it called DoFlash().  This would thus go in our API - in the Interface.h file, in `include` folder.  If you examine that file, its an empty interface currently - it has no virtual functions.  This is the public API of our component.  Let's add the DoFlash API:
+
+```cpp
+ class MaterialColorFlashRequests
+        : public AZ::ComponentBus
+    {
+    public:
+        AZ_RTTI(ExampleFlash::MaterialColorFlashRequests, "{C8F5C496-4702-49CC-86F7-D68C092CB724}");
+
+        virtual void DoFlash() = 0;  // this new line was added
+    };
+```
+
+### Make it actually flash when triggered
 
 In order to make the flash last multiple frames, and to make sure the user sees the first frame, let's do it like this.
 
-* When triggered (not activated, that's just when the entity spawns):
+* When triggered via DoFlash(),
    * Set the remaining duration to the starting duration
    * Start ticking
 
@@ -563,9 +584,18 @@ In order to make the flash last multiple frames, and to make sure the user sees 
    * Subtract the amount of time passed from the remaining duration
    * if its elapsed to zero or below, reset it and stop ticking.
 
-So we'll add two functions:  `DoFlash()` to get it rolling and `OnTick(...)`.
- 
-Components do not tick in O3DE unless they need to, to save CPU.  For a component to tick, it needs to connect to the TickBus - this is a bus that gets an event posted to it (to everyone connected to it) once per game tick.  There are actually two such busses, TickBus, and SystemTickBus.  The latter ticks even if the game is paused and is not based on game time.  In our case, we want this to be something that freezes when we pause the game, so we will use the TickBus.
+Our Component already derives from its API Interface (See the header, it derives form xxxxxxRequestBus, which is the API you added `DoFlash()` to.
+
+So let's make sure to override that interface and supply the body.  
+We add the following to our component header:
+
+```cpp
+// implement MaterialColorFlashRequests interface:
+void DoFlash() override;
+```
+
+
+Components do not tick in O3DE unless they need to, to save CPU.  For a component to tick, it needs to connect to the TickBus when it needs to start getting tick events - this is a bus that gets an event posted to it (to everyone connected to it) once per game tick.  There are actually two such busses, TickBus, and SystemTickBus.  The latter ticks even if the game is paused and is not based on game time.  In our case, we want this to be something that freezes when we pause the game, so we will use the TickBus.  It should also disconnect when it no longer needs events to save CPU time.
 
 To connect to a bus, we must derive from that bus `handler` so in your component header, add
 ```cpp
@@ -595,15 +625,24 @@ virtual void    OnTick(float deltaTime, ScriptTimePoint time) = 0;
 Since we derive from TickBus, we can implement this, so we add this to our component header:
 ```cpp
  // Implents TickBus::Handler
- void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+ void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;  // we will implement this in the cpp
 ```
 
-While we're at it, in the header, add our DoFlash()
+Let's switch to the CPP implementation now, and while we're at it, lets make the instant activation feature:
+
 ```cpp
-void DoFlash();
+void MaterialColorFlashComponent::Activate()
+    {
+        MaterialColorFlashRequestBus::Handler::BusConnect(GetEntityId());  // this code was already here.
+
+        if (m_activateImmediately)
+        {
+            DoFlash();
+        }
+    }
 ```
 
-and in the cpp implementation file:
+And then implement doFlash, which connects to the tickbus so it starts ticking:
 ```cpp
     void MaterialColorFlashComponent::DoFlash()
     {
@@ -621,19 +660,7 @@ and in the cpp implementation file:
     }
 ```
 
-and while we're at it, lets make the instant activation:
-```cpp
-void MaterialColorFlashComponent::Activate()
-    {
-        MaterialColorFlashRequestBus::Handler::BusConnect(GetEntityId());  // this code was already here.
-
-        if (m_activateImmediately)
-        {
-            DoFlash();
-        }
-    }
-```
-
+And finally, let's implement the tick function
 
 
 
