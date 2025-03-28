@@ -424,11 +424,7 @@ float m_durationMilliseconds = 1000.0f;
 bool m_activateImmediately = false;
 
 // properties not serialized or displayed in the editor since they track immediate state
-float m_fTickTimeRemaining = 0.0f; // milliseconds left in the effect
-bool m_initialEmissiveState = false; // was material emissive turned on before we activated?
-AZ::Color m_originalEmissiveColor = {1.0f, 1.0f, 1.0f, 1.0f }; // original color since we overwrite it
-float m_originalEmissiveIntensity = 0.0f;
-```
+float m_tickTimeRemaining = 0.0f;
 
 I've added "m_activateImmediately" just so that if we want to test this thing right now, we can see it without having to trigger it via script or anything.
 The above uses AZ::Color, so add `#include <AzCore/Math/Color.h>` at the top of the file.
@@ -452,8 +448,8 @@ To register it, it goes in the `Reflect` function of its component - if you used
             serializeContext->Class<MaterialColorFlashComponent, AZ::Component>()
                 ->Version(1)
                 ->Field("Color", &MaterialColorFlashComponent::m_color)
-                ->Field("Intensity", &MaterialColorFlashComponent::m_fIntensity)
-                ->Field("DurationMS", &MaterialColorFlashComponent::m_fDurationMilliseconds)
+                ->Field("Intensity", &MaterialColorFlashComponent::m_intensity)
+                ->Field("DurationMS", &MaterialColorFlashComponent::m_durationMilliseconds)
                 ->Field("ActivateImmediately", &MaterialColorFlashComponent::m_activateImmediately)
                 ;
 
@@ -465,12 +461,12 @@ To register it, it goes in the `Reflect` function of its component - if you used
                         ->Attribute(AZ::Edit::Attributes::Icon, "Icons/Components/Component_Placeholder.svg")
                         ->Attribute(AZ::Edit::Attributes::AppearsInAddComponentMenu, AZ_CRC_CE("Game"))
                     ->DataElement(AZ::Edit::UIHandlers::Color, &MaterialColorFlashComponent::m_color, "Color", "What color to apply to the material property")
-                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fDurationMilliseconds, "Duration (ms)", "How long the effect fades out over.")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_durationMilliseconds, "Duration (ms)", "How long the effect fades out over.")
                         ->Attribute(AZ::Edit::Attributes::Min, 50.0f)
                         ->Attribute(AZ::Edit::Attributes::Max, 10000.0f)
                         ->Attribute(AZ::Edit::Attributes::Step, 50.0f)
                         ->Attribute(AZ::Edit::Attributes::Suffix, "ms")
-                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fIntensity, "Intensity", "Light emissive intensity")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_intensity, "Intensity", "Light emissive intensity")
                         ->Attribute(AZ::Edit::Attributes::Min, 0.1f)
                         ->Attribute(AZ::Edit::Attributes::Max, 100.0f)
                         ->Attribute(AZ::Edit::Attributes::Step, 0.25f)
@@ -510,8 +506,8 @@ Increment the version as you add or remove fields, so that the engine is okay wi
 
 ```cpp
                 ->Field("Color", &MaterialColorFlashComponent::m_color)
-                ->Field("Intensity", &MaterialColorFlashComponent::m_fIntensity)
-                ->Field("DurationMS", &MaterialColorFlashComponent::m_fDurationMilliseconds)
+                ->Field("Intensity", &MaterialColorFlashComponent::m_intensity)
+                ->Field("DurationMS", &MaterialColorFlashComponent::m_durationMilliseconds)
                 ->Field("ActivateImmediately", &MaterialColorFlashComponent::m_activateImmediately)
 ```
 
@@ -534,12 +530,12 @@ Of special significance is the line `->Attribute(AZ::Edit::Attributes::AppearsIn
 
 ```
                     ->DataElement(AZ::Edit::UIHandlers::Color, &MaterialColorFlashComponent::m_color, "Color", "What color to apply to the material property")
-                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fDurationMilliseconds, "Duration (ms)", "How long the effect fades out over.")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_durationMilliseconds, "Duration (ms)", "How long the effect fades out over.")
                         ->Attribute(AZ::Edit::Attributes::Min, 50.0f)
                         ->Attribute(AZ::Edit::Attributes::Max, 10000.0f)
                         ->Attribute(AZ::Edit::Attributes::Step, 50.0f)
                         ->Attribute(AZ::Edit::Attributes::Suffix, "ms")
-                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fIntensity, "Intensity", "Light emissive intensity")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_intensity, "Intensity", "Light emissive intensity")
                         ->Attribute(AZ::Edit::Attributes::Min, 0.1f)
                         ->Attribute(AZ::Edit::Attributes::Max, 100.0f)
                         ->Attribute(AZ::Edit::Attributes::Step, 0.25f)
@@ -576,7 +572,7 @@ In order to make the flash last multiple frames, and to make sure the user sees 
 
 * When triggered via DoFlash(),
    * Set the remaining duration to the starting duration
-   * Start ticking
+   * Start ticking.  If this is the first time, then also capture the old state so you can restore it.
 
 * When it ticks
    * Calculate the current material parameters based on the remaining duration
@@ -642,11 +638,37 @@ void MaterialColorFlashComponent::Activate()
     }
 ```
 
-And then implement doFlash, which connects to the tickbus so it starts ticking:
+To talk to the material component to change colors and material properties, we use its bus API which happens to be in an include file - so add
+```cpp
+#include <AtomLyIntegration/CommonFeatures/Material/MaterialComponentBus.h>
+```
+to the top of your cpp file.  You can open that file to find out what kind of functions it provides.
+In our case, we are most interested in the `SetMaterialProperty` and `GetMaterialProperty` apis:
+```cpp
+virtual void SetPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName, const AZStd::any& value) = 0;
+virtual AZStd::any GetPropertyValue(const MaterialAssignmentId& materialAssignmentId, const AZStd::string& propertyName) const = 0;
+```
+
+Notably, it works with `AZStd::any` because a property could be any kind of object.  This means that we need to add the following to our header to save/restore state:
+```cpp
+#include <AzCore/std/any.h>
+```
+... then, inside the class definition private area:
+
+```cpp
+// capture the original state so you can restore it:
+AZStd::any m_initialEmissiveEnabled;
+AZStd::any m_initialEmissiveColor;
+AZStd::any m_initialEmissiveIntensity;
+```
+
+So to implement doFlash, which connects to the tickbus so it starts ticking.  
+While we do that, we can also capture the initial states to restore later:
+
 ```cpp
     void MaterialColorFlashComponent::DoFlash()
     {
-        AZ_Warning("Components", m_fDurationMilliseconds > 0.0f,
+        AZ_Warning("Components", m_durationMilliseconds > 0.0f,
             "MaterialColorFlashComponent on %s has a tick time of zero or less milliseconds, it will not work!",
             GetEntity()->GetName().c_str());
 
@@ -654,13 +676,52 @@ And then implement doFlash, which connects to the tickbus so it starts ticking:
         {
             // we are not already ticking, so connect to the tick bus to start getting OnTick()
             AZ::TickBus::Handler::BusConnect();
+            // Capture the prior properties before we start.
+            using MaterialBus = AZ::Render::MaterialComponentRequestBus; // this is a convenient way to avoid typing this constantly.
+            MaterialBus::EventResult(m_initialEmissiveEnabled, GetEntityId(), &MaterialBus::Events::GetPropertyValue, AZ::Render::DefaultMaterialAssignmentId, "emissive.enabled");
+            MaterialBus::EventResult(m_initialEmissiveIntensity, GetEntityId(), &MaterialBus::Events::GetPropertyValue, AZ::Render::DefaultMaterialAssignmentId, "emissive.intensity");
+            MaterialBus::EventResult(m_initialEmissiveColor, GetEntityId(), &MaterialBus::Events::GetPropertyValue, AZ::Render::DefaultMaterialAssignmentId, "emissive.color");
+
+            // Only the Intensity animates over time, so set them all up here:
+            MaterialBus::Event(GetEntityId(), &MaterialBus::Events::SetPropertyValue, AZ::Render::DefaultMaterialAssignmentId, "emissive.enabled", AZStd::any(true));
+            MaterialBus::Event(GetEntityId(), &MaterialBus::Events::SetPropertyValue, AZ::Render::DefaultMaterialAssignmentId, "emissive.intensity", AZStd::any(m_intensity));
+            MaterialBus::Event(GetEntityId(), &MaterialBus::Events::SetPropertyValue, AZ::Render::DefaultMaterialAssignmentId, "emissive.color", AZStd::any(m_color));
         }
 
-        m_fTickTimeRemaining = m_fDurationMilliseconds;
+        m_tickTimeRemaining = m_durationMilliseconds;
     }
 ```
 
-And finally, let's implement the tick function
+And finally, let's implement the tick function:
+```cpp
+void MaterialColorFlashComponent::OnTick(float deltaTime, [[maybe_unused]] AZ::ScriptTimePoint time)
+    {
+        using MaterialBus = AZ::Render::MaterialComponentRequestBus;
+
+        float ratioBeforeTicking = 0.0f;
+        if (m_durationMilliseconds > 0.0f) // avoid divide by zero 
+        {
+            ratioBeforeTicking = m_tickTimeRemaining / m_durationMilliseconds;  
+        }
+
+        m_tickTimeRemaining = m_tickTimeRemaining - (deltaTime / 1000.0f); // deltatime is in seconds according to tickbus.h
+    
+        if (ratioBeforeTicking > 0.0f)
+        {
+            AZ::Color finalColor = m_color.Lerp(AZ::Color::CreateFromRgba(0, 0, 0, 255), ratioBeforeTicking);
+            MaterialBus::Event(GetEntityId(), &MaterialBus::Events::SetPropertyValue, AZ::Render::DefaultMaterialAssignmentId, "emissive.intensity", AZStd::any(m_intensity));
+        }
+        else
+        {
+            // we are done, so disconnect from the tick bus and set the material back to normal
+            m_tickTimeRemaining = 0.0f;
+            AZ::TickBus::Handler::BusDisconnect();
+            MaterialBus::Event(GetEntityId(), &MaterialBus::Events::SetPropertyValue, AZ::Render::DefaultMaterialAssignmentId,"emissive.enabled", m_initialEmissiveEnabled);
+            MaterialBus::Event(GetEntityId(), &MaterialBus::Events::SetPropertyValue, AZ::Render::DefaultMaterialAssignmentId,"emissive.intensity", m_initialEmissiveIntensity);
+            MaterialBus::Event(GetEntityId(), &MaterialBus::Events::SetPropertyValue, AZ::Render::DefaultMaterialAssignmentId,"emissive.color", m_initialEmissiveColor);
+        }
+    }
+```
 
 
 
