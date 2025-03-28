@@ -232,9 +232,14 @@ I'll plan for it to take the following parameters
 
 In order to keep this simple I'm not going to offer options like pulsing/repeating/etc but it would not be hard to do that.
 
+When its activated, I'll need to 
+* set Material Param `emissive.enable` to True
+* set Material Param `emissive.color` to the color
+* set Material Param `emissive.intensity` to intensity (fading over time)
+
 `MaterialColorFlash` seems like a good name for it.
 
-If that was the only effect I wanted, I would not need an editor component.  It doens't technically need to do anything in the editor to function, except offer the above properties.  It can flash in game when triggered.
+If that was the only effect I wanted, I would not need an editor component.  It doesn't technically need to do anything in the editor to function, except offer the above properties.  It can flash in game when triggered by EBUS which can be script driven too.
 
 But, for the purposes of this walkthrough, and for easy tweaking, I want to add a "preview it" option that makes it actually show its effect in the editor.
 
@@ -402,6 +407,142 @@ Now if we run the editor and add this component to an entity, it shows up as dis
 ![image](https://github.com/user-attachments/assets/30a615b5-5f43-4cef-84b4-4bb2f5e0fd24)  
 
 ![image](https://github.com/user-attachments/assets/feeeeb61-468e-4a0d-aad0-34b0c7ad54d6)
+
+## Exercise 4 - make it actually do something
+
+We need to fill out the code in the component so it actually makes a material flash when its told to and has the properties it needs for the user to interact with.
+
+### Add component properties to the component class
+
+First, let's add the properties to the component header (MaterialColorFlashComponent.h).  
+In the `private:` section, we add
+```cpp
+// Properties displayed in the editor.
+AZ::Color m_color{ 1.0f, 1.0f, 1.0f, 1.0f };
+float m_fIntensity = 5.0f;
+float m_fDurationMilliseconds = 1000.0f;
+bool m_activateImmediately = false;
+```
+
+I've added "m_activateImmediately" just so that if we want to test this thing right now, we can see it without having to trigger it via script or anything.
+The above uses AZ::Color, so add `#include <AzCore/Math/Color.h>` at the top of the file.
+
+### Register the properties with the engine/editor
+
+Registration involves at least 2 parts
+ * Telling the engine how to serialize the value (and that it should be serialized)
+ * Telling the editor how to display the value (and that it should be displayed).
+
+Not declaring a specific variable for serialize means it won't save it - this is okay if its a state variable that should not be saved.
+Similarly, not declaring a variable for edit means it won't show up in the property editor (even if it is serialized).  This is also okay, if you want a hidden variable or something.
+
+To register it, it goes in the `Reflect` function of its component - if you used a Template, this function is already started for you, and you can just add onto it.  
+
+```cpp
+    void MaterialColorFlashComponent::Reflect(AZ::ReflectContext* context)
+    {
+        if (auto serializeContext = azrtti_cast<AZ::SerializeContext*>(context))
+        {
+            serializeContext->Class<MaterialColorFlashComponent, AZ::Component>()
+                ->Version(1)
+                ->Field("Color", &MaterialColorFlashComponent::m_color)
+                ->Field("Intensity", &MaterialColorFlashComponent::m_fIntensity)
+                ->Field("DurationMS", &MaterialColorFlashComponent::m_fDurationMilliseconds)
+                ->Field("ActivateImmediately", &MaterialColorFlashComponent::m_activateImmediately)
+                ;
+
+            if (AZ::EditContext* editContext = serializeContext->GetEditContext())
+            {
+                 editContext->Class<MaterialColorFlashComponent>("MaterialColorFlashComponent", "[Description of functionality provided by this component]")
+                    ->ClassElement(AZ::Edit::ClassElements::EditorData, "")
+                        ->Attribute(AZ::Edit::Attributes::Category, "ComponentCategory")
+                        ->Attribute(AZ::Edit::Attributes::Icon, "Icons/Components/Component_Placeholder.svg")
+                        ->Attribute(AZ::Edit::Attributes::AppearsInAddComponentMenu, AZ_CRC_CE("Game"))
+                    ->DataElement(AZ::Edit::UIHandlers::Color, &MaterialColorFlashComponent::m_color, "Color", "What color to apply to the material property")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fDurationMilliseconds, "Duration (ms)", "How long the effect fades out over.")
+                        ->Attribute(AZ::Edit::Attributes::Min, 50.0f)
+                        ->Attribute(AZ::Edit::Attributes::Max, 10000.0f)
+                        ->Attribute(AZ::Edit::Attributes::Step, 50.0f)
+                        ->Attribute(AZ::Edit::Attributes::Suffix, "ms")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fIntensity, "Intensity", "Light emissive intensity")
+                        ->Attribute(AZ::Edit::Attributes::Min, 0.1f)
+                        ->Attribute(AZ::Edit::Attributes::Max, 100.0f)
+                        ->Attribute(AZ::Edit::Attributes::Step, 0.25f)
+                    ->DataElement(AZ::Edit::UIHandlers::Default, &MaterialColorFlashComponent::m_activateImmediately, "Immediately Activate on start", "If checked, it will start on activate");
+            }
+        }
+```
+
+Lets go through this function to explain it more. The general shape of this function looks like this
+
+```cpp
+if (auto serializeContext = azrtti_cast<AZ::SerializeContext*>(context))
+{
+    // register the class with the engine and teach it how to serialize it
+    
+    if (AZ::EditContext* editContext = serializeContext->GetEditContext())
+    {
+        // register the class with the editor and teach it how to edit it (depends on serialize)
+    }
+}
+
+if (AZ::BehaviorContext* behaviorContext = azrtti_cast<AZ::BehaviorContext*>(context))
+{
+   // bind it to scripting (Lua, Script Canvas, Python...)
+}      
+```
+
+It works this way because during startup, the engine calls this function repeatedly - once with `context` being a Serialize context, once with `context` being a BehaviorContext.  During serialize, it also has a `editContext` active in situations where the editor exists - like, in the editor - but its `nullptr` in the runtime.  So always check.
+
+```cpp
+serializeContext->Class<MaterialColorFlashComponent, AZ::Component>()
+                ->Version(1)
+```
+
+"There is a class, and it is called `MaterialColorFlashComponent` and it is derived from `AZ::Component` and it is version 1"
+Increment the version as you add or remove fields, so that the engine is okay with extra cruft in old files.  You can also plug in a version converter here, but that's out of scope for now.
+
+```cpp
+                ->Field("Color", &MaterialColorFlashComponent::m_color)
+                ->Field("Intensity", &MaterialColorFlashComponent::m_fIntensity)
+                ->Field("DurationMS", &MaterialColorFlashComponent::m_fDurationMilliseconds)
+                ->Field("ActivateImmediately", &MaterialColorFlashComponent::m_activateImmediately)
+```
+
+Declares the fields to serialize.  These will be saved into the level *if they are different from default* so make sure you set defaults either in the header or the constructor!
+
+```cpp
+         editContext->Class<MaterialColorFlashComponent>("MaterialColorFlashComponent", "When triggered, flashes the emissive material property")
+                    ->ClassElement(AZ::Edit::ClassElements::EditorData, "")
+                        ->Attribute(AZ::Edit::Attributes::Category, "Rendering")
+                        ->Attribute(AZ::Edit::Attributes::Icon, "Icons/Components/Component_Placeholder.svg")
+                        ->Attribute(AZ::Edit::Attributes::AppearsInAddComponentMenu, AZ_CRC_CE("Game"))
+                    
+```
+"Editor, there is a class called MaterialColorFlashComponent and it should show up with the friendly display name of MaterialColorFlashComponent,
+and have that description in the tooltip.  Class-specific editor data (applied to the entire class) follows, such as what icon to use, what category to put it in the dropdown.
+
+Of special significance is the line `->Attribute(AZ::Edit::Attributes::AppearsInAddComponentMenu, AZ_CRC_CE("Game"))`.  You can add arbitrary attributes to a class and the editor uses them for various reasons, but this one, when added to the EditorData, causes this one to show up in the browse for components menu to add to entities.
+
+```
+                    ->DataElement(AZ::Edit::UIHandlers::Color, &MaterialColorFlashComponent::m_color, "Color", "What color to apply to the material property")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fDurationMilliseconds, "Duration (ms)", "How long the effect fades out over.")
+                        ->Attribute(AZ::Edit::Attributes::Min, 50.0f)
+                        ->Attribute(AZ::Edit::Attributes::Max, 10000.0f)
+                        ->Attribute(AZ::Edit::Attributes::Step, 50.0f)
+                        ->Attribute(AZ::Edit::Attributes::Suffix, "ms")
+                    ->DataElement(AZ::Edit::UIHandlers::SpinBox, &MaterialColorFlashComponent::m_fIntensity, "Intensity", "Light emissive intensity")
+                        ->Attribute(AZ::Edit::Attributes::Min, 0.1f)
+                        ->Attribute(AZ::Edit::Attributes::Max, 100.0f)
+                        ->Attribute(AZ::Edit::Attributes::Step, 0.25f)
+                    ->DataElement(AZ::Edit::UIHandlers::Default, &MaterialColorFlashComponent::m_activateImmediately, "Immediately Activate on start", "If checked, it will start on activate");
+            
+```
+
+These just register each property you'd like to see in the editor.  They are "data elements" instead of "class elements".  Attributes following a Data Element apply only to that prior data element.  Attributes are optional - but there is an array of attributes available, notably things like being able to hook a change notify, for real-time editing, which we'll get to later.  
+The first parameter of a DataElement is the preferred UI to use, you can leave it default in most cases, even for Color, its not really necessary as it will pick a color UI element for Color data types.  Its more useful when there are multiple options for the same data type, like choosing between a Slider and a SpinBox for a `float`.
+
+
 
 
 
