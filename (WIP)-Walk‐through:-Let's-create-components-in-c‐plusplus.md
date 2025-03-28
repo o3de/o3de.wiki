@@ -499,7 +499,7 @@ serializeContext->Class<MaterialColorFlashComponent, AZ::Component>()
                 ->Version(1)
 ```
 
-"There is a class, and it is called `MaterialColorFlashComponent` and it is derived from `AZ::Component` and it is version 1"
+This is telling the engine serializer "There is a class, and it is called `MaterialColorFlashComponent` and it is derived from `AZ::Component` and it is version 1". 
 Increment the version as you add or remove fields, so that the engine is okay with extra cruft in old files.  You can also plug in a version converter here, but that's out of scope for now.
 
 ```cpp
@@ -519,8 +519,10 @@ Declares the fields to serialize.  These will be saved into the level *if they a
                         ->Attribute(AZ::Edit::Attributes::AppearsInAddComponentMenu, AZ_CRC_CE("Game"))
                     
 ```
-"Editor, there is a class called MaterialColorFlashComponent and it should show up with the friendly display name of MaterialColorFlashComponent,
-and have that description in the tooltip.  Class-specific editor data (applied to the entire class) follows, such as what icon to use, what category to put it in the dropdown.
+This tells the editor, "Editor, there is a class called MaterialColorFlashComponent and it should show up with the friendly display name of MaterialColorFlashComponent,
+and have that description in the tooltip."
+
+It also lists class-specific editor data (applied to the entire class) follows, such as what icon to use, what category to put it in the dropdown.
 
 Of special significance is the line `->Attribute(AZ::Edit::Attributes::AppearsInAddComponentMenu, AZ_CRC_CE("Game"))`.  You can add arbitrary attributes to a class and the editor uses them for various reasons, but this one, when added to the EditorData, causes this one to show up in the browse for components menu to add to entities.
 
@@ -539,9 +541,98 @@ Of special significance is the line `->Attribute(AZ::Edit::Attributes::AppearsIn
             
 ```
 
-These just register each property you'd like to see in the editor.  They are "data elements" instead of "class elements".  Attributes following a Data Element apply only to that prior data element.  Attributes are optional - but there is an array of attributes available, notably things like being able to hook a change notify, for real-time editing, which we'll get to later.  
+These just register each property you'd like to see in the editor.  They are "data elements" instead of "class elements".  Attributes following a Data Element apply only to that prior data element.  
+
+Attributes are optional - but there is a large number of attributes available, notably things like being able to hook a change notify, for real-time editing, which we'll get to later.  Attributes can also be lambda functions, or functions bound to the current class (the one in the <template params>) if you want to make some things dynamic.  There are attributes for 'read only' and 'hidden' and this is how some classes change what options they show, when you change values or booleans on them.  There are also attributes for grouping. 
+
 The first parameter of a DataElement is the preferred UI to use, you can leave it default in most cases, even for Color, its not really necessary as it will pick a color UI element for Color data types.  Its more useful when there are multiple options for the same data type, like choosing between a Slider and a SpinBox for a `float`.
 
+With this, its enough that if you run the editor, you see these options, and they are persisted in the data of the entity.
+
+### Make it actually flash
+
+In order to make the flash last multiple frames, and to make sure the user sees the first frame, let's do it like this.
+
+* When triggered (not activated, that's just when the entity spawns):
+   * Set the remaining duration to the starting duration
+   * Start ticking
+
+* When it ticks
+   * Calculate the current material parameters based on the remaining duration
+   * Set the material parameters
+   * Subtract the amount of time passed from the remaining duration
+   * if its elapsed to zero or below, reset it and stop ticking.
+
+So we'll add two functions:  `DoFlash()` to get it rolling and `OnTick(...)`.
+ 
+Components do not tick in O3DE unless they need to, to save CPU.  For a component to tick, it needs to connect to the TickBus - this is a bus that gets an event posted to it (to everyone connected to it) once per game tick.  There are actually two such busses, TickBus, and SystemTickBus.  The latter ticks even if the game is paused and is not based on game time.  In our case, we want this to be something that freezes when we pause the game, so we will use the TickBus.
+
+To connect to a bus, we must derive from that bus `handler` so in your component header, add
+```cpp
+#include <AzCore/Component/TickBus.h>
+```
+and in the class declaration
+```cpp
+    class MaterialColorFlashComponent
+        : public AZ::Component
+        , public MaterialColorFlashRequestBus::Handler
+        , public AZ::TickBus::Handler                      // added this line
+    {
+```
+
+If we go look at the declaration for Tickbus in TickBus.h, we can see what the definition of its callbacks look like:
+```cpp
+ ...
+   /**
+ * Signals that the application has issued a tick.
+ * @param deltaTime The delta (in seconds) from the previous tick and the current time.
+ * @param time The current time.
+ */
+virtual void    OnTick(float deltaTime, ScriptTimePoint time) = 0;
+...
+```
+
+Since we derive from TickBus, we can implement this, so we add this to our component header:
+```cpp
+ // Implents TickBus::Handler
+ void OnTick(float deltaTime, AZ::ScriptTimePoint time) override;
+```
+
+While we're at it, in the header, add our DoFlash()
+```cpp
+void DoFlash();
+```
+
+and in the cpp implementation file:
+```cpp
+    void MaterialColorFlashComponent::DoFlash()
+    {
+        AZ_Warning("Components", m_fDurationMilliseconds > 0.0f,
+            "MaterialColorFlashComponent on %s has a tick time of zero or less milliseconds, it will not work!",
+            GetEntity()->GetName().c_str());
+
+        if (!AZ::TickBus::Handler::BusIsConnected())
+        {
+            // we are not already ticking, so connect to the tick bus to start getting OnTick()
+            AZ::TickBus::Handler::BusConnect();
+        }
+
+        m_fTickTimeRemaining = m_fDurationMilliseconds;
+    }
+```
+
+and while we're at it, lets make the instant activation:
+```cpp
+void MaterialColorFlashComponent::Activate()
+    {
+        MaterialColorFlashRequestBus::Handler::BusConnect(GetEntityId());  // this code was already here.
+
+        if (m_activateImmediately)
+        {
+            DoFlash();
+        }
+    }
+```
 
 
 
