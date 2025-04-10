@@ -32,6 +32,7 @@
 * [Using Transform Bus](https://github.com/o3de/o3de/wiki/%5BLua%5D-Using-Transform-Bus)
 * [Reflecting Properties to the Editor](https://github.com/o3de/o3de/wiki/%5BLua%5D-Reflecting-Properties-to-the-Editor)
 * [Working With An External Lua Debugger](https://github.com/o3de/o3de/wiki/Working-With-An-External-Lua-Debugger)
+* [RayCasting With Lua](https://github.com/o3de/o3de/wiki/RayCasting-With-Lua)
 
 ## Atom Renderer
 * [Attachment Images and Buffers](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Attachment-Images-and-Buffers)
