@@ -8,6 +8,7 @@ Table of contents
  * [Exercise 2 - Architect the new component](#exercise-2---architect-your-new-component)
  * [Exercise 3 - Create component c++ Scaffolding and hook it up](#exercise-3---create-the-component-c-scaffolding-and-hook-it-into-the-project)
  * [Exercise 4 - Writing the body of the component functionality in c++](#exercise-4---writing-the-functionality-in-the-new-component)
+ * [Exercise 5 - Making it Do Stuff in the editor](#exercise-5---editor-components)
 
 ## End Goal
 * A C++ component which is 'full featured' enough to give someone the basics of common interaction with the engine and tools
