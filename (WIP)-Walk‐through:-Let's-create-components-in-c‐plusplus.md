@@ -728,21 +728,23 @@ void MaterialColorFlashComponent::OnTick(float deltaTime, [[maybe_unused]] AZ::S
 
 So now we can use this component in game to do things, and it activates when you press CTRL+G (or hit the play button), and it deactivates in the editor when you return to edit mode.  In addition, if you were to save a level with this in and run the standalone launcher, it would activate and run in the game.   For a lot of components, this is enough, as most of what they do, they do when the game is running.
 
-But what if you want to do things when the game is not running?
+But what if you want to do things when the game is not running?  
 
-These "Game Components" are activated when the game starts, deactivated when the game stops.
+"Game Components" like we created above are activated when the game starts, deactivated when the game stops.
 
-The major difference between Editor and regular ("Game") components is:
-* Editor components live in a dll module that is only loaded by the editor, not the game, since they link to and use editor-only code that should not be shipped as part of your actual game runtime you ship to your game players.
+We need an "Editor" component that is active when the game is not running.
+
+The major differences between Editor and Game components are:
+* Editor components live in a dll module that is only loaded by tools, not the standalone game runtime, since they link to and use editor-only code that should not be shipped as part of your actual game runtime you ship to your game players.  This helps avoid any exploits and also keeps your shipped code as small as possible.
 * Editor components derive from EditorComponentBase (which itself derives from AZ::Component)
-* Editor components are activated as soon as they are added to the level in any way (in a prefab, manually added, instantiated by some other means...)
+* Editor components are activated as soon as they are added to the level in any way in the editor (loaded from a level, manually added, instantiated by some other means...)
 * Editor components deactivate when you enter game mode, and reactivate when you leave it.
 * Editor components are responsible for implementing a virtual function called `BuildGameEntity`.  This transforms any editor data into game-ready data, including adding any component(s) you want to that entity for runtime.  
 
 So to make an editor component we need to
 * Create a CMake target in our gem that builds an editor-only module so that the editor component can live there
 * Make sure that the CMake target specifies that it should be loaded by `Tools` like the editor
-* Add a component (let's call it EditorMaterialColorFlashComponent`) which derives from `EditorComponentBase` to this module, that represents the functionality of this component but during edit time
+* Add a component (let's call it `EditorMaterialColorFlashComponent`) which derives from `EditorComponentBase` to this module, that represents the functionality of this component but during edit time
 * override `BuildGameEntity` for that component that creates a `MaterialColorFlashComponent` (The game runtime version of the component).
 * Implement editor functionality such as being able to preview the flash during edit time.
 
