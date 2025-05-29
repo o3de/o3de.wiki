@@ -73,6 +73,7 @@ Start by issuing a `git status` and then follow these guidelines:
  a)  When the merge says the conflict is because it was 'modified by both', accept 'theirs' (the incoming change) and discard any of 'our' changes.  You can navigate to that branch in the github web site and look at the file if you get confused.
  b)  when the merge says the conflict is because it was 'deleted by them' (ie, it was deleted in stabilization) issue a `git rm <path>` to ack the delete.
  c)  when the merge says 'added by them', issue a `git add <path>` to ack the add
+ d)  if the merge shows difference but no conflicts, auto merge has messed it up, see step 7. below.
 
 Once you're done here, there is the final step, to make it exact
 
