@@ -49,14 +49,14 @@ git fetch upstream
 git fetch origin
 ```
 
-4.  Switch to a new branch from `main`.   Name it appropriately.
+4.  Switch to a new branch from `main`.   Name it appropriately.  For example, VERSIONNUMBER could be `25050` or whatever the stabilization branch is called.
 ```
-git switch -c merging_stabilization_2409_to_main upstream/main
+git switch -c merging_stabilization_VERSIONNUMBER_to_main upstream/main
 ```
 
 5.  Merge stabilization into main tentatively.   Change the source branch (last parameter) as appropriate
 ``` 
-git merge --no-ff -X theirs --no-commit upstream/stabilization/2409
+git merge --no-ff -X theirs --no-commit upstream/stabilization/VERSIONNUMBER
 ```
 
 If all went well, no messages will be output and the merge is ready.  But you should still check if there are any issues, so do the following steps.
@@ -64,7 +64,7 @@ If all went well, no messages will be output and the merge is ready.  But you sh
 6.  Fix merge issues.
 Remember, the goal here is that the final merge should make `main` look literally exactly like stabilization, in git language this would mean that 
 ```
-git diff --staged upstream/stabilization/2409
+git diff --staged upstream/stabilization/VERSIONNUMBER
 ```
 should output no diffs.
 There isn't a lot of decisions to make here.  We want to discard anything that doesn't match stabilization.
@@ -79,14 +79,14 @@ Once you're done here, there is the final step, to make it exact
 
 7.  Fix accidental merges
 ```
-git diff --staged upstream/stabilization/2409
+git diff --staged upstream/stabilization/VERSIONNUMBER
 ```
 Should show no changes.  You are done with this step when it does.
 If it shows changes still, it means that Git merged something it should not have, and the code probably won't compile.
 Fix it.
 For each file that has a diff, we want it to be exactly like stabilization, so do this for each such file:
 ```
-git checkout upstream/stabilization/2409 -- <full path to file that showed up in the diff>
+git checkout upstream/stabilization/VERSIONNUMBER -- <full path to file that showed up in the diff>
 ```
 You can continue to issue `git diff --staged upstream/stabilization/2409` periodically until no diffs show up
 Having this show no output literally means that someone grabbing this PR or merging it would have no differences between stabilization, which is the goal here.
@@ -118,7 +118,7 @@ https://github.com/o3de/o3de-extras/compare/ for the o3de-extras repo, etc.
 
 3. click "compare across forks"
 
-4. on the left hand side, choose the base repo 'stabilization branch' so for example o3de's stabilization/2409 branch
+4. on the left hand side, choose the base repo 'stabilization branch' so for example o3de's stabilization/25050 branch
 5. on the right side, choose the PR that will be committed that contains the changes, see below
 
 ![image](https://github.com/user-attachments/assets/26923eaa-e31d-4265-b146-d05301bd7264)
