@@ -34,6 +34,7 @@
 * [RayCasting With Lua](https://github.com/o3de/o3de/wiki/RayCasting-With-Lua)
 
 ## Atom Renderer
+* [RHI Base objects UML](https://github.com/o3de/o3de/wiki/RHI-Base-Types-UML-diagram)
 * [Attachment Images and Buffers](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Attachment-Images-and-Buffers)
 * [Image Builder](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Image-Builder)
 * [Scene And Render Pipeline](https://github.com/o3de/o3de/wiki/%5BAtom%5D-Scene-and-Render-Pipeline)
