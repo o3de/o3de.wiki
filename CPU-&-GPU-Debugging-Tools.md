@@ -42,6 +42,10 @@ After saving the shader file, the `AssetProcessor` will detect the changes, reco
 3. Run the executable with `--enableRenderDoc`
 4. Attach RenderDoc to the running instance (note: do *not* launch the app within RenderDoc as we load the RenderDoc DLL ourselves manually just prior to device creation).
 
+(Note):  Latest O3DE requires you launch editor or runtime with `--rhi-gpu-profiler=RenderDoc` instead of `--enableRenderDoc`
+Similarly, PIX would require `--rhi-gpu-profiler=PIX`
+
+
 Note that on DX12, Pix must also be enabled for GPU event markers (see instructions below).
 
 ## NVIDIA NSight (GPU debugging)
