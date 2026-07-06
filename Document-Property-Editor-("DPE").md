@@ -8,6 +8,88 @@ The twist on that architecture, and the reason it is called a "Document" propert
 
 The Adapter is called this because it takes arbitrary data and "adapts it" for display int he DPE by generating such a layout document for it.  For example, there is an adapter that queries all of the Console Variables (CVARS) in O3DE, and generates a DPE document that lists each CVAR as a row with the appropriate control to modify it.  There is an adapter which can take a pointer and type to a C++ class, and use [O3DE's Reflection System](https://www.docs.o3de.org/docs/user-guide/programming/components/reflection/) to query what member variables, and their types are, and construct a DPE document that lays them out as a property editor.  
 
+You can actually cause the DPE in the Editor to pop a window up with the fully constructed document contents whenever a DPE is constructed, by turning on the ed_DebugDPE console variable.
+
+#### Example DPE row for a mesh asset assignment
+If you enable ed_DebugDPE and open a mesh component you might see something like this appear:
+
+* Row
+  * PropertyEditor Type="PrefabOverrideLabel" (represents the dot that appears for overridden properties you can click on to revert overrides)
+  * PropertyEditor ValueType="Asset<ModelAsset>" (represents the model asset browser)
+
+```xml
+  <Row>
+    <PropertyEditor  
+        Type="PrefabOverrideLabel" 
+        Value="Model Asset" 
+        RelativePath="/Components/Component_[9922994635792843826]/Controller/Configuration/ModelAsset" 
+        RevertOverride={ $type="BoundAdapterMessage" adapter={ $type="pointer" value="20147378304176"} messageName="RevertOverride" messageOrigin="/1/0" contextData="null"} 
+        IsOverridden="false" 
+    />
+    <PropertyEditor 
+        Value={ assetId={ guid="{1201406D-FB20-5B5F-B9B5-6A6E8DE00A14}" subId="276506120"} assetHint="assets/objects/foliage/bush_privet_01.fbx.azmodel"} 
+        2307667420="" 
+        2605867850="Open in Scene Settings" 
+        2123925072="true" SerializedPath="/Controller/Configuration/ModelAsset" 
+        ParentInstance={ $address="20138795319408" $type="{63737345-51B1-472B-9355-98F99993909B}"} 
+        ParentClassData={ $address="20095839357536" $type="{20EB8E2E-D807-4039-84E2-CE37D7647CD4}"} 
+        Description="Model asset reference" 
+        ValueType="Asset<ModelAsset>" 
+        ParentValue={ $address="20138795319408" $type="{63737345-51B1-472B-9355-98F99993909B}"} 
+        ChangeNotify={ $type="AZ::Attribute" attribute={ $type="pointer" value="19958400980048"} instance={ $type="pointer" value="20138795318912" pointerType="AZ::Render::EditorMeshComponent"}} 
+        OnChanged={ $type="BoundAdapterMessage" adapter={ $type="pointer" value="20147378304176"} messageName="OnChanged" messageOrigin="/1/1" contextData="null"} 
+        RequestTreeUpdate={ $type="BoundAdapterMessage" adapter={ $type="pointer" value="20147378304176"} messageName="RequestTreeUpdate" messageOrigin="/1/1" contextData="null"} />
+  </Row>
+... more Rows follow, one for each row in the editor for the properties of it.
+```
+
+Each DOMValue tree is going to be one of the following:
+* Plain Values (String, Number, bool and a few other basic types)
+* A child Object (Which is a dictionary of Key-value pairs, where the key is a string, and the value is another DOMValue)
+* An Array of DOMValues (so no key for each element, just a Value)
+* An Opaque Object.
+
+Thus, the following snippet from the debugger:
+```
+ <PropertyEditor 
+        Value={ assetId={ guid="{1201406D-FB20-5B5F-B9B5-6A6E8DE00A14}" subId="276506120"} assetHint="assets/objects/foliage/bush_privet_01.fbx.azmodel"} 
+```
+
+Is much better represented in JSON than XML:
+```json
+{
+  "PropertyEditor" {     // key is str`PropertyEditor`, value is an Object with is own Key/value pairs
+      "Value : {         // key is str`Value` and the Value is an Object with its own key/value pairs
+          "assetId" : {  // key is str`assetId`, value is Object
+             "guid"  : "{1201406D-FB20-5B5F-B9B5-6A6E8DE00A14}" // `key is str`guid` value is plain string 
+             "subId" : 276506120        // key is str`subid` value is a Number literal
+          },
+          "assetHint" : "assets/objects/foliage/bush_privet_01.fbx.azmodel" // key is assetHint, value is string.
+   }
+```
+
+
+
+Example of a DPE row for a button callback, unpacked.  Note that all of these are machine generated, not human written.  The adapter creates them and populates them with attributes.
+
+```xml
+<Row>
+    <PropertyEditor  
+        Type="Button" 
+        Value={ $type="pointer" value="20138795318912" pointerType="AZ::Render::EditorMeshComponent"} 
+        ButtonText="Add Material Component" 
+        ChangeNotify={ $type="AZ::Attribute" attribute={ $type="pointer" value="19975581020224"} instance={ $type="pointer" value="20138795318912" pointerType="AZ::Render::EditorMeshComponent"}} 
+        ParentInstance={ $address="20138795318912" $type="{DCE68F6E-2E16-4CB4-A834-B6C2F900A7E9}"} 
+        ParentClassData={ $address="20095839437408" $type="{20EB8E2E-D807-4039-84E2-CE37D7647CD4}"} 
+        Description="Add Material Component" 
+        ValueType="AZ::Render::EditorMeshComponent" 
+        ParentValue={ $address="20138795318912" $type="{DCE68F6E-2E16-4CB4-A834-B6C2F900A7E9}"} 
+        OnChanged={ $type="BoundAdapterMessage" adapter={ $type="pointer" value="20147378304176"} messageName="OnChanged" messageOrigin="/0/0" contextData="null"} 
+        RequestTreeUpdate={ $type="BoundAdapterMessage" adapter={ $type="pointer" value="20147378304176"} messageName="RequestTreeUpdate" messageOrigin="/0/0" contextData="null"} />
+</Row>
+```
+
+
 
 ---------
 (Below, are WIP sections scavenged from bug reports, RFCs, and code dives)
