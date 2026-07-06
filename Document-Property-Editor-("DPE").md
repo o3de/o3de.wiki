@@ -56,7 +56,7 @@ Thus, the following snippet from the debugger:
 ```
 
 Is much better represented in JSON than XML:
-```json
+```jsonc
 {
   "PropertyEditor" {     // key is str`PropertyEditor`, value is an Object with is own Key/value pairs
       "Value : {         // key is str`Value` and the Value is an Object with its own key/value pairs
@@ -67,8 +67,6 @@ Is much better represented in JSON than XML:
           "assetHint" : "assets/objects/foliage/bush_privet_01.fbx.azmodel" // key is assetHint, value is string.
    }
 ```
-
-
 
 Example of a DPE row for a button callback, unpacked.  Note that all of these are machine generated, not human written.  The adapter creates them and populates them with attributes.
 
