@@ -61,7 +61,7 @@ Is much better represented in JSON than XML:
   "PropertyEditor" : {     // key is str`PropertyEditor`, value is an Object with is own Key/value pairs
       "Value" : {         // key is str`Value` and the Value is an Object with its own key/value pairs
           "assetId" : {  // key is str`assetId`, value is Object
-             "guid"  : "{1201406D-FB20-5B5F-B9B5-6A6E8DE00A14}" // `key is str`guid` value is plain string 
+             "guid"  : "{1201406D-FB20-5B5F-B9B5-6A6E8DE00A14}", // `key is str`guid` value is plain string 
              "subId" : 276506120        // key is str`subid` value is a Number literal
           },
           "assetHint" : "assets/objects/foliage/bush_privet_01.fbx.azmodel" // key is assetHint, value is string.
