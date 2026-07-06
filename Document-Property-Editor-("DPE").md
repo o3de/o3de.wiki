@@ -13,7 +13,9 @@ The Adapter is called this because it takes arbitrary data and "adapts it" for d
 (Below, are WIP sections scavenged from bug reports, RFCs, and code dives)
 
 ### How the DPE stores, and then executes callbacks (`InvokeOnDomValue`)
-When the Adapter builds its document tree, it keeps track of any callback functions it needs to call, for example, Change Notify.
+When the Adapter builds its document tree, it keeps track of any callback functions it needs to call, for example, Change Notify, in reflection context.
+
+The DPE isn't limited to only the reflection context, however, but may need to notify and call back into the underlying data for a number of reasons.   The Adapter building the document can add metadata to existing nodes in the document tree for a number of purposes.  For example, to handle Prefab Overrides, 
 
 It does so by adding additional DOM Nodes (ie, DOMValue type) in the metadata about a particular element.  For example,on an element where a change notify is bound to a function, like this
 ```cpp
@@ -111,53 +113,4 @@ root: OpaqueType (typeid is available)
 It cannot store this to JSON, so there is no JSON equivalent (no serializer).  When the callback function is invoked, it directly marshals the Opaque Type into the return type, using azstd::any's marshalling.
 
 You can also bind multiple different OnChange callbacks to one element in the document (since multiple different things might be interested in being notified).  If this is the case, then the root of the value just turns into an Array instead, and each element in the array is one of the above kinds of DOMValues.
-
-### How the bug happens
-
-When Change Notify happens, the DPE calls `InvokeOnDomValue`, passing it that value we discussed above - that Value is either an `Object` which encodes a function call with a `attribute` and `instance`, members or its a literal `Object` that can be unpacked and returned (like the CRC32 example), or it is an actual Value that is a simple literal (like bool), or it is an Opaque value, or it is an array of the above.
-
-The bug is in the `InvokeOnDomValue` function.
-
-Its pseudocode does this:
-
-```cpp
-if (value is an object)
-{
-     if (it can find the `type` member)
-     {
-        if (it can find the `attribute` member)
-        {
-            return (invoke the function given in `attribute` member with `this` pointer in `instance` member);
-        }
-     }
-}
-else if (it is an Array)
-{
-     recurse into self with each array member.
-     return the value returned by the last one.
-}
-else if (its not an opaque object) // so like a crc32 or a simple value
-{
-    Unpack it and return it
-} 
-
-// it must be an opaque value if we get here!
-directly cast the OpaqueValue (which is an AZStd::any<T>) into the return value, and return it.
-```
-
-The bug is in the "else if" of `else if (its not an opaque object)`
-
-Whats going on here is that it ends up having an object that is serialized as an object, like a AZ::Crc32
-
-```
-root:  Object
-   member[0] "Value" : literal uint32 1239761296213
-```
-
-This causes it to enter the "If its an object" block
-but its not a function call.
-So it doesn't make the function call.
-But because there's an "else if" on the `else if (its not an opaque object)` it does not check if its a deserializable object and *assumes* its a Opaque object, passing right over the block.
-
-Yes, it took several days to figure out the 4 characters to delete (`else`) to fix this.
 
